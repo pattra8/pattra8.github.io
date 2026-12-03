@@ -55,21 +55,18 @@ footer{margin-top:18px;text-align:center;font-size:12px;color:var(--muted)}
   <form class="card" id="f" novalidate>
     <div class="eyebrow">Resident Access</div>
     <h1>ลืม PIN</h1>
-    <p class="desc">กรอกเลขที่บ้าน และข้อมูลที่ลงทะเบียนไว้ให้ตรงอย่างน้อย 2 ช่อง จากนั้นตั้ง PIN ใหม่ 6 หลัก</p>
+    <p class="desc">กรอกข้อมูลที่ลงทะเบียนไว้ อย่างน้อย 2 ช่อง</p>
 
     <label for="house">เลขที่บ้าน</label>
     <div class="house"><span>38/</span><input id="house" inputmode="numeric" autocomplete="off" placeholder="เช่น 25"></div>
 
     <div class="group">
       <label for="name">ชื่อ-นามสกุล <span class="chk" id="c-name"></span></label>
-      <input id="name" autocomplete="name" placeholder="เช่น วรา ตั้งทัศนา">
-      <p class="hint">พิมพ์ชื่อ เว้นวรรค แล้วนามสกุล (ใส่ - แทนวรรคก็ได้ ระบบแก้ให้)</p>
+      <input id="name" autocomplete="name" placeholder="เช่น สมชาย ใจดี">
       <label for="phone">เบอร์โทร <span class="chk" id="c-phone"></span></label>
-      <input id="phone" type="tel" inputmode="numeric" autocomplete="tel" placeholder="เช่น 093-635-2992">
-      <p class="hint">พิมพ์ติดกัน 0936352992 หรือมี - ก็ได้ ระบบจัดรูปแบบให้เอง</p>
+      <input id="phone" type="tel" inputmode="numeric" autocomplete="tel" placeholder="เช่น 081-234-5678">
       <label for="email">อีเมล <span class="chk" id="c-email"></span></label>
-      <input id="email" type="email" autocomplete="email" placeholder="เช่น wara@gmail.com">
-      <div class="count" id="count">กรอกให้ตรงอย่างน้อย 2 ช่อง · ตอนนี้กรอกถูกรูปแบบแล้ว 0/3</div>
+      <input id="email" type="email" autocomplete="email" placeholder="เช่น name@email.com">
     </div>
 
     <div class="group">
@@ -83,7 +80,7 @@ footer{margin-top:18px;text-align:center;font-size:12px;color:var(--muted)}
     <button id="go" type="submit">ตั้ง PIN ใหม่</button>
     <a class="ok-link" id="back" href="/" hidden>กลับหน้าแรกเพื่อเข้าสู่ระบบ →</a>
   </form>
-  <footer>ลองผิดเกิน 20 ครั้งใน 1 ชั่วโมงจะถูกล็อกชั่วคราว · ถ้ายังไม่ได้ ติดต่อกรรมการ</footer>
+  <footer>ติดปัญหา? ติดต่อกรรมการ</footer>
 </div>
 <script>
 (function(){
@@ -98,16 +95,13 @@ footer{margin-top:18px;text-align:center;font-size:12px;color:var(--muted)}
   var okName=function(v){var n=nm(v);return n.split(' ').length>=2&&n.length>=4};
   var okPh=function(v){return /^0\d{9}$/.test(ph(v))};
   var okEm=function(v){return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim())};
-  function mark(id,filled,good,hint){var c=$(id);c.className='chk '+(!filled?'':good?'good':'bad');c.textContent=!filled?'':good?'✓ ถูกต้อง':hint}
+  function mark(id,filled,good,hint){var c=$(id);c.className='chk '+(!filled?'':good?'good':'bad');c.textContent=!filled?'':good?'✓':hint}
   function refresh(){
     var n=$('name').value,p=$('phone').value,e=$('email').value;
     var a=okName(n),b=okPh(p),c=okEm(e);
     mark('c-name',!!n.trim(),a,'ใส่ชื่อและนามสกุล');
-    mark('c-phone',!!p.trim(),b,'ต้องครบ 10 หลัก ขึ้นต้น 0');
-    mark('c-email',!!e.trim(),c,'อีเมลไม่ถูกรูปแบบ');
-    var k=[a,b,c].filter(Boolean).length,box=$('count');
-    box.textContent=k>=2?'✓ พร้อมตรวจสอบแล้ว ('+k+'/3 ช่องถูกรูปแบบ)':'กรอกให้ตรงอย่างน้อย 2 ช่อง · ตอนนี้ถูกรูปแบบแล้ว '+k+'/3';
-    box.className='count'+(k>=2?' ready':'');
+    mark('c-phone',!!p.trim(),b,'ไม่ครบ 10 หลัก');
+    mark('c-email',!!e.trim(),c,'อีเมลไม่ถูกต้อง');
   }
   $('phone').addEventListener('input',function(){this.value=fmtPh(ph(this.value));refresh()});
   $('name').addEventListener('input',refresh);
