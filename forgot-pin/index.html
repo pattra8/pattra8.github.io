@@ -32,11 +32,10 @@ input:focus{outline:2px solid var(--accent);outline-offset:0;border-color:var(--
 .house input{border-radius:0 12px 12px 0;font-family:"IBM Plex Mono",monospace}
 .pin{font-family:"IBM Plex Mono",monospace;letter-spacing:.3em}
 .group{margin-top:18px;padding-top:4px;border-top:1px dashed var(--line)}
-.hint{margin:6px 0 0;font-size:13px;color:var(--muted)}
+.count{margin-top:16px;padding:12px 14px;border-radius:12px;background:var(--accent-soft);border:2px solid var(--accent);color:var(--accent-text);font-size:16px;font-weight:700;text-align:center}
+.count.ready{background:var(--ok);border-color:var(--ok);color:#fff}
 .chk{font-size:13px;font-weight:600;margin-left:6px}
 .chk.good{color:var(--ok)}.chk.bad{color:var(--err)}
-.count{margin-top:14px;padding:8px 12px;border-radius:12px;background:var(--accent-soft);color:var(--accent-text);font-size:13px}
-.count.ready{background:var(--ok-soft);color:var(--ok)}
 .msg{display:none;margin-top:16px;padding:10px 12px;border-radius:12px;font-size:14px}
 .msg.show{display:block}
 .msg.err{background:var(--err-soft);color:var(--err)}
@@ -58,15 +57,16 @@ footer{margin-top:18px;text-align:center;font-size:12px;color:var(--muted)}
     <p class="desc">กรอกข้อมูลที่ลงทะเบียนไว้ อย่างน้อย 2 ช่อง</p>
 
     <label for="house">เลขที่บ้าน</label>
-    <div class="house"><span>38/</span><input id="house" inputmode="numeric" autocomplete="off" placeholder="เช่น 25"></div>
+    <div class="house"><span>38/</span><input id="house" inputmode="numeric" autocomplete="off"></div>
 
     <div class="group">
       <label for="name">ชื่อ-นามสกุล <span class="chk" id="c-name"></span></label>
-      <input id="name" autocomplete="name" placeholder="เช่น สมชาย ใจดี">
+      <input id="name" autocomplete="name">
       <label for="phone">เบอร์โทร <span class="chk" id="c-phone"></span></label>
-      <input id="phone" type="tel" inputmode="numeric" autocomplete="tel" placeholder="เช่น 081-234-5678">
+      <input id="phone" type="tel" inputmode="numeric" autocomplete="tel">
       <label for="email">อีเมล <span class="chk" id="c-email"></span></label>
-      <input id="email" type="email" autocomplete="email" placeholder="เช่น name@email.com">
+      <input id="email" type="email" autocomplete="email">
+      <div class="count" id="count"></div>
     </div>
 
     <div class="group">
@@ -102,12 +102,16 @@ footer{margin-top:18px;text-align:center;font-size:12px;color:var(--muted)}
     mark('c-name',!!n.trim(),a,'ใส่ชื่อและนามสกุล');
     mark('c-phone',!!p.trim(),b,'ไม่ครบ 10 หลัก');
     mark('c-email',!!e.trim(),c,'อีเมลไม่ถูกต้อง');
+    var k=[a,b,c].filter(Boolean).length,box=$('count');
+    box.textContent=k>=2?'✓ พร้อมแล้ว ('+k+'/3)':'กรอกให้ถูกอย่างน้อย 2 ช่อง ('+k+'/3)';
+    box.className='count'+(k>=2?' ready':'');
   }
   $('phone').addEventListener('input',function(){this.value=fmtPh(ph(this.value));refresh()});
   $('name').addEventListener('input',refresh);
   $('email').addEventListener('input',refresh);
   $('name').addEventListener('blur',function(){this.value=nm(this.value);refresh()});
   $('email').addEventListener('blur',function(){this.value=this.value.trim().toLowerCase();refresh()});
+  refresh();
   $('house').addEventListener('input',function(){this.value=this.value.replace(/[^\d/]/g,'')});
   function show(t,ok){msg.textContent=t;msg.className='msg show '+(ok?'ok':'err')}
   $('f').addEventListener('submit',function(e){
