@@ -4,26 +4,32 @@
 <meta name="robots" content="noindex,nofollow">
 <title>Pattra Villa 8 · meeting001</title>
 <style>
-html,body{margin:0;height:100%;background:#000;overflow:hidden;font-family:system-ui,sans-serif}
-.slide{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;transform:translateY(-100%);transition:transform 1.2s ease-in-out;visibility:hidden}
-.slide.on{transform:translateY(0);visibility:visible;z-index:2}
-.slide.out{transform:translateY(100%);visibility:visible;z-index:1}
-.slide img{max-width:100%;max-height:100%;object-fit:contain}
+html,body{margin:0;height:100%;background:#000;overflow:hidden}
+.slide{position:fixed;inset:0;visibility:hidden}
+.slide.on{visibility:visible;z-index:2}
+.slide.out{visibility:visible;z-index:1}
+.half{position:absolute;inset:0;transition:transform 1.2s ease-in-out}
+.half img{width:100%;height:100%;object-fit:contain;display:block}
+.top{clip-path:inset(0 0 50% 0);transform:translateY(-100%)}
+.bottom{clip-path:inset(50% 0 0 0);transform:translateY(100%)}
+.slide.on .top,.slide.on .bottom{transform:translateY(0)}
+.slide.out .top{transform:translateY(-100%)}
+.slide.out .bottom{transform:translateY(100%)}
+.nofx,.nofx .half{transition:none}
 </style></head>
 <body>
-<div class="slide on"><img src="img/10.webp" alt="ห้องประตู D04"></div>
-<div class="slide"><img src="img/11.webp" alt="บล็อกแก้วและห้องประตู D04"></div>
-<div class="slide"><img src="img/12.webp" alt="ภาพจำลองบล็อกแก้ว"></div>
-<div class="slide"><img src="img/13.webp" alt="ภาพก่อนและหลังผนังด้านนอก"></div>
+<div class="slide on nofx" id="s0"><div class="half top"><img src="img/10.webp" alt="ห้องประตู D04"></div><div class="half bottom"><img src="img/10.webp" alt=""></div></div>
+<div class="slide" id="s1"><div class="half top"><img src="img/11.webp" alt="บล็อกแก้วและห้องประตู D04"></div><div class="half bottom"><img src="img/11.webp" alt=""></div></div>
+<div class="slide" id="s2"><div class="half top"><img src="img/12.webp" alt="ภาพจำลองบล็อกแก้ว"></div><div class="half bottom"><img src="img/12.webp" alt=""></div></div>
+<div class="slide" id="s3"><div class="half top"><img src="img/13.webp" alt="ภาพก่อนและหลังผนังด้านนอก"></div><div class="half bottom"><img src="img/13.webp" alt=""></div></div>
 <script>
 const s=[...document.querySelectorAll('.slide')];let i=0;
-s[0].style.transition='none';s[0].classList.add('on');
-requestAnimationFrame(()=>requestAnimationFrame(()=>s[0].style.transition=''));
+requestAnimationFrame(()=>requestAnimationFrame(()=>s[0].classList.remove('nofx')));
 setInterval(()=>{
   const cur=s[i],next=s[(i+1)%s.length];
   cur.classList.remove('on');cur.classList.add('out');
   next.classList.remove('out');next.classList.add('on');
-  const old=cur;setTimeout(()=>{old.classList.remove('out');old.style.visibility='hidden';},1300);
+  setTimeout(()=>{if(cur!==next){cur.classList.remove('out');}},1300);
   i=(i+1)%s.length;
 },8000);
 </script>
