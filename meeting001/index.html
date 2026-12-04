@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="th"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Pattra Villa 8 · meeting001</title>
+<style>
+html,body{margin:0;height:100%;background:#000;overflow:hidden;font-family:system-ui,sans-serif}
+.slide{position:fixed;inset:0;display:none;align-items:center;justify-content:center}
+.slide.on{display:flex}
+.slide img{max-width:100%;max-height:100%;object-fit:contain}
+</style></head>
+<body>
+<div class="slide on"><img src="img/10.webp" alt="ห้องประตู D04"></div>
+<div class="slide"><img src="img/11.webp" alt="บล็อกแก้วและห้องประตู D04"></div>
+<div class="slide"><img src="img/12.webp" alt="ภาพจำลองบล็อกแก้ว"></div>
+<div class="slide"><img src="img/13.webp" alt="ภาพก่อนและหลังผนังด้านนอก"></div>
+<script>
+const s=[...document.querySelectorAll('.slide')];let i=0;
+setInterval(()=>{s[i].classList.remove('on');i=(i+1)%s.length;s[i].classList.add('on');},8000);
+</script>
+</body></html>
