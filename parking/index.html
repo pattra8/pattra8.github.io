@@ -31,9 +31,9 @@ body{font-family:"Sarabun",sans-serif;background:linear-gradient(180deg,var(--bg
 .hbtn.active{background:var(--gold);border-color:var(--gold);color:#fff;}
 .hbtn.admin-key{border-color:var(--border);color:var(--taupe-mid);background:#fff;}
 .hdr.admin-on .hbtn.admin-key{border-color:var(--gold);color:#fff;background:var(--gold);}
-/* Admin tools live behind one collapsible button, not a row of chips */
+/* Frequent admin actions stay visible; secondary actions use the menu. */
 .tools{position:relative;display:none;}
-.hdr.admin-on .tools{display:block;}
+.admin-toolbar .tools{display:block;}
 .tools-toggle{display:flex;align-items:center;gap:6px;white-space:nowrap;}
 .tools-toggle .caret{transition:transform .18s;font-size:9px;line-height:1;}
 .tools.open .tools-toggle{background:var(--gold);color:#fff;}
@@ -194,6 +194,24 @@ body.edit-mode .map-container::after{
   .logo-wordmark{font-size:14.5px;}
   .tools-toggle{padding:5px 9px;font-size:9px;}
 }
+
+.admin-toolbar{display:none;flex-shrink:0;align-items:center;justify-content:center;gap:10px;padding:10px 20px;background:var(--bg);border-bottom:1px solid var(--border);position:relative;z-index:119;}
+body.parking-admin .admin-toolbar{display:flex;}
+.admin-toolbar-title{font-size:12px;font-weight:600;color:var(--taupe-mid);margin-right:8px;}
+.admin-toolbar .hbtn,.admin-toolbar .hbtn-add{min-height:44px;font-size:12px;letter-spacing:0;white-space:nowrap;}
+.admin-toolbar .hbtn-add{display:flex;background:#fff;color:var(--taupe);border-color:var(--border);}
+.admin-toolbar .hbtn-add:hover{background:var(--gold-pale);}
+.admin-toolbar .save-primary{background:var(--gold);color:#fff;font-weight:700;min-width:112px;}
+.admin-toolbar .save-primary:disabled{background:var(--bg2);color:var(--muted);border-color:var(--border);}
+.admin-toolbar .tools-menu{z-index:130;}
+@media(max-width:768px){
+  .admin-toolbar{padding:8px;gap:6px;flex-wrap:wrap;}
+  .admin-toolbar-title{display:none;}
+  .admin-toolbar .hbtn,.admin-toolbar .hbtn-add{padding:8px 10px;font-size:11px;border-radius:8px;}
+  .admin-toolbar .tools{margin-left:0;}
+  .admin-toolbar .save-primary{min-width:90px;}
+}
+
 /* ── Resident SSO identity + login modal — matches Pattra Center ── */
 .header-btn{background:transparent;border:1px solid var(--gold);color:var(--gold);border-radius:8px;padding:8px 20px;font-family:'IBM Plex Sans Thai',sans-serif;font-size:12px;cursor:pointer;text-decoration:none;transition:all .2s;letter-spacing:.08em;text-transform:uppercase;}
 .header-btn:hover{background:var(--gold);color:#fff;}
@@ -237,16 +255,20 @@ body.edit-mode .map-container::after{
   </a>
   <div class="hdr-btns">
     <div id="headerIdentity"></div>
-    <div class="tools" id="tools">
-      <button class="hbtn tools-toggle" id="toolsBtn" onclick="toggleTools()" aria-expanded="false" aria-controls="toolsMenu">⚙ เครื่องมือ <span class="caret">▾</span></button>
-      <div class="tools-menu" id="toolsMenu">
-        <button class="hbtn" id="editBtn"  onclick="toggleEdit()" style="display:none">✏️ แก้ตำแหน่ง</button>
-        <button class="hbtn" id="alignBtn" onclick="autoAlignAll()" style="display:none">📐 Auto Align</button>
-        <button class="hbtn" id="saveBtn"  onclick="savePositions()" style="display:none">💾 บันทึก</button>
-        <button class="hbtn" id="resetBtn" onclick="resetPositions()" style="display:none">↺ Reset</button>
-        <button class="hbtn" id="backupBtn" onclick="exportLayoutBackup()" style="display:none">⬇ Backup</button>
-        <button class="hbtn-add" id="addBtn" onclick="openAddModal()">＋ เพิ่มช่องจอด</button>
-      </div>
+  </div>
+</div>
+
+<div class="admin-toolbar" role="toolbar" aria-label="จัดการที่จอดรถ">
+  <span class="admin-toolbar-title">จัดการที่จอดรถ</span>
+  <button class="hbtn" id="editBtn" onclick="toggleEdit()" style="display:none">✏️ แก้ตำแหน่ง</button>
+  <button class="hbtn-add" id="addBtn" onclick="openAddModal()">＋ เพิ่มช่องจอด</button>
+  <button class="hbtn save-primary" id="saveBtn" onclick="savePositions()" style="display:none" disabled>💾 บันทึก</button>
+  <div class="tools" id="tools">
+    <button class="hbtn tools-toggle" id="toolsBtn" onclick="toggleTools()" aria-expanded="false" aria-controls="toolsMenu">เพิ่มเติม <span class="caret">▾</span></button>
+    <div class="tools-menu" id="toolsMenu">
+      <button class="hbtn" id="alignBtn" onclick="autoAlignAll()" style="display:none">📐 Auto Align</button>
+      <button class="hbtn" id="resetBtn" onclick="resetPositions()" style="display:none">↺ Reset</button>
+      <button class="hbtn" id="backupBtn" onclick="exportLayoutBackup()" style="display:none">⬇ Backup</button>
     </div>
   </div>
 </div>
@@ -817,6 +839,7 @@ async function syncEditAccess() {
 
 function unlockEditing(roleLabel) {
   isAdmin = true;
+  document.body.classList.add('parking-admin');
   document.getElementById('hdr').classList.add('admin-on');
   document.getElementById('editBtn').style.display = 'block';
   document.getElementById('alignBtn').style.display = 'block';
@@ -829,6 +852,7 @@ function lockEditing() {
   if (editMode) setEditMode(false, { restore: false });
   setToolsOpen(false);
   isAdmin = false;
+  document.body.classList.remove('parking-admin');
   document.getElementById('hdr').classList.remove('admin-on');
   document.getElementById('editBtn').style.display = 'none';
   document.getElementById('alignBtn').style.display = 'none';
