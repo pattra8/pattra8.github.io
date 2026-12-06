@@ -67,6 +67,7 @@ body.edit-mode .edit-hint{display:block;}
 .slot:hover{filter:brightness(1.22);}
 .slot-label{font-family:"Prompt",sans-serif;font-size:12px;font-weight:700;color:white;text-shadow:0 1px 3px rgba(0,0,0,0.35);line-height:1;position:relative;z-index:1;}
 .slot-sub{font-size:8px;color:rgba(255,255,255,0.84);margin-top:2px;position:relative;z-index:1;}
+.slot-number{font-family:"Prompt",sans-serif;font-size:12px;font-weight:700;line-height:1;color:#fff;}
 
 .free   {background:linear-gradient(135deg,#4ade80,#16a34a);}
 .rented {background:linear-gradient(135deg,#f87171,#b91c1c);}
@@ -627,6 +628,7 @@ function applySlotState(el, record) {
   if (subEl) {
     subEl.textContent = record.status || TYPE_STATUS[record.type] || '';
   }
+  emphasizeTemporarySlotNumber(el);
 }
 
 function applyLayout(records) {
@@ -953,6 +955,7 @@ function createSlotEl(data, isNew) {
   del.textContent = '✕';
   del.setAttribute('onclick', 'delSlot(event,this)');
   el.append(label, sub, edit, del);
+  emphasizeTemporarySlotNumber(el);
 
   // Center of map
   const left = data.left || '274px';
@@ -1042,6 +1045,7 @@ function saveEdit() {
   if (labelEl) { labelEl.textContent = newId; labelEl.style.fontSize = labelSize; }
   const subEl = slot.querySelector('.slot-sub');
   if (subEl) subEl.textContent = sub || TYPE_STATUS[type];
+  emphasizeTemporarySlotNumber(slot);
 
   closeEditModal();
   updateCounts();
@@ -1065,6 +1069,20 @@ function injectEditButtons() {
 
 const MIN_SLOT_W = 32;
 const MAX_SLOT_W = 300;
+
+function emphasizeTemporarySlotNumber(slot) {
+  const name = slot.dataset.displayName || slot.dataset.id || '';
+  if (!/^ชั่วคราว(?:\s*[1-3])?$/.test(name.trim())) return;
+  slot.querySelectorAll('.slot-label, .slot-sub').forEach(element => {
+    const text = element.textContent;
+    const match = text.match(/^(.*?)([1-3])$/);
+    if (!match) return;
+    const number = document.createElement('span');
+    number.className = 'slot-number';
+    number.textContent = match[2];
+    element.replaceChildren(document.createTextNode(match[1]), number);
+  });
+}
 
 function getSlotLabelSize(displayName, width) {
   const name = String(displayName || '');
