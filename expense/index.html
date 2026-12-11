@@ -1943,8 +1943,17 @@ function fmtProjectBaht(amount) {
   return `${wholeBaht < 0 ? '-' : ''}฿${Math.abs(wholeBaht).toLocaleString('en-US')}`;
 }
 
-const PROJECT_RAMP = ['#5B2A5E', '#A2395B', '#D9534F', '#EE8A5B', '#F4B678', '#F7D2A0', '#E8A9B5', '#F3CCD2', '#FBE6E0'];
+const PROJECT_RAMP = ['#5B2A5E', '#A2395B', '#D9534F', '#EE8A5B', '#F4B678', '#F7D2A0', '#E8A9B5', '#F3CCD2', '#FBE6E0', '#EEE1CB'];
+// Siam Lava BOQ 013-06-69 Rev.2, sections 3 and 4.2, including overhead.
+const AMPHITHEATER_SHARE = 290682.38 / 1014479.51;
+const AMPHITHEATER_INSTALLMENTS = new Set([
+  'งวด 1 - ค่าก่อสร้างสระว่ายน้ำ/ Amphitheater / ระบบแทงค์ฝังดิน',
+  'งวดที่ 2 งานโครงสร้างสระว่ายน้ำ + amphitheater',
+  'งวดที่ 3 งานโครงสร้างสระว่ายน้ำ + amphitheater',
+]);
+
 const PROJECT_ICONS = {
+  amphitheater: 'M3 20h18M4 16h5v-4h5V8h6',
   pool: 'M3 18c2 0 2.2-1.5 4.5-1.5S9.7 18 12 18s2.2-1.5 4.5-1.5S19 18 21 18M9 14V4M15 14V4M9 7h6M9 10.5h6',
   operating: 'M4 6h16v14H4zM4 10h16M8 3v4M16 3v4M8 14h3M8 17h6',
   entrance: 'M3 21h18M5 21V10M19 21V10M3 10h18M5 10l7-5 7 5M10 21v-5h4v5',
@@ -1993,7 +2002,19 @@ function renderProjects() {
   const categories = Object.entries(REPORT_CATEGORIES).map(([key, label]) => {
     const rows = paid.filter(e => reportCategory(e) === key);
     return { key, label, rows, total: sumNetExpenses(rows) };
-  }).filter(c => c.rows.length).sort((a, b) => b.total - a.total);
+  }).filter(c => c.rows.length);
+  const pool = categories.find(c => c.key === 'pool');
+  const amphitheaterRows = pool?.rows.filter(e => e.date?.startsWith('2026-') &&
+    AMPHITHEATER_INSTALLMENTS.has(e.title?.trim())) || [];
+  const amphitheaterAmounts = new Map(amphitheaterRows.map(e =>
+    [e.id, Math.round(expenseNetAmount(e) * AMPHITHEATER_SHARE * 100) / 100]));
+  const amphitheaterTotal = [...amphitheaterAmounts.values()].reduce((sum, amount) => sum + amount, 0);
+  if (amphitheaterTotal > 0) {
+    pool.label = 'สระว่ายน้ำ';
+    pool.total -= amphitheaterTotal;
+    categories.push({ key: 'amphitheater', label: 'อัฒจันทร์', rows: amphitheaterRows, total: amphitheaterTotal });
+  }
+  categories.sort((a, b) => b.total - a.total);
   categories.forEach((c, i) => {
     c.color = PROJECT_RAMP[Math.min(i, PROJECT_RAMP.length - 1)];
     c.fg = projectTextColor(c.color);
@@ -2005,9 +2026,9 @@ function renderProjects() {
   const maxTotal = Math.max(0, unassignedTotal, ...categories.map(c => c.total));
   const barWidth = amount => maxTotal > 0 ? Math.max(1.5, Math.max(0, amount) / maxTotal * 100).toFixed(2) : 0;
 
-  const itemButton = (e, withMeta) => `<button type="button" data-expense-id="${escapeHtml(e.id)}" onclick="openDetail(this.dataset.expenseId)">
+  const itemButton = (e, withMeta, amount = expenseNetAmount(e)) => `<button type="button" data-expense-id="${escapeHtml(e.id)}" onclick="openDetail(this.dataset.expenseId)">
       <span>${escapeHtml(e.title)}${withMeta ? `<small>${escapeHtml(e.date || '')} · ${REPORT_LABELS[reportCategory(e)]}</small>` : ''}</span>
-      <b>${fmtProjectBaht(expenseNetAmount(e))}</b>
+      <b>${fmtProjectBaht(amount)}</b>
     </button>`;
 
   const mapCats = categories.filter(c => c.total > 0);
@@ -2026,13 +2047,17 @@ function renderProjects() {
     return `<div>
       <button type="button" class="project-row" data-project-row="${c.key}" aria-expanded="${open}" onclick="toggleProject('${c.key}')">
         <span class="project-icon" style="background:${c.color}">${projectIcon(c.key, c.fg)}</span>
-        <span class="project-name"><b>${c.label}</b><small>${fmtProjectBaht(c.total)}</small></span>
+        <span class="project-name"><b>${c.label}</b><small>${fmtProjectBaht(c.total)}${c.key === 'amphitheater' ? ' · จัดสรรตาม BOQ' : ''}</small></span>
         <span class="project-pct">${shareLabel(c.total)}</span>
         <span class="project-bar" aria-hidden="true"><i style="width:${barWidth(c.total)}%"></i></span>
       </button>
       ${open ? `<div class="project-items">
-        ${latest.map(e => itemButton(e, false)).join('')}
-        <button type="button" class="project-all" onclick="openProjectExpenses('${c.key}')">ดูทั้งหมด ${c.rows.length} รายการ ›</button>
+        ${latest.map(e => {
+          const amphitheaterAmount = amphitheaterAmounts.get(e.id) || 0;
+          const amount = c.key === 'amphitheater' ? amphitheaterAmount : expenseNetAmount(e) - amphitheaterAmount;
+          return itemButton(e, false, amount);
+        }).join('')}
+        ${c.key === 'amphitheater' ? '' : `<button type="button" class="project-all" onclick="openProjectExpenses('${c.key}')">ดูทั้งหมด ${c.rows.length} รายการ ›</button>`}
       </div>` : ''}
     </div>`;
   }).join('');
@@ -2072,7 +2097,7 @@ function renderProjects() {
         <div>
           <div class="project-list">${rowsHtml}</div>
           ${unassignedHtml}
-          <p class="project-note">ปัดขึ้นเป็นบาทเต็ม · % จากยอดจริงเทียบยอดจ่ายแล้วสุทธิ</p>
+          <p class="project-note">${amphitheaterTotal > 0 ? 'ยอดอัฒจันทร์รวมงานถังน้ำใต้ดิน จัดสรรจากงวดที่จ่ายแล้วตามสัดส่วน BOQ Rev.2<br>' : ''}ปัดขึ้นเป็นบาทเต็ม · % เทียบยอดจ่ายแล้วสุทธิ</p>
         </div>
       </div>` : '<div class="project-empty">ยังไม่มีรายจ่ายในช่วงนี้</div>'}
     </div>`;
