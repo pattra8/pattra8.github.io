@@ -1007,6 +1007,70 @@
   }
   .drag-handle:hover { background:var(--surface2); color:#6b7280; }
   .drag-handle:active { cursor:grabbing; transform:scale(.92); }
+
+  /* ── SLIP-FIRST FORM (mobile UX 2026-12-16) ── */
+  .slip-hero {
+    margin-bottom:18px; padding:14px; border-radius:var(--r-md);
+    background:var(--accent-bg); border:1px solid color-mix(in srgb, var(--accent) 22%, transparent);
+  }
+  .slip-hero .form-label { font-size:14px; font-weight:700; color:var(--text-hi); text-transform:none; letter-spacing:0; margin-bottom:2px; }
+  .slip-hero-sub { margin:0 0 10px; font-size:13px; line-height:1.45; color:var(--text-mid); }
+  .slip-actions { display:none; grid-template-columns:1fr 1fr; gap:8px; }
+  .slip-btn {
+    min-height:52px; padding:10px 8px; border-radius:var(--r-sm);
+    border:1.5px solid var(--accent); background:var(--surface); color:var(--accent-dk);
+    font-family:inherit; font-size:15px; font-weight:600; cursor:pointer;
+    display:flex; align-items:center; justify-content:center; gap:6px;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .slip-btn:active { transform:scale(.98); }
+  .slip-btn-camera { background:var(--accent); color:#fff; }
+  .slip-hero .upload-zone { background:var(--surface); }
+  .slip-hero .ocr-hint {
+    margin-top:10px; padding:9px 11px; border-radius:var(--r-sm);
+    background:var(--surface); font-size:13px; font-weight:600; line-height:1.45; align-items:flex-start;
+  }
+  .slip-hero .ocr-hint .ocr-spin { margin-top:3px; flex-shrink:0; }
+  .slip-hero .upload-preview:empty { display:none; }
+  .amount-wrap { position:relative; }
+  .amount-prefix {
+    position:absolute; left:12px; top:50%; transform:translateY(-50%);
+    font-size:16px; font-weight:700; color:var(--text-mid); pointer-events:none;
+  }
+  .form-input.amount-input { padding-left:30px; font-family:var(--font-num, inherit); font-weight:700; font-size:17px; }
+  .form-input.autofilled { animation:autofillFlash 2.4s ease; }
+  @keyframes autofillFlash {
+    0%,40% { border-color:#1f9d55; box-shadow:0 0 0 3px rgba(31,157,85,.18); background:#f1fbf5; }
+    100%   { box-shadow:none; }
+  }
+  /* Touch devices: two big buttons (camera / library) instead of a drop zone. */
+  @media (hover:none) and (pointer:coarse) {
+    .slip-actions { display:grid; }
+    .slip-hero .upload-zone { display:none; }
+  }
+  @media(max-width:580px) {
+    /* iOS Safari zooms into any field under 16px — keep every control at 16px. */
+    #expenseModal .form-input, #expenseModal .form-select, #expenseModal .form-textarea,
+    #expenseModal .category-select, #expenseModal input[type="date"] { font-size:16px; min-height:48px; }
+    #expenseModal .form-input.amount-input { font-size:19px; }
+    #expenseModal .title-hero .form-input { font-size:16px; min-height:48px; }
+    #expenseModal input[type="date"] { letter-spacing:0; padding-inline:11px; }
+    #expenseModal .form-row { grid-template-columns:1fr 1fr; gap:10px; }
+    #expenseModal .form-label, #expenseModal .title-hero .form-label {
+      font-size:13px; text-transform:none; letter-spacing:0; color:var(--text-mid);
+    }
+    #expenseModal .slip-hero .form-label { font-size:15px; color:var(--text-hi); }
+    #expenseModal .form-group { margin-bottom:14px; }
+    #expenseModal .type-btn { min-height:44px; font-size:14px; }
+    #expenseModal .refund-shortcut { font-size:13px; padding:6px 0; }
+    #expenseModal .upload-preview { gap:10px; }
+    #expenseModal .preview-item, #expenseModal .preview-item .preview-box { width:96px; }
+    #expenseModal .preview-item .preview-box { height:96px; }
+    #expenseModal .preview-remove { width:28px; height:28px; top:-8px; right:-8px; font-size:13px; }
+    #expenseModal .modal-actions { padding-bottom:env(safe-area-inset-bottom); }
+    #expenseModal .modal-actions .btn { min-height:48px; font-size:15px; }
+    #expenseModal .modal-actions #expenseSaveBtn { flex:1; justify-content:center; text-align:center; }
+  }
 </style>
 </head>
 <body>
@@ -1113,6 +1177,47 @@
       <div class="modal-title" id="modalTitle">เพิ่มรายจ่ายใหม่</div>
       <button class="modal-close" type="button" onclick="closeModal('expenseModal')" aria-label="ปิด">×</button>
     </div>
+    <div class="form-group slip-hero">
+      <label class="form-label" id="fAttachmentLabel">แนบสลิป / รูปภาพ</label>
+      <p class="slip-hero-sub">แนบสลิปก่อน ระบบจะอ่านยอดเงิน วันที่ และชื่อรายการให้เอง</p>
+      <div class="slip-actions">
+        <button type="button" class="slip-btn slip-btn-camera" onclick="document.getElementById('cameraInput').click()"><span aria-hidden="true">📷</span> ถ่ายรูปสลิป</button>
+        <button type="button" class="slip-btn" onclick="document.getElementById('fileInput').click()"><span aria-hidden="true">🖼️</span> เลือกรูป / ไฟล์</button>
+      </div>
+      <div class="upload-zone compact-upload" id="uploadZone"
+           onclick="document.getElementById('fileInput').click()"
+           ondragover="handleDragOver(event)" ondrop="handleDrop(event)"
+           ondragleave="this.classList.remove('drag')">
+        <input type="file" id="fileInput" multiple accept="image/*,.pdf,.doc,.docx,.xls,.xlsx,.csv" onchange="handleFiles(event)">
+        <div class="upload-icon">📎</div>
+        <div class="upload-text">ลากไฟล์มาวาง หรือคลิกเพื่อเลือก<br><small>รองรับรูป, PDF, Word, Excel, CSV หลายไฟล์พร้อมกัน</small></div>
+      </div>
+      <input type="file" id="cameraInput" accept="image/*" capture="environment" hidden onchange="handleFiles(event)">
+      <div class="ocr-hint" id="ocrHint" style="display:none" role="status" aria-live="polite"></div>
+      <div class="upload-preview" id="uploadPreview"></div>
+      <div class="save-progress" id="saveProgress">
+        <div class="save-progress-head">
+          <div class="save-progress-title" id="saveProgressTitle">กำลังบันทึกข้อมูล...</div>
+          <div class="save-progress-pct" id="saveProgressPct">0%</div>
+        </div>
+        <div class="save-progress-bar"><div class="save-progress-fill" id="saveProgressFill"></div></div>
+        <div class="save-progress-text" id="saveProgressText">กำลังเตรียมข้อมูล...</div>
+      </div>
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label class="form-label" for="fAmount">จำนวนเงิน (บาท) *</label>
+        <div class="amount-wrap"><span class="amount-prefix" aria-hidden="true">฿</span><input class="form-input amount-input" type="number" id="fAmount" placeholder="0.00" inputmode="decimal" step="0.01" min="0" enterkeyhint="next"></div>
+      </div>
+      <div class="form-group">
+        <label class="form-label" id="fDateLabel" for="fDate">วันที่จ่าย *</label>
+        <input class="form-input" type="date" id="fDate">
+      </div>
+    </div>
+    <div class="form-group title-hero">
+      <label class="form-label" id="fTitleLabel">ชื่อรายการ *</label>
+      <input class="form-input" id="fTitle" placeholder="เช่น ค่าไฟส่วนกลาง ธ.ค." enterkeyhint="done" autocomplete="off">
+    </div>
     <div class="form-group">
       <div class="form-label-row">
         <label class="form-label">ประเภทรายการ</label>
@@ -1157,51 +1262,16 @@
         <button type="button" class="category-btn" data-cost-category="อื่น ๆ" onclick="setCostCategory('อื่น ๆ')" aria-checked="false" role="radio"><span class="category-icon">✨</span><span>อื่น ๆ</span></button>
       </div>
     </div>
-    <div class="form-group title-hero">
-      <label class="form-label" id="fTitleLabel">ชื่อรายการ *</label>
-      <input class="form-input" id="fTitle" placeholder="">
-    </div>
-    <div class="form-row">
-      <fieldset class="form-group report-field" style="border:0;padding:0">
+    <fieldset class="form-group report-field" style="border:0;padding:0">
       <legend class="form-label">โปรเจค</legend>
       <div class="report-select" id="reportFormOptions"></div>
     </fieldset>
-    <div class="form-group">
-        <label class="form-label">จำนวนเงิน (บาท) *</label>
-        <input class="form-input" type="number" id="fAmount" placeholder="0">
-        <div class="ocr-hint" id="ocrHint" style="display:none"></div>
-      </div>
-      <div class="form-group">
-        <label class="form-label" id="fDateLabel">วันที่จ่าย *</label>
-        <input class="form-input" type="date" id="fDate">
-      </div>
-    </div>
     <div class="form-group">
       <label class="form-label">สถานะ</label>
       <select class="form-select" id="fStatus">
         <option value="paid">จ่ายแล้ว ✅</option>
         <option value="pending">รอดำเนินการ ⏳</option>
       </select>
-    </div>
-    <div class="form-group">
-      <label class="form-label" id="fAttachmentLabel">แนบสลิป / รูปภาพ</label>
-      <div class="upload-zone compact-upload" id="uploadZone"
-           onclick="document.getElementById('fileInput').click()"
-           ondragover="handleDragOver(event)" ondrop="handleDrop(event)"
-           ondragleave="this.classList.remove('drag')">
-        <input type="file" id="fileInput" multiple accept="image/*,.pdf,.doc,.docx,.xls,.xlsx,.csv" onchange="handleFiles(event)">
-        <div class="upload-icon">📎</div>
-        <div class="upload-text">แตะเพื่อแนบสลิป / รูปภาพ<br><small>รองรับรูป, PDF, Word, Excel, CSV หลายไฟล์พร้อมกัน</small></div>
-      </div>
-      <div class="upload-preview" id="uploadPreview"></div>
-      <div class="save-progress" id="saveProgress">
-        <div class="save-progress-head">
-          <div class="save-progress-title" id="saveProgressTitle">กำลังบันทึกข้อมูล...</div>
-          <div class="save-progress-pct" id="saveProgressPct">0%</div>
-        </div>
-        <div class="save-progress-bar"><div class="save-progress-fill" id="saveProgressFill"></div></div>
-        <div class="save-progress-text" id="saveProgressText">กำลังเตรียมข้อมูล...</div>
-      </div>
     </div>
     <div class="form-group">
       <label class="form-label">รายละเอียด / หมายเหตุ <span style="font-weight:400;color:var(--text-lo)">(ไม่บังคับ)</span></label>
@@ -1310,7 +1380,7 @@ async function init() {
   bindReorder();
   bindModalScrollLock();
   renderDashboard();
-  document.getElementById('fDate').value = new Date().toISOString().split('T')[0];
+  document.getElementById('fDate').value = localDateValue();
   if (usingFirestore) {
     await authenticateExpenseAccess();
     localStorage.removeItem(EXPENSES_STORAGE_KEY);
@@ -3110,7 +3180,7 @@ function openAddModal() {
   document.getElementById('uploadPreview').innerHTML='';
   setOcrHint('');
   setExpenseSaveState(false);
-  document.getElementById('fDate').value=new Date().toISOString().split('T')[0];
+  document.getElementById('fDate').value=localDateValue();
   setType('recurring'); showExpenseModal();
   rememberExpenseFormSnapshot();
 }
@@ -3435,7 +3505,10 @@ async function deleteExpense(id) {
 function handleFiles(e){processFiles(Array.from(e.target.files));e.target.value='';}
 function handleDragOver(e){e.preventDefault();document.getElementById('uploadZone').classList.add('drag');}
 function handleDrop(e){e.preventDefault();document.getElementById('uploadZone').classList.remove('drag');processFiles(Array.from(e.dataTransfer.files));}
-function processFiles(files){
+async function processFiles(rawFiles){
+  if (!rawFiles.length) return;
+  if (rawFiles.some(f => (f.type || '').startsWith('image/'))) setOcrHint('กำลังเตรียมรูป…', 'loading');
+  const files = await Promise.all(rawFiles.map(shrinkImageFile));
   files.forEach(file=>{
     currentSlips.push(normalizeAttachment({
       file,
@@ -3488,6 +3561,48 @@ function isPlausibleSlipDate(d){
   const now = Date.now(), DAY = 86400000;
   return t <= now + 2*DAY && t >= now - 366*DAY;
 }
+function localDateValue(d = new Date()){
+  const pad = n => String(n).padStart(2, '0');
+  return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+}
+// iPhone photos are 3–8 MB: shrink to ≤2000px JPEG before OCR + upload so
+// both are fast on mobile data. Any failure keeps the original file.
+async function shrinkImageFile(file){
+  try {
+    if (!/^image\/(jpeg|png|heic|heif|webp)$/i.test(file.type || '') || file.size < 900 * 1024) return file;
+    const bmp = await createImageBitmap(file);
+    const scale = Math.min(1, 2000 / Math.max(bmp.width, bmp.height));
+    const w = Math.round(bmp.width * scale), h = Math.round(bmp.height * scale);
+    const canvas = document.createElement('canvas');
+    canvas.width = w; canvas.height = h;
+    canvas.getContext('2d').drawImage(bmp, 0, 0, w, h);
+    bmp.close?.();
+    const blob = await new Promise(res => canvas.toBlob(res, 'image/jpeg', 0.86));
+    if (!blob || blob.size >= file.size) return file;
+    const name = (file.name || 'slip').replace(/\.[^.]+$/, '') + '.jpg';
+    return new File([blob], name, { type: 'image/jpeg', lastModified: file.lastModified });
+  } catch (err) {
+    console.warn('shrinkImageFile skipped', err);
+    return file;
+  }
+}
+function flashAutofilled(ids){
+  ids.forEach(id => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.classList.remove('autofilled');
+    void el.offsetWidth;
+    el.classList.add('autofilled');
+    setTimeout(() => el.classList.remove('autofilled'), 2400);
+  });
+}
+function syncOcrSaveButton(){
+  const btn = document.getElementById('expenseSaveBtn');
+  if (!btn || isSavingExpense) return;
+  const reading = queuedOcrImages.length > 0;
+  btn.disabled = reading;
+  btn.textContent = reading ? 'กำลังอ่านสลิป…' : 'บันทึก';
+}
 function fileToBase64(file){
   return new Promise((resolve, reject)=>{
     const reader = new FileReader();
@@ -3502,14 +3617,19 @@ function setOcrHint(msg, state){
   el.className = 'ocr-hint' + (state ? ' ' + state : '');
   el.innerHTML = msg ? (state === 'loading' ? '<span class="ocr-spin"></span>' : '') + escapeHtml(msg) : '';
   el.style.display = msg ? 'flex' : 'none';
+  syncOcrSaveButton();
 }
 async function requestSlipOcr(file, idToken){
   const imageBase64 = await fileToBase64(file);
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(), 30000);
   const res = await fetch(EXPENSE_OCR_URL, {
     method: 'POST',
+    signal: ctrl.signal,
     headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + idToken },
     body: JSON.stringify({ imageBase64, mimeType: file.type }),
   });
+  clearTimeout(timer);
   const data = await res.json().catch(()=>({}));
   if (!res.ok || !data.ok) throw new Error(data.error || 'ocr_failed');
   return data;
@@ -3525,15 +3645,18 @@ function applyAttachmentOcr(){
   }
 
   const filled = [];
+  const filledIds = [];
   if (slip && slip !== lastAutofilledSlip) {
     const amountEl = document.getElementById('fAmount');
     if (slip.amount > 0 && !amountEl.value) {
       amountEl.value = slip.amount;
       filled.push('ยอดเงิน');
+      filledIds.push('fAmount');
     }
     const titleEl = document.getElementById('fTitle');
     if (slip.memo && !titleEl.value.trim()) {
       titleEl.value = slip.memo;
+      filledIds.push('fTitle');
       filled.push(currentType === 'refund' ? 'ชื่อรายการคืนเงิน' : 'ชื่อรายจ่าย');
     }
     const detailEl = document.getElementById('fDetail');
@@ -3546,6 +3669,7 @@ function applyAttachmentOcr(){
       if (dateEl.value !== slip.date) {
         dateEl.value = slip.date;
         filled.push('วันที่');
+        filledIds.push('fDate');
       }
     }
     if (slip.category && COST_CATEGORY_EMOJI[slip.category]) {
@@ -3555,6 +3679,7 @@ function applyAttachmentOcr(){
       }
     }
     lastAutofilledSlip = slip;
+    flashAutofilled(filledIds);
   }
   if (queuedOcrImages.length) return;
   if (!detectedStatus && paid && pending) {
@@ -3603,6 +3728,7 @@ async function tryAutofillFromQueuedSlips(){
     }
   } finally {
     ocrInFlight = false;
+    syncOcrSaveButton();
     if (queuedOcrImages.length) tryAutofillFromQueuedSlips();
   }
 }
@@ -3613,7 +3739,7 @@ function renderPreview(){
     const body = att.kind === 'image' && attachmentSource(att)
       ? `<img class="preview-img" src="${attachmentSource(att)}" title="แตะเพื่อดูรูปใหญ่" onclick="previewSlip(${i})">`
       : `<div class="preview-file" title="แตะเพื่อเปิดไฟล์" onclick="previewSlip(${i})"><strong>${attachmentBadge(att.kind)}</strong><span>${escapeHtml(att.name)}</span></div>`;
-    return `<div class="preview-item"><div class="preview-box">${body}</div><div class="preview-cap">🔍 แตะเพื่อดู · ${escapeHtml(att.name)}</div><button class="preview-remove" onclick="event.stopPropagation();removeSlip(${i})">✕</button></div>`;
+    return `<div class="preview-item"><div class="preview-box">${body}</div><div class="preview-cap">${escapeHtml(att.name)}</div><button class="preview-remove" type="button" aria-label="ลบไฟล์แนบ" onclick="event.stopPropagation();removeSlip(${i})">✕</button></div>`;
   }).join('');
 }
 function previewSlip(i){ openAttachment(currentSlips, i); }
