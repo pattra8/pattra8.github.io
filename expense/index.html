@@ -1125,6 +1125,141 @@
     .expense-card .expense-side .status-badge.pending { display:inline-flex; font-size:11.5px; padding:2px 8px; animation:none; }
     .container { padding-bottom:calc(96px + env(safe-area-inset-bottom)); }
   }
+
+  /* ── Mobile redesign v2 (2026-12-17) ──
+     One focus: the month total. Month ‹ ›, pending box, type chips,
+     plain day headings over white day cards, icon rows, whole-baht amounts,
+     labelled FAB, and a full-height add sheet that can only scroll up/down. */
+  .page-tab .ts, .mh-arrow, .mh-sub, .mh-pending, .type-chips, .type-ico, .amt-whole, .fab-label, .mc-baht, .more-toggle, .status-slot { display:none; }
+  .mh-nav { display:contents; }
+  @media(max-width:580px) {
+    .page-tab .tl { display:none; }
+    .page-tab .ts { display:inline; }
+    .page-tab { font-size:15px; white-space:nowrap; }
+
+    .month-card { display:block; padding:14px 16px 16px; border-radius:20px; }
+    .mh-nav { display:flex; align-items:center; justify-content:space-between; gap:8px; }
+    .mh-arrow {
+      display:grid; place-items:center; width:44px; height:44px; flex:none;
+      border:1px solid var(--border); border-radius:12px; background:var(--surface);
+      font-size:22px; line-height:1; color:var(--text-mid); cursor:pointer; font-family:inherit;
+    }
+    .mc-month { font-size:16px; text-align:center; }
+    .mc-month .mc-pre { display:none; }
+    .mc-month b { color:var(--text-mid); font-weight:600; }
+    .mc-amount { text-align:center; font-size:44px; margin-top:8px; letter-spacing:-.03em; }
+    .mc-baht { display:inline; font-size:24px; color:var(--text-lo); margin-right:3px; vertical-align:6px; }
+    .mc-unit { display:none; }
+    .mh-sub { display:block; text-align:center; font-size:14px; color:var(--text-mid); margin-top:4px; }
+    .mh-pending {
+      display:flex; width:100%; align-items:center; justify-content:space-between; gap:10px;
+      margin-top:12px; min-height:46px; padding:10px 14px; border:0; border-radius:12px;
+      background:var(--amber-bg); color:#7a4b0c; font-family:inherit; font-size:14.5px; font-weight:600; cursor:pointer;
+    }
+    .mh-pending b { font-weight:700; }
+    .mh-pending-r { font-weight:700; white-space:nowrap; }
+    .mh-pending.on { outline:2px solid var(--amber); }
+
+    #dashMonthFilter, #dashStatusFilter { display:none; }
+    .transaction-toolbar { display:block; }
+    .transaction-toolbar .search-wrap { width:100%; }
+    .type-chips {
+      display:flex; gap:8px; overflow-x:auto; padding:8px 0 4px; margin:0 -2px;
+      scrollbar-width:none; -webkit-overflow-scrolling:touch;
+    }
+    .type-chips::-webkit-scrollbar { display:none; }
+    .type-chip {
+      flex:none; height:38px; padding:0 15px; border-radius:999px; border:1px solid var(--border);
+      background:var(--surface); color:var(--text-mid); font-family:inherit; font-size:14px; font-weight:600; cursor:pointer;
+    }
+    .type-chip.on { background:var(--text-hi); border-color:var(--text-hi); color:#fff; }
+
+    .amt-full { display:none; }
+    .amt-whole { display:inline; }
+
+    /* list: plain day heading, then a white card of rows */
+    .day-sheet { background:none; border:0; box-shadow:none; overflow:visible; border-radius:0; }
+    .day-block { display:block; }
+    .day-block + .day-block { border-top:0; }
+    .day-date {
+      display:flex; gap:6px; align-items:baseline; padding:16px 6px 7px;
+      background:none; border:0; font-size:14px; font-weight:700; color:var(--text-mid);
+    }
+    .day-date span { order:-1; display:inline; margin:0; font-size:14px; font-weight:700; color:var(--text-mid); }
+    .day-items {
+      display:block; background:var(--surface); border:1px solid var(--border); border-radius:16px;
+      overflow:hidden; box-shadow:var(--shadow-sm);
+    }
+    .expense-card, .expense-card:has(> .drag-handle) {
+      grid-template-columns:38px minmax(0,1fr) auto; grid-template-areas:"ico info side";
+      column-gap:12px; align-items:center; padding:12px 14px; min-height:64px;
+    }
+    .expense-card + .expense-card { border-top:1px solid var(--surface2); }
+    .expense-card > .drag-handle { display:none; }
+    .type-ico {
+      display:grid; place-items:center; grid-area:ico; width:38px; height:38px; border-radius:11px;
+      font-size:18px; background:var(--surface2);
+    }
+    .type-ico.t-maintenance { background:var(--rose-bg); }
+    .type-ico.t-recurring { background:var(--ok-bg); }
+    .type-ico.t-investment { background:var(--amber-bg); }
+    .type-ico.t-refund { background:var(--refund-bg); }
+    .expense-card .expense-title { font-size:16px; line-height:1.38; }
+    .expense-card .expense-meta { margin-top:2px; font-size:13px; color:var(--text-lo); }
+    .expense-card .expense-type-inline, .expense-card .cat-ic, .expense-card .expense-date,
+    .expense-card .expense-note-inline { display:none; }
+    .expense-card .expense-category-badge, .expense-card .expense-evidence { font-size:13px; color:var(--text-lo); }
+    .expense-card .expense-amount { font-size:17px; }
+    .expense-card .expense-side { justify-content:center; }
+    .expense-card .expense-info > .expense-meta::before,
+    .expense-card .expense-meta > .expense-category-badge::before { content:none; display:none; }
+    #pageDashboard > .type-chips { order:3; margin:-2px 0 10px; }
+
+    /* FAB: labelled pill */
+    .fab.visible {
+      width:auto; height:56px; padding:0 22px 0 18px; border-radius:999px; gap:6px;
+      right:16px; bottom:calc(18px + env(safe-area-inset-bottom));
+      font-size:17px; font-weight:700; box-shadow:0 8px 20px rgba(196,122,44,.4);
+    }
+    .fab-plus { font-size:24px; font-weight:400; line-height:1; }
+    .fab-label { display:inline; }
+
+    /* add form: full-height sheet, vertical scroll only */
+    #expenseModal.modal-overlay { align-items:flex-end; justify-content:stretch; padding:0; }
+    #expenseModal .modal {
+      width:100%; max-width:100%; height:calc(100% - max(12px, env(safe-area-inset-top)));
+      max-height:none; margin:0; border-radius:22px 22px 0 0;
+      overflow-x:hidden; overflow-x:clip; overflow-y:auto; touch-action:pan-y;
+      padding:16px 18px 0; display:flex; flex-direction:column;
+    }
+    #expenseModal .modal > * { flex-shrink:0; }
+    #expenseModal .modal-head {
+      position:sticky; top:-16px; z-index:3; background:var(--surface);
+      margin:-16px -18px 12px; padding:14px 16px 10px; border-bottom:1px solid var(--surface2);
+    }
+    #expenseModal .modal-close { width:44px; height:44px; font-size:22px; }
+    #expenseModal .form-group, #expenseModal .form-row > *, #expenseModal .slip-actions > *,
+    #expenseModal .type-toggle > *, #expenseModal input, #expenseModal select { min-width:0; max-width:100%; }
+    #expenseModal .slip-hero-sub { overflow-wrap:anywhere; }
+    #expenseModal input[type="date"]::-webkit-date-and-time-value { text-align:left; }
+    #expenseModal .amount-row { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); column-gap:10px; }
+    #expenseModal .amount-row > .form-group:first-child { grid-column:1 / -1; }
+    #expenseModal .amount-row .amount-wrap .amount-input { font-size:26px; font-weight:700; min-height:60px; }
+    #expenseModal .amount-row .amount-prefix { font-size:20px; }
+    #expenseModal .status-slot { display:block; }
+    #expenseModal .status-slot > .form-group { margin:0; }
+    #expenseModal .type-toggle { grid-template-columns:repeat(4,minmax(0,1fr)); }
+    #expenseModal .type-btn { min-height:52px; padding:6px 2px; font-size:13px; line-height:1.25; white-space:normal; }
+    #expenseModal .more-toggle {
+      display:block; width:100%; min-height:44px; margin:2px 0 8px; padding:0; border:0; background:none;
+      text-align:left; font-family:inherit; font-size:15px; font-weight:600; color:var(--accent-dk); cursor:pointer;
+    }
+    #expenseModal .more-detail { display:none; }
+    #expenseModal.more-open .more-detail { display:block; }
+    #expenseModal.more-open .more-toggle { display:none; }
+    #expenseModal .modal-actions { bottom:0; margin:auto -18px 0; padding:12px 18px calc(12px + env(safe-area-inset-bottom)); }
+    #expenseModal .modal-actions #expenseCancelBtn { flex:0 0 96px; justify-content:center; }
+  }
 </style>
 </head>
 <body>
@@ -1152,9 +1287,9 @@
 <!-- CONTAINER -->
 <div class="container">
   <div class="page-tabs">
-    <button class="page-tab active" data-page="dashboard" aria-pressed="true" onclick="showPage('dashboard')">รายจ่ายประจำเดือน</button>
-    <button class="page-tab" data-page="expenses" aria-pressed="false" onclick="showPage('expenses', true)">รายจ่ายทั้งหมด</button>
-    <button class="page-tab" data-page="projects" aria-pressed="false" onclick="showPage('projects')">รายจ่ายตามโปรเจค</button>
+    <button class="page-tab active" data-page="dashboard" aria-pressed="true" onclick="showPage('dashboard')"><span class="tl">รายจ่ายประจำเดือน</span><span class="ts">รายเดือน</span></button>
+    <button class="page-tab" data-page="expenses" aria-pressed="false" onclick="showPage('expenses', true)"><span class="tl">รายจ่ายทั้งหมด</span><span class="ts">ทั้งหมด</span></button>
+    <button class="page-tab" data-page="projects" aria-pressed="false" onclick="showPage('projects')"><span class="tl">รายจ่ายตามโปรเจค</span><span class="ts">โปรเจค</span></button>
   </div>
 
   <!-- DASHBOARD -->
@@ -1181,6 +1316,7 @@
         <option value="pending">รอดำเนินการ</option>
       </select>
     </div>
+    <div class="type-chips" id="dashTypeChips" role="group" aria-label="กรองตามประเภท"></div>
     <div class="expense-list" id="recentList"></div>
   </div>
 
@@ -1258,7 +1394,7 @@
         <div class="save-progress-text" id="saveProgressText">กำลังเตรียมข้อมูล...</div>
       </div>
     </div>
-    <div class="form-row">
+    <div class="form-row amount-row">
       <div class="form-group">
         <label class="form-label" for="fAmount">จำนวนเงิน (บาท) *</label>
         <div class="amount-wrap"><span class="amount-prefix" aria-hidden="true">฿</span><input class="form-input amount-input" type="number" id="fAmount" placeholder="0.00" inputmode="decimal" step="0.01" min="0" enterkeyhint="next"></div>
@@ -1267,6 +1403,7 @@
         <label class="form-label" id="fDateLabel" for="fDate">วันที่จ่าย *</label>
         <input class="form-input" type="date" id="fDate">
       </div>
+      <div class="form-group status-slot" id="statusSlot"></div>
     </div>
     <div class="form-group title-hero">
       <label class="form-label" id="fTitleLabel">ชื่อรายการ *</label>
@@ -1316,18 +1453,19 @@
         <button type="button" class="category-btn" data-cost-category="อื่น ๆ" onclick="setCostCategory('อื่น ๆ')" aria-checked="false" role="radio"><span class="category-icon">✨</span><span>อื่น ๆ</span></button>
       </div>
     </div>
-    <fieldset class="form-group report-field" style="border:0;padding:0">
+    <button type="button" class="more-toggle" id="moreToggle" onclick="setMoreFields(true)">＋ โปรเจค / หมายเหตุ</button>
+    <fieldset class="form-group report-field more-detail" style="border:0;padding:0">
       <legend class="form-label">โปรเจค</legend>
       <div class="report-select" id="reportFormOptions"></div>
     </fieldset>
-    <div class="form-group">
-      <label class="form-label">สถานะ</label>
+    <div class="form-group" id="statusGroup">
+      <label class="form-label" for="fStatus">สถานะ</label>
       <select class="form-select" id="fStatus">
         <option value="paid">จ่ายแล้ว ✅</option>
         <option value="pending">รอดำเนินการ ⏳</option>
       </select>
     </div>
-    <div class="form-group">
+    <div class="form-group more-detail">
       <label class="form-label">รายละเอียด / หมายเหตุ <span style="font-weight:400;color:var(--text-lo)">(ไม่บังคับ)</span></label>
       <textarea class="form-textarea" id="fDetail" placeholder="รายละเอียดเพิ่มเติม..."></textarea>
     </div>
@@ -1348,7 +1486,7 @@
 </div>
 
 <!-- FAB — admin only -->
-<button class="fab" id="fabAdd" onclick="openAddModal()">+</button>
+<button class="fab" id="fabAdd" onclick="openAddModal()" aria-label="เพิ่มรายจ่าย"><span class="fab-plus">+</span><span class="fab-label">เพิ่มรายจ่าย</span></button>
 
 <!-- LIGHTBOX -->
 <div class="lightbox" id="lightbox" onclick="closeLightbox()">
@@ -1728,6 +1866,11 @@ function showPage(page, resetProject = false) {
 }
 
 function fmt(n) { return '฿'+Number(n).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2}); }
+// Lists show whole baht on phones; the detail view keeps satang.
+function fmtWhole(n) { return '฿'+Math.round(Math.abs(Number(n)||0)).toLocaleString('en-US'); }
+function moneyPair(full, whole) { return `<span class="amt-full">${full}</span><span class="amt-whole">${whole}</span>`; }
+const isPhoneView = () => window.matchMedia('(max-width:580px)').matches;
+const TYPE_ICON = { recurring:'🔄', investment:'📈', maintenance:'🔧', general:'📦', refund:'↩️' };
 function isRefundExpense(expense) { return expense?.type === 'refund'; }
 function expenseNetAmount(expense) {
   const amount = Math.abs(Number(expense?.amount || 0));
@@ -1954,13 +2097,55 @@ function renderMonthHero() {
   const tot = sumNetExpenses(me);
   const whole = Math.round(Math.abs(Number(tot || 0))).toLocaleString('en-US');
   const sign = Math.round(Number(tot || 0)) < 0 ? '-' : '';
+  const pending = me.filter(e => e.status !== 'paid');
+  const pendingOn = activeDashboardStatus === 'pending';
   document.getElementById('monthHeroCard').innerHTML = `
-    <h1 class="mc-month">รายจ่ายสุทธิ เดือน<b>${MONTH_TH[mi]}</b> ${yr}</h1>
-    <div class="mc-amount">${sign}${whole}<span class="mc-unit">บาท</span></div>`;
+    <div class="mh-nav">
+      <button type="button" class="mh-arrow" onclick="stepDashMonth(-1)" aria-label="เดือนก่อนหน้า">‹</button>
+      <h1 class="mc-month"><span class="mc-pre">รายจ่ายสุทธิ เดือน</span><b>${MONTH_TH[mi]}</b> ${yr}</h1>
+      <button type="button" class="mh-arrow" onclick="stepDashMonth(1)" aria-label="เดือนถัดไป">›</button>
+    </div>
+    <div class="mc-amount"><span class="mc-baht">฿</span>${sign}${whole}<span class="mc-unit">บาท</span></div>
+    <div class="mh-sub">${me.length} รายการ</div>
+    ${pending.length ? `<button type="button" class="mh-pending${pendingOn ? ' on' : ''}" onclick="togglePendingFilter()" aria-pressed="${pendingOn}">
+      <span>⏳ รอดำเนินการ <b>${pending.length}</b> รายการ</span>
+      <span class="mh-pending-r">${pendingOn ? 'ดูทั้งหมด ✕' : `${fmtWhole(sumNetExpenses(pending))} ›`}</span>
+    </button>` : ''}`;
+}
+function stepDashMonth(delta) {
+  const sel = document.getElementById('dashMonthFilter');
+  const {yr,mi} = getMonthFilter();
+  const d = new Date(yr, mi + delta, 1);
+  const val = `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}`;
+  if (![...sel.options].some(o => o.value === val)) sel.add(new Option(monthOptionLabel(val), val));
+  sel.value = val;
+  renderDashboard();
+}
+function togglePendingFilter() {
+  const next = activeDashboardStatus === 'pending' ? '' : 'pending';
+  const sel = document.getElementById('dashStatusFilter');
+  if (sel) sel.value = next;
+  setDashboardStatusFilter(next);
+}
+let activeDashboardType = null;
+function setDashboardTypeFilter(value) {
+  activeDashboardType = value || null;
+  renderDashboard();
+}
+function renderTypeChips() {
+  const box = document.getElementById('dashTypeChips');
+  if (!box) return;
+  const chips = [['', 'ทั้งหมด'], ['maintenance', '🔧 ซ่อมบำรุง'], ['recurring', '🔄 ประจำ'],
+    ['investment', '📈 ลงทุน'], ['general', '📦 ทั่วไป']];
+  box.innerHTML = chips.map(([v, label]) => {
+    const on = (activeDashboardType || '') === v;
+    return `<button type="button" class="type-chip${on ? ' on' : ''}" aria-pressed="${on}" onclick="setDashboardTypeFilter('${v}')">${label}</button>`;
+  }).join('');
 }
 
 function dashboardExpenseMatchesActiveFilters(expense) {
-  return !activeDashboardStatus || expense.status === activeDashboardStatus;
+  return (!activeDashboardStatus || expense.status === activeDashboardStatus)
+    && (!activeDashboardType || expense.type === activeDashboardType);
 }
 
 function getDashboardSearchItems() {
@@ -1979,7 +2164,9 @@ function getMonthExpenseItems() {
 function renderMonthTxn() {
   const q = getExpenseSearchQuery('month');
   renderMonthHero();
-  const searchAllMonths = !document.getElementById('dashMonthFilter')?.value;
+  renderTypeChips();
+  // Phones have no month dropdown (‹ › instead), so search there always spans every month.
+  const searchAllMonths = !document.getElementById('dashMonthFilter')?.value || isPhoneView();
   const sourceItems = q
     ? (searchAllMonths ? getDashboardSearchItems() : getMonthExpenseItems())
     : getMonthExpenseItems();
@@ -1998,7 +2185,7 @@ function renderMonthTxn() {
   txnTitle.textContent = (q || filterLabels.length) ? title + extra : '';
   txnTitle.parentElement.hidden = !(q || filterLabels.length);
   // Drag-reorder only when admin is viewing a clean month slice (no search or status filter).
-  const reorderable = isAdmin && !q && !activeDashboardStatus;
+  const reorderable = isAdmin && !q && !activeDashboardStatus && !activeDashboardType && !isPhoneView();
   document.getElementById('recentList').innerHTML = me.length
     ? expenseListHtml(me,false,reorderable,{triage:!reorderable && !activeDashboardStatus})
     : `<div class="empty-state"><div class="empty-icon">📭</div><div class="empty-text">${q ? `ไม่พบรายการ${searchAllMonths ? 'จากทุกเดือน' : 'ในเดือนนี้'}` : 'ไม่มีรายการในเดือนนี้'}</div></div>`;
@@ -3162,7 +3349,7 @@ function weekdayShort(d) {
 // cards stay direct children of .expense-list exactly as before.
 function listZoneHtml(label, total, variant='') {
   return `<div class="list-zone ${variant}"><span class="lz-l">${escapeHtml(label)}</span>` +
-    `<span class="lz-r">${fmt(Math.abs(total))}</span></div>`;
+    `<span class="lz-r">${moneyPair(fmt(Math.abs(total)), fmtWhole(total))}</span></div>`;
 }
 function triageCardHtml(e) {
   const files = attachmentCount(e);
@@ -3175,7 +3362,7 @@ function triageCardHtml(e) {
     : '';
   return `<div class="triage-card" onclick="openDetail('${e.id}')">
     <div class="tc-top"><div class="tc-t">${escapeHtml(e.title)}</div>
-      <div class="tc-a">${fmtExpenseAmount(e)}</div></div>
+      <div class="tc-a">${moneyPair(fmtExpenseAmount(e), (isRefundExpense(e) ? '+' : '') + fmtWhole(e.amount))}</div></div>
     <div class="tc-m">${escapeHtml(meta)}</div>${btns}</div>`;
 }
 function expenseListHtml(list, showAdmin, reorderable, opts = {}) {
@@ -3218,7 +3405,7 @@ function expenseCardHtml(e,showAdmin,reorderable=false) {
   const sd = `<span class="status-badge ${e.status === 'paid' ? 'paid' : 'pending'}"><span class="status-dot ${e.status === 'paid' ? 'dot-paid' : 'dot-pending'}"></span>${expenseStatusText(e.status, e.type)}</span>`;
   const handleHtml = reorderable ? `<span class="drag-handle" title="ลากเพื่อจัดเรียง" onclick="event.stopPropagation()">⠿</span>` : '';
   return `<div class="expense-card${e.status === 'paid' ? '' : ' status-pending'}" data-id="${e.id}" style="--rail:${typeRailColor(e.type)}"${reorderable?' data-reorderable="true"':''} onclick="openDetail('${e.id}')">
-    ${handleHtml}<div class="expense-info">
+    ${handleHtml}<span class="type-ico t-${e.type || 'general'}" aria-hidden="true">${TYPE_ICON[e.type] || TYPE_ICON.general}</span><div class="expense-info">
       <div class="expense-title-row">
         <span class="expense-title">${escapeHtml(e.title)}</span>
       </div>
@@ -3230,7 +3417,7 @@ function expenseCardHtml(e,showAdmin,reorderable=false) {
       ${slipsHtml}
     </div>
     <div class="expense-side">
-      <div class="expense-amount${isRefundExpense(e) ? ' refund' : ''}">${fmtExpenseAmount(e)}</div>
+      <div class="expense-amount${isRefundExpense(e) ? ' refund' : ''}">${moneyPair(fmtExpenseAmount(e), (isRefundExpense(e) ? '+' : '') + fmtWhole(e.amount))}</div>
       ${sd}
     </div>
     ${adminHtml}
@@ -3247,7 +3434,20 @@ function toggleCardMenu(btn) {
 }
 document.addEventListener('click', closeCardMenus);
 
+function setMoreFields(open) {
+  document.getElementById('expenseModal').classList.toggle('more-open', !!open);
+}
+// Phones: status sits beside the date; desktop keeps it in its original place.
+function placeStatusField() {
+  const group = document.getElementById('statusGroup');
+  const slot = document.getElementById('statusSlot');
+  const anchor = document.getElementById('moreToggle');
+  if (!group || !slot || !anchor) return;
+  if (isPhoneView()) { if (group.parentElement !== slot) slot.appendChild(group); }
+  else if (group.parentElement === slot) anchor.parentElement.insertBefore(group, anchor.nextElementSibling.nextElementSibling);
+}
 function showExpenseModal() {
+  placeStatusField();
   const overlay = document.getElementById('expenseModal');
   const modal = overlay.querySelector('.modal');
   if (modal) modal.scrollTop = 0;
@@ -3267,6 +3467,7 @@ function openAddModal() {
   setOcrHint('');
   setExpenseSaveState(false);
   document.getElementById('fDate').value=localDateValue();
+  setMoreFields(false);
   setType('recurring'); showExpenseModal();
   rememberExpenseFormSnapshot();
 }
@@ -3283,6 +3484,7 @@ function openEditModal(id) {
   setReportForm(e);
   setOcrHint('');
   setExpenseSaveState(false);
+  setMoreFields(Boolean((e.detail || e.note || '').trim()) || Boolean(document.querySelector('[name=expenseReportCategory]:checked:not([value=unassigned])')));
   setType(e.type||'recurring'); renderPreview(); showExpenseModal();
   rememberExpenseFormSnapshot();
 }
@@ -4075,6 +4277,10 @@ Object.assign(window, {
   closeReportSelect,
   reportSelectKey,
   setDashboardStatusFilter,
+  stepDashMonth,
+  togglePendingFilter,
+  setDashboardTypeFilter,
+  setMoreFields,
   setExpensesStatusFilter,
   clearAnnualTypeFilter,
   clearExpensesFacilityFilter,
