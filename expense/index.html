@@ -798,9 +798,10 @@
   @media(max-width:580px) {
     /* Keep this as a dialog, not a bottom sheet: the task is short and benefits
        from context around it rather than reading as a second page. */
-    .modal-overlay { align-items:center; padding:16px; }
+    .modal-overlay { align-items:center; padding:16px; overscroll-behavior:contain; }
     .modal {
-      width:min(100%, 430px); max-height:calc(100dvh - 32px); padding:20px;
+      width:min(100%, 430px); max-height:100%; padding:20px;
+      overflow-x:hidden; overscroll-behavior:contain; -webkit-overflow-scrolling:touch;
       border-radius:var(--r-xl);
     }
     .modal-head { margin-bottom:16px; }
@@ -1055,7 +1056,9 @@
     #expenseModal .form-input.amount-input { font-size:19px; }
     #expenseModal .title-hero .form-input { font-size:16px; min-height:48px; }
     #expenseModal input[type="date"] { letter-spacing:0; padding-inline:11px; }
-    #expenseModal .form-row { grid-template-columns:1fr 1fr; gap:10px; }
+    #expenseModal .form-row { grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:10px; }
+    #expenseModal .form-input, #expenseModal .form-select, #expenseModal .form-textarea { max-width:100%; }
+    #expenseModal input[type="date"] { -webkit-appearance:none; appearance:none; display:block; width:100%; }
     #expenseModal .form-label, #expenseModal .title-hero .form-label {
       font-size:13px; text-transform:none; letter-spacing:0; color:var(--text-mid);
     }
@@ -1070,6 +1073,57 @@
     #expenseModal .modal-actions { padding-bottom:env(safe-area-inset-bottom); }
     #expenseModal .modal-actions .btn { min-height:48px; font-size:15px; }
     #expenseModal .modal-actions #expenseSaveBtn { flex:1; justify-content:center; text-align:center; }
+  }
+
+  /* Touch reorder: scrolling over the handle stays a scroll; hold to pick up. */
+  @media (hover:none) and (pointer:coarse) {
+    .drag-handle { touch-action:pan-y; -webkit-touch-callout:none; -webkit-user-select:none; }
+  }
+  .expense-card.reorder-armed {
+    transform:scale(1.02); box-shadow:0 10px 28px rgba(60,40,10,.18);
+    outline:2px solid var(--accent); outline-offset:-2px; transition:transform .15s, box-shadow .15s;
+  }
+  body.no-scroll .fab { display:none !important; }
+
+  /* ── Mobile readability pass (2026-12-17) ──
+     Full-width rows (date moves from a 54px gutter to a day header), bigger
+     type, no kebab (tap a row → detail has แก้ไข/ลบ), 16px search (no iOS zoom). */
+  @media(max-width:580px) {
+    .header-sub { font-size:10px; letter-spacing:.08em; }
+    .page-tab { font-size:13.5px; min-height:44px; white-space:normal; line-height:1.25; }
+    .filter-search, .month-filter-select, .status-filter-select { font-size:16px; }
+    .day-block { display:block; }
+    .day-date {
+      display:flex; align-items:baseline; gap:6px; padding:9px 14px 7px;
+      background:var(--surface2); border-bottom:1px solid var(--border);
+      font-size:13px; font-weight:700; color:var(--text-hi);
+    }
+    .day-date span { display:inline; margin:0; font-size:12.5px; font-weight:500; color:var(--text-mid); }
+    .day-items { border-left:0; }
+    .expense-card {
+      grid-template-columns:minmax(0,1fr) auto; grid-template-areas:"info side";
+      column-gap:12px; padding:13px 14px; align-items:start;
+    }
+    .expense-card:has(> .drag-handle) {
+      grid-template-columns:18px minmax(0,1fr) auto; grid-template-areas:"handle info side"; column-gap:8px;
+      padding-left:8px;
+    }
+    .expense-card > .drag-handle { width:18px; color:#c9bfae; align-self:center; }
+    .expense-card > .card-menu-wrap { display:none; }
+    .expense-card .expense-title { font-size:15.5px; line-height:1.4; }
+    .expense-card .expense-amount { font-size:17px; font-weight:700; line-height:1.4; }
+    .expense-card .expense-meta { margin-top:5px; font-size:12.5px; color:var(--text-mid); }
+    .expense-card .expense-type-inline,
+    .expense-card .expense-category-badge,
+    .expense-card .expense-evidence { font-size:12.5px; }
+    .expense-card .expense-evidence.is-none { display:none; }
+    .tc-t { font-size:16px; }
+    .tc-m { font-size:13px; }
+    .list-zone .lz-l { font-size:12px; }
+    .list-zone .lz-r { font-size:13px; }
+    .expense-card .expense-side { flex-direction:column; align-items:flex-end; gap:4px; }
+    .expense-card .expense-side .status-badge.pending { display:inline-flex; font-size:11.5px; padding:2px 8px; animation:none; }
+    .container { padding-bottom:calc(96px + env(safe-area-inset-bottom)); }
   }
 </style>
 </head>
@@ -2731,6 +2785,10 @@ function bindReorder() {
     container.addEventListener('lostpointercapture', e => {
       if (reorderPointer?.id === e.pointerId) finishReorderPointer(false);
     });
+    // Once a touch reorder is armed, stop the page from scrolling under the finger.
+    container.addEventListener('touchmove', e => {
+      if (reorderPointer?.armed && reorderPointer.container === container) e.preventDefault();
+    }, { passive: false });
     container.addEventListener('dragstart', e => {
       if (e.target.closest('.drag-handle')) e.preventDefault();
     });
@@ -2783,17 +2841,42 @@ function onReorderPointerDown(e) {
   if (!handle || e.button !== 0 || !e.isPrimary || !isAdmin || reorderSaving || reorderDragId !== null || reorderPointer) return;
   const card = handle.closest('.expense-card');
   const box = card.getBoundingClientRect();
-  e.preventDefault();
-  // Capture on the stationary list, so moving the placeholder cannot lose capture.
-  e.currentTarget.setPointerCapture(e.pointerId);
-  reorderPointer = { id: e.pointerId, card, container: e.currentTarget,
+  const container = e.currentTarget;
+  // Touch: a scroll that starts on the handle must stay a scroll. Reorder only
+  // after a deliberate ~0.45s press-and-hold.
+  const touch = e.pointerType === 'touch';
+  if (!touch) {
+    e.preventDefault();
+    // Capture on the stationary list, so moving the placeholder cannot lose capture.
+    container.setPointerCapture(e.pointerId);
+  }
+  reorderPointer = { id: e.pointerId, card, container,
     x: e.clientX, y: e.clientY, startX: e.clientX, startY: e.clientY,
-    grabY: e.clientY - box.top, box, moved: false, frame: null, ghost: null };
+    grabY: e.clientY - box.top, box, moved: false, frame: null, ghost: null,
+    armed: !touch, holdTimer: null };
+  if (touch) {
+    reorderPointer.holdTimer = setTimeout(() => {
+      const st = reorderPointer;
+      if (!st || st.armed) return;
+      st.armed = true;
+      try { container.setPointerCapture(st.id); } catch (_) {}
+      st.card.classList.add('reorder-armed');
+      navigator.vibrate?.(15);
+    }, 450);
+  }
 }
 function onReorderPointerMove(e) {
   const state = reorderPointer;
   if (!state || state.id !== e.pointerId) return;
   state.x = e.clientX; state.y = e.clientY;
+  if (!state.armed) {
+    // Finger moved before the hold finished: this is a scroll, not a reorder.
+    if (Math.hypot(state.x - state.startX, state.y - state.startY) > 8) {
+      clearTimeout(state.holdTimer);
+      reorderPointer = null;
+    }
+    return;
+  }
   if (!state.moved && Math.hypot(state.x - state.startX, state.y - state.startY) < 6) return;
   e.preventDefault();
   if (!state.moved) {
@@ -2831,6 +2914,9 @@ function onReorderPointerEnd(e) {
 async function finishReorderPointer(commit) {
   const state = reorderPointer;
   if (!state) return;
+  clearTimeout(state.holdTimer);
+  state.card.classList.remove('reorder-armed');
+  if (!state.armed) { reorderPointer = null; return; }
   if (state.moved && commit) tickReorderPointer();
   reorderPointer = null;
   cancelAnimationFrame(state.frame);
@@ -3139,7 +3225,7 @@ function expenseCardHtml(e,showAdmin,reorderable=false) {
       <div class="expense-meta">
         <span class="expense-type-inline">${typeLabelPlain(e.type)}</span>
         <span class="expense-category-badge">${costCategoryChip(e)}</span>
-        <span class="expense-date"><i class="date-ic">📅</i>${fmtDateCard(e.date)}</span><span class="expense-evidence">${attachmentCount(e)?`<b>✓</b>${attachmentCount(e)} ใบ`:'ไม่มีไฟล์แนบ'}</span>${e.note?`<span class="expense-note-inline">· ${escapeHtml(e.note)}</span>`:''}
+        <span class="expense-date"><i class="date-ic">📅</i>${fmtDateCard(e.date)}</span><span class="expense-evidence${attachmentCount(e)?'':' is-none'}">${attachmentCount(e)?`📎 ${attachmentCount(e)}`:'ไม่มีไฟล์แนบ'}</span>${e.note?`<span class="expense-note-inline">· ${escapeHtml(e.note)}</span>`:''}
       </div>
       ${slipsHtml}
     </div>
@@ -3819,20 +3905,61 @@ function closeModal(id, force = false){
   }
 }
 // Lock background page scroll while any modal/lightbox is open (and avoid the layout jump).
+// iOS Safari ignores overflow:hidden on <body>: pin the body with position:fixed
+// so the page (and the modal with it) cannot slide while typing.
+let lockedScrollY = null;
 function syncModalScrollLock() {
   const anyOpen = document.querySelector('.modal-overlay.open, .login-modal.open, .lightbox.open');
   const root = document.documentElement;
+  const body = document.body;
   if (anyOpen) {
-    const sw = window.innerWidth - root.clientWidth;
-    document.body.style.paddingRight = sw > 0 ? sw + 'px' : '';
+    if (lockedScrollY === null) {
+      lockedScrollY = window.scrollY;
+      const sw = window.innerWidth - root.clientWidth;
+      body.style.paddingRight = sw > 0 ? sw + 'px' : '';
+      body.style.position = 'fixed';
+      body.style.top = -lockedScrollY + 'px';
+      body.style.left = '0';
+      body.style.right = '0';
+      body.style.width = '100%';
+    }
     root.classList.add('no-scroll');
-    document.body.classList.add('no-scroll');
+    body.classList.add('no-scroll');
   } else {
     root.classList.remove('no-scroll');
-    document.body.classList.remove('no-scroll');
-    document.body.style.paddingRight = '';
+    body.classList.remove('no-scroll');
+    if (lockedScrollY !== null) {
+      const y = lockedScrollY;
+      lockedScrollY = null;
+      ['paddingRight','position','top','left','right','width'].forEach(k => { body.style[k] = ''; });
+      window.scrollTo(0, y);
+    }
   }
+  syncModalToViewport();
 }
+// Keep the open modal inside the visible area above the iOS keyboard.
+function syncModalToViewport() {
+  const vv = window.visualViewport;
+  document.querySelectorAll('.modal-overlay').forEach(ov => {
+    if (!ov.classList.contains('open') || !vv || window.innerWidth > 580) {
+      ov.style.top = ''; ov.style.height = ''; ov.style.bottom = '';
+      return;
+    }
+    ov.style.top = vv.offsetTop + 'px';
+    ov.style.bottom = 'auto';
+    ov.style.height = vv.height + 'px';
+  });
+}
+if (window.visualViewport) {
+  window.visualViewport.addEventListener('resize', syncModalToViewport);
+  window.visualViewport.addEventListener('scroll', syncModalToViewport);
+}
+// After the keyboard opens, scroll the focused field into view inside the modal only.
+document.addEventListener('focusin', e => {
+  const modal = e.target.closest?.('.modal-overlay.open .modal');
+  if (!modal || window.innerWidth > 580) return;
+  setTimeout(() => e.target.scrollIntoView({ block:'center', behavior:'smooth' }), 280);
+});
 function bindModalScrollLock() {
   const obs = new MutationObserver(syncModalScrollLock);
   document.querySelectorAll('.modal-overlay, .login-modal, .lightbox')
