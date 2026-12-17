@@ -1295,6 +1295,44 @@
     #expenseModal .more-toggle { margin:0 0 20px; }
     #expenseModal .modal-actions { margin-left:-22px; margin-right:-22px; padding:14px 22px calc(16px + env(safe-area-inset-bottom)); gap:12px; }
   }
+
+  /* ── Mobile v2.2 (2026-12-17): airy add form ──
+     Fewer boxes and lines: no box around the slip area, soft filled fields
+     instead of outlined ones, no divider lines in header/footer, more air. */
+  @media(max-width:580px) {
+    #expenseModal .modal { padding:24px 24px 0; }
+    #expenseModal .modal-head { top:-24px; margin:-24px -24px 22px; padding:18px 22px 8px; border-bottom:0; }
+    #expenseModal .modal-title { font-size:20px; font-weight:700; }
+    #expenseModal .modal-close { background:transparent; }
+
+    #expenseModal .slip-hero { background:none; border:0; padding:0; margin-bottom:34px; }
+    #expenseModal .slip-hero .form-label { display:none; }
+    #expenseModal .slip-hero-sub { margin:0 0 12px; font-size:14px; color:var(--text-lo); }
+    #expenseModal .slip-hero .upload-zone { background:var(--accent-bg); border:1.5px dashed var(--border2); padding:18px 14px; }
+
+    #expenseModal .form-group { margin-bottom:30px; }
+    #expenseModal .form-label, #expenseModal .form-label-row {
+      margin-bottom:10px; font-size:14px; font-weight:500; color:var(--text-lo);
+    }
+    #expenseModal .form-input, #expenseModal .form-select, #expenseModal .form-textarea,
+    #expenseModal .report-select-trigger {
+      background:#F7F2E9; border-color:transparent; box-shadow:none;
+    }
+    #expenseModal .form-input:focus, #expenseModal .form-select:focus, #expenseModal .form-textarea:focus {
+      background:var(--surface); border-color:var(--accent);
+    }
+    #expenseModal .amount-row .amount-wrap .amount-input { min-height:64px; font-size:30px; }
+    #expenseModal .amount-row { column-gap:16px; }
+    #expenseModal .type-toggle { gap:10px; }
+    #expenseModal .type-btn:not([class*="active-"]) { background:#F7F2E9; border-color:transparent; }
+    #expenseModal .more-toggle { margin:-6px 0 26px; }
+
+    #expenseModal .modal-actions {
+      border-top:0; box-shadow:0 -10px 24px rgba(42,34,24,.06);
+      margin-left:-24px; margin-right:-24px; padding:14px 24px calc(18px + env(safe-area-inset-bottom));
+    }
+    #expenseModal .modal-actions #expenseCancelBtn { border-color:transparent; background:var(--surface2); }
+  }
 </style>
 </head>
 <body>
