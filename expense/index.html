@@ -1260,6 +1260,41 @@
     #expenseModal .modal-actions { bottom:0; margin:auto -18px 0; padding:12px 18px calc(12px + env(safe-area-inset-bottom)); }
     #expenseModal .modal-actions #expenseCancelBtn { flex:0 0 96px; justify-content:center; }
   }
+
+  /* ── Mobile v2.1 (2026-12-17): more breathing room ── */
+  @media(max-width:580px) {
+    .container { padding:20px 18px calc(120px + env(safe-area-inset-bottom)); }
+    .page-tabs { margin-bottom:18px; }
+    .month-card { padding:18px 18px 20px; margin-bottom:20px; }
+    .mc-amount { margin-top:14px; }
+    .mh-sub { margin-top:8px; }
+    .mh-pending { margin-top:18px; }
+    #pageDashboard > .transaction-toolbar { margin-bottom:12px; }
+    #pageDashboard > .type-chips { margin:0 0 18px; padding:2px 0 4px; }
+    .list-zone:first-child:not(.due) { display:none; }
+    .list-zone { margin-top:26px; padding-bottom:12px; }
+    .day-date { padding:24px 6px 10px; }
+    .day-block:first-child .day-date { padding-top:6px; }
+    .expense-card, .expense-card:has(> .drag-handle) { padding:16px 16px; min-height:76px; column-gap:14px; }
+    .expense-card .expense-meta { margin-top:4px; }
+    .triage-card { padding:18px; }
+
+    .fab.visible { right:22px; bottom:calc(32px + env(safe-area-inset-bottom)); height:58px; }
+
+    #expenseModal .modal { padding:20px 22px 0; }
+    #expenseModal .modal-head { top:-20px; margin:-20px -22px 18px; padding:16px 20px 14px; }
+    #expenseModal .slip-hero { padding:18px; margin-bottom:26px; }
+    #expenseModal .slip-hero-sub { margin:6px 0 14px; line-height:1.55; }
+    #expenseModal .form-group { margin-bottom:24px; }
+    #expenseModal .amount-row { row-gap:0; column-gap:14px; }
+    #expenseModal .form-label, #expenseModal .form-label-row { margin-bottom:9px; font-size:14px; }
+    #expenseModal .form-label-row .form-label { margin-bottom:0; }
+    #expenseModal .form-input, #expenseModal .form-select { min-height:52px; }
+    #expenseModal input[type="date"].form-input { height:52px; font-size:16px; padding:0 14px; letter-spacing:0; }
+    #expenseModal .type-toggle { gap:10px; }
+    #expenseModal .more-toggle { margin:0 0 20px; }
+    #expenseModal .modal-actions { margin-left:-22px; margin-right:-22px; padding:14px 22px calc(16px + env(safe-area-inset-bottom)); gap:12px; }
+  }
 </style>
 </head>
 <body>
