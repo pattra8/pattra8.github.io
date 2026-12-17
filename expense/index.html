@@ -1333,6 +1333,79 @@
     }
     #expenseModal .modal-actions #expenseCancelBtn { border-color:transparent; background:var(--surface2); }
   }
+
+  /* ── Mobile v2.3 (2026-12-17): compact, scannable home + calmer add sheet ── */
+  .slip-l-short { display:none; }
+  @media(max-width:580px) {
+    /* Fix1 — home: shorter header area, one continuous list */
+    .container { padding:12px 14px calc(104px + env(safe-area-inset-bottom)); }
+    .page-tabs { margin-bottom:12px; padding:3px; }
+    .page-tab { min-height:38px; font-size:14.5px; padding:6px 0; }
+    .month-card { padding:12px 14px 14px; margin-bottom:12px; border-radius:16px; }
+    #monthHeroCard {
+      display:grid; grid-template-columns:minmax(0,1fr) auto;
+      grid-template-areas:"nav sub" "amt amt" "pend pend"; align-items:center; row-gap:2px;
+    }
+    .mh-nav { grid-area:nav; justify-content:flex-start; gap:2px; }
+    .mh-arrow { width:34px; height:34px; border:0; background:var(--surface2); border-radius:10px; font-size:18px; }
+    .mc-month { font-size:15px; text-align:left; margin:0 6px; white-space:nowrap; }
+    .mh-sub { grid-area:sub; margin:0; font-size:13.5px; color:var(--text-lo); text-align:right; }
+    .mc-amount { grid-area:amt; text-align:left; font-size:36px; margin:6px 0 0 2px; }
+    .mc-baht { font-size:20px; vertical-align:5px; }
+    .mh-pending { grid-area:pend; margin-top:10px; min-height:42px; padding:8px 12px; font-size:14px; }
+    #pageDashboard > .transaction-toolbar { margin-bottom:8px; }
+    #pageDashboard > .transaction-toolbar .filter-search { height:44px; }
+    #pageDashboard > .type-chips { margin:0 0 10px; padding:0; }
+    .type-chip { height:34px; padding:0 13px; font-size:13.5px; }
+
+    .list-zone { margin-top:16px; padding-bottom:8px; }
+    .day-sheet {
+      display:block; background:var(--surface); border:1px solid var(--border);
+      border-radius:16px; overflow:hidden; box-shadow:var(--shadow-sm);
+    }
+    .day-block + .day-block { border-top:1px solid var(--border); }
+    .day-date, .day-block:first-child .day-date {
+      padding:10px 16px 2px; font-size:12.5px; font-weight:600; color:var(--text-lo);
+    }
+    .day-date span { font-size:12.5px; font-weight:600; color:var(--text-lo); }
+    .day-items { background:none; border:0; border-radius:0; box-shadow:none; }
+    .expense-card, .expense-card:has(> .drag-handle) {
+      grid-template-columns:32px minmax(0,1fr) auto; column-gap:12px;
+      padding:9px 16px; min-height:58px;
+    }
+    .expense-card + .expense-card { border-top:0; }
+    .type-ico { width:32px; height:32px; border-radius:9px; font-size:15px; }
+    .expense-card .expense-title { font-size:15.5px; line-height:1.35; -webkit-line-clamp:1; }
+    .expense-card .expense-meta { margin-top:1px; font-size:12.5px; }
+    .expense-card .expense-category-badge, .expense-card .expense-evidence { font-size:12.5px; }
+    .expense-card .expense-amount { font-size:16px; }
+    .fab.visible { height:54px; bottom:calc(24px + env(safe-area-inset-bottom)); right:18px; }
+
+    /* Fix2 — one attach button: iOS opens Photo Library / Take Photo / Files */
+    #expenseModal .slip-actions { grid-template-columns:1fr; }
+    #expenseModal .slip-btn-camera { display:none; }
+    #expenseModal .slip-actions .slip-btn {
+      background:var(--accent); border-color:var(--accent); color:#fff; min-height:56px; font-size:16px; font-weight:700;
+    }
+    #expenseModal .slip-actions .slip-btn > span[aria-hidden], #expenseModal .slip-l-long { display:none; }
+    #expenseModal .slip-l-short { display:inline; }
+
+    /* Fix3 — sheet starts below the status bar with the page dimmed behind it */
+    #expenseModal .modal { height:calc(100% - 56px - env(safe-area-inset-top)); }
+    #expenseModal .modal { padding:20px 22px 0; }
+    #expenseModal .modal-head { top:-20px; margin:-20px -22px 16px; padding:16px 20px 6px; }
+    #expenseModal .modal-title { font-size:19px; }
+    #expenseModal .form-group { margin-bottom:24px; }
+    #expenseModal input[type="date"].form-input {
+      height:52px; min-height:52px; line-height:52px; padding:0 14px;
+      display:flex; align-items:center;
+    }
+    #expenseModal input[type="date"]::-webkit-date-and-time-value { text-align:left; margin:0; line-height:52px; }
+    #expenseModal .form-select { height:52px; }
+  }
+  @media(max-width:580px) {
+    #expenseModal .modal-actions { margin-left:-22px; margin-right:-22px; padding-left:22px; padding-right:22px; }
+  }
 </style>
 </head>
 <body>
@@ -1445,7 +1518,7 @@
       <p class="slip-hero-sub">แนบสลิปก่อน ระบบจะอ่านยอดเงิน วันที่ และชื่อรายการให้เอง</p>
       <div class="slip-actions">
         <button type="button" class="slip-btn slip-btn-camera" onclick="document.getElementById('cameraInput').click()"><span aria-hidden="true">📷</span> ถ่ายรูปสลิป</button>
-        <button type="button" class="slip-btn" onclick="document.getElementById('fileInput').click()"><span aria-hidden="true">🖼️</span> เลือกรูป / ไฟล์</button>
+        <button type="button" class="slip-btn" onclick="document.getElementById('fileInput').click()"><span aria-hidden="true">🖼️</span> <span class="slip-l-long">เลือกรูป / ไฟล์</span><span class="slip-l-short">📎 แนบสลิป / รูปภาพ</span></button>
       </div>
       <div class="upload-zone compact-upload" id="uploadZone"
            onclick="document.getElementById('fileInput').click()"
