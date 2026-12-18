@@ -173,8 +173,15 @@
         preview.showModal();
       }
 
+      const documentTitles = {
+        'registration.pdf': 'หนังสือจัดตั้งนิติบุคคลหมู่บ้าน',
+        'bylaws.pdf': 'ข้อบังคับนิติบุคคล',
+        'meeting-notice.docx': 'หนังสือเชิญประชุม ประจำปี 2568',
+        'meeting-minutes.docx': 'รายงานการประชุม ประจำปี 2568'
+      };
+
       function showDocument(list, file) {
-        const title = file.title.replace(/\s+แก้ไข$/u, '');
+        const title = documentTitles[file.id] || file.title;
         const filename = title + '.' + file.format.toLowerCase();
         const row = element('li', '');
         const glyph = element('span', '');
