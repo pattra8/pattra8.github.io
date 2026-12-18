@@ -1406,6 +1406,21 @@
   @media(max-width:580px) {
     #expenseModal .modal-actions { margin-left:-22px; margin-right:-22px; padding-left:22px; padding-right:22px; }
   }
+
+  /* ── Mobile v2.4 (2026-12-18): plain rows — name, date, amount ──
+     No category, no day headers (manual order made dates repeat); the date
+     moves into each row's grey line. */
+  @media(max-width:580px) {
+    .day-date, .day-block:first-child .day-date { display:none; }
+    .day-block + .day-block { border-top:1px solid var(--surface2); }
+    .expense-card + .expense-card { border-top:1px solid var(--surface2); }
+    .expense-card, .expense-card:has(> .drag-handle) { padding:12px 16px; min-height:62px; }
+    .expense-card .expense-category-badge { display:none; }
+    .expense-card .expense-date { display:inline; font-size:13px; color:var(--text-lo); }
+    .expense-card .expense-date .date-ic { display:none; }
+    .expense-card .expense-meta > .expense-date::before { content:none; display:none; }
+    .type-ico { opacity:.85; }
+  }
 </style>
 </head>
 <body>
@@ -3499,7 +3514,7 @@ function listZoneHtml(label, total, variant='') {
 }
 function triageCardHtml(e) {
   const files = attachmentCount(e);
-  const meta = [typeLabelPlain(e.type), costCategoryValue(e), `ลงวันที่ ${fmtDateCard(e.date)}`,
+  const meta = [fmtDateCard(e.date),
     files ? `หลักฐาน ${files} ใบ` : 'ยังไม่มีไฟล์แนบ'].join(' · ');
   const btns = isAdmin
     ? `<div class="tc-btns" onclick="event.stopPropagation()">` +
