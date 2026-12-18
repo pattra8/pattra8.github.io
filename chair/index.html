@@ -6,29 +6,71 @@
   <title>คลังเอกสารนิติบุคคล | Pattra Villa 8</title>
   <link rel="stylesheet" href="/assets/resident-auth.css">
   <script src="/assets/resident-auth.js" defer></script>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@700&amp;family=IBM+Plex+Sans+Thai:wght@400;500;600;700&amp;display=swap">
   <style>
-    :root { color-scheme: light; color: #35291f; background: #f9f3e9; }
+    :root {
+      color-scheme: light;
+      --cream: #f9f3e9;
+      --paper: #fffdf9;
+      --ink: #35291f;
+      --muted: #6b5d4a;
+      --accent: #8b491f;
+      --wash: #f5e8d5;
+      --line: #e6dcc7;
+    }
     * { box-sizing: border-box; }
-    body { margin: 0; font: 16px/1.6 system-ui, sans-serif; }
-    main { max-width: 760px; margin: auto; padding: 28px 20px 64px; }
-    header { padding: 28px 0 8px; }
-    h1 { margin: 0; font-size: clamp(2rem, 6vw, 3rem); }
-    h2 { margin: 24px 0 8px; font-size: 1.15rem; }
-    p { margin: 4px 0 0; }
-    a { color: #754024; }
-    ul { list-style: none; padding: 0; margin: 0; background: #fff; border: 1px solid #e6dcc7; border-radius: 16px; overflow: hidden; }
-    li { display: flex; align-items: center; gap: 12px; padding: 14px 16px; }
-    li + li { border-top: 1px solid #e6dcc7; }
-    .title { flex: 1; overflow-wrap: anywhere; }
-    small { display: block; color: #6b5d4a; }
-    button { flex-shrink: 0; min-height: 44px; border: 1px solid #d5c3aa; border-radius: 10px; padding: 0 12px; background: #fbf5ea; color: #553521; cursor: pointer; font: inherit; }
-    button:disabled { opacity: .6; cursor: wait; }
-    #status { margin-top: 18px; }
+    body { margin: 0; background: var(--cream); color: var(--ink); font: 16px/1.55 "IBM Plex Sans Thai", sans-serif; }
+    .topbar { background: var(--paper); border-bottom: 1px solid var(--line); }
+    .wrap { max-width: 920px; margin: auto; padding-inline: clamp(16px, 5vw, 40px); }
+    .topbar .wrap { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 60px; }
+    .brand { color: var(--ink); font: 700 clamp(1.2rem, 4vw, 1.55rem)/1 "Cormorant Garamond", Georgia, serif; }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .back { font-size: .9rem; }
+    main { padding-block: clamp(26px, 5vw, 54px) 64px; }
+    header { margin-bottom: 26px; }
+    h1 { margin: 0; font-size: clamp(1.65rem, 4vw, 2.4rem); line-height: 1.25; }
+    header p { margin: 6px 0 0; color: var(--muted); }
+    .group { overflow: hidden; margin-block: 0 18px; border: 1px solid var(--line); border-radius: 16px; background: var(--paper); }
+    h2 { margin: 0; padding: 14px 20px; background: #f3e8d6; font-size: 1rem; font-weight: 600; }
+    ul { margin: 0; padding: 0; list-style: none; }
+    li { display: grid; grid-template-columns: 42px minmax(0, 1fr) auto; align-items: center; gap: 13px; padding: 14px 20px; border-top: 1px solid var(--line); }
+    li:is(:hover, :focus-within) { background: #fbf5eb; }
+    .file-icon, .file-action { display: grid; place-items: center; border-radius: 9px; }
+    .file-icon { width: 42px; height: 42px; background: var(--wash); color: var(--accent); }
+    .title { font-weight: 600; overflow-wrap: anywhere; }
+    .format { display: block; margin-top: 2px; color: var(--muted); font-size: .75rem; font-weight: 500; letter-spacing: .04em; }
+    .actions { display: flex; gap: 3px; }
+    button { color: var(--accent); font: inherit; cursor: pointer; }
+    .file-action { width: 44px; height: 44px; border: 1px solid transparent; background: transparent; }
+    .file-action:hover { background: var(--wash); border-color: var(--line); }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    button:disabled { opacity: .55; cursor: wait; }
+    svg { width: 19px; height: 19px; }
+    #status { color: var(--muted); }
+    #status:empty { margin: 0; }
+    dialog { width: min(940px, calc(100% - 24px)); max-height: 92dvh; padding: 0; border: 1px solid var(--line); border-radius: 14px; background: var(--paper); color: var(--ink); }
+    dialog::backdrop { background: #35291fb3; }
+    .preview-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 16px; border-bottom: 1px solid var(--line); }
+    .preview-bar strong { overflow-wrap: anywhere; }
+    #preview-body { height: min(72dvh, 780px); background: var(--cream); }
+    #preview-body iframe, #preview-body img { display: block; width: 100%; height: 100%; border: 0; object-fit: contain; }
+    @media (max-width: 520px) {
+      h2 { padding-inline: 12px; }
+      li { grid-template-columns: 32px minmax(0, 1fr) auto; padding: 12px 8px 12px 12px; gap: 8px; }
+      .file-icon { width: 32px; height: 36px; }
+      .actions { gap: 0; }
+    }
   </style>
 </head>
 <body>
-  <main>
-    <a href="/">← บริการลูกบ้าน</a>
+  <nav class="topbar" aria-label="เมนูหลัก">
+    <div class="wrap">
+      <a class="brand" href="/" lang="en">Pattra Villa 8</a>
+      <a class="back" href="/">← บริการลูกบ้าน</a>
+    </div>
+  </nav>
+  <main class="wrap">
     <header>
       <h1>คลังเอกสารนิติบุคคล</h1>
       <p>นิติบุคคลหมู่บ้านจัดสรรภัทราวิลล่า 8</p>
@@ -37,6 +79,13 @@
     <div id="documents" hidden></div>
     <noscript>กรุณาเปิด JavaScript เพื่อเข้าสู่ระบบและดาวน์โหลดเอกสาร</noscript>
   </main>
+  <dialog id="preview" aria-labelledby="preview-title">
+    <div class="preview-bar">
+      <strong id="preview-title"></strong>
+      <div class="actions" id="preview-actions"></div>
+    </div>
+    <div id="preview-body"></div>
+  </dialog>
   <script>
     window.addEventListener('DOMContentLoaded', async () => {
       const api = 'https://asia-southeast1-pattra8-54c3f.cloudfunctions.net/chairDocuments';
@@ -70,34 +119,100 @@
         return response;
       }
 
+      const icons = {
+        file: '<path d="M6 3h8l4 4v14H6z M14 3v5h4 M9 12h6 M9 16h6"/>',
+        view: '<path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6z"/><circle cx="12" cy="12" r="2.5"/>',
+        download: '<path d="M12 3v12m-4-4 4 4 4-4M5 16v4h14v-4"/>',
+        close: '<path d="m6 6 12 12M18 6 6 18"/>'
+      };
+      const icon = (name) => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + icons[name] + '</svg>';
+      const preview = document.getElementById('preview');
+      const previewBody = document.getElementById('preview-body');
+      const previewActions = document.getElementById('preview-actions');
+      let previewUrl;
+
+      function action(name, label, handler) {
+        const button = element('button', '');
+        button.type = 'button';
+        button.className = 'file-action';
+        button.title = label;
+        button.setAttribute('aria-label', label);
+        button.innerHTML = icon(name);
+        button.addEventListener('click', handler);
+        return button;
+      }
+
+      function download(url, filename) {
+        const link = element('a', '');
+        link.href = url;
+        link.download = filename;
+        document.body.append(link);
+        link.click();
+        link.remove();
+      }
+
+      preview.addEventListener('close', () => {
+        previewBody.replaceChildren();
+        if (previewUrl) URL.revokeObjectURL(previewUrl);
+        previewUrl = null;
+      });
+
+      function openPreview(url, title, filename, format) {
+        if (previewUrl) URL.revokeObjectURL(previewUrl);
+        previewUrl = url;
+        document.getElementById('preview-title').textContent = title;
+        const media = element(format === 'JPG' ? 'img' : 'iframe', '');
+        media.src = url;
+        if (format === 'JPG') media.alt = title;
+        else media.title = title;
+        previewBody.replaceChildren(media);
+        previewActions.replaceChildren(
+          action('download', 'ดาวน์โหลด ' + title, () => download(url, filename)),
+          action('close', 'ปิดตัวอย่าง', () => preview.close())
+        );
+        preview.showModal();
+      }
+
       function showDocument(list, file) {
+        const title = file.title.replace(/\s+แก้ไข$/u, '');
+        const filename = title + '.' + file.format.toLowerCase();
         const row = element('li', '');
-        const title = element('span', file.title);
-        title.className = 'title';
-        title.append(element('small', file.format));
-        const button = element('button', 'ดาวน์โหลด');
-        button.setAttribute('aria-label', 'ดาวน์โหลด ' + file.title);
-        button.addEventListener('click', async () => {
+        const glyph = element('span', '');
+        glyph.className = 'file-icon';
+        glyph.innerHTML = icon('file');
+        const label = element('span', title);
+        label.className = 'title';
+        const format = element('small', file.format);
+        format.className = 'format';
+        label.append(format);
+        const actions = element('div', '');
+        actions.className = 'actions';
+
+        async function fetchFile(event, view) {
+          const button = event.currentTarget;
           button.disabled = true;
-          status.textContent = 'กำลังดาวน์โหลด…';
+          status.textContent = 'กำลังโหลด ' + title + '…';
           try {
             const response = await request({documentId: file.id});
             const url = URL.createObjectURL(await response.blob());
-            const link = element('a', '');
-            link.href = url;
-            link.download = file.title + '.' + file.format.toLowerCase();
-            document.body.append(link);
-            link.click();
-            link.remove();
-            setTimeout(() => URL.revokeObjectURL(url), 30000);
+            if (view) openPreview(url, title, filename, file.format);
+            else {
+              download(url, filename);
+              setTimeout(() => URL.revokeObjectURL(url), 30000);
+            }
             status.textContent = '';
           } catch (error) {
             status.textContent = error.message;
           } finally {
             button.disabled = false;
           }
-        });
-        row.append(title, button);
+        }
+
+        if (file.format === 'PDF' || file.format === 'JPG') {
+          actions.append(action('view', 'ดูตัวอย่าง ' + title, event => fetchFile(event, true)));
+        }
+        actions.append(action('download', 'ดาวน์โหลด ' + title, event => fetchFile(event, false)));
+        row.append(glyph, label, actions);
         list.append(row);
       }
 
@@ -107,7 +222,10 @@
         for (const group of groups) {
           const list = element('ul', '');
           for (const file of group.files) showDocument(list, file);
-          documents.append(element('h2', group.title), list);
+          const section = element('section', '');
+          section.className = 'group';
+          section.append(element('h2', group.title), list);
+          documents.append(section);
         }
         documents.hidden = false;
         status.textContent = '';
