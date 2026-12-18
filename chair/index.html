@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>เอกสารประธาน | Pattra Villa 8</title>
+  <link rel="stylesheet" href="/assets/resident-auth.css">
+  <script src="/assets/resident-auth.js" defer></script>
+  <style>
+    :root { color-scheme: light; color: #35291f; background: #f9f3e9; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font: 16px/1.6 system-ui, sans-serif; }
+    main { max-width: 760px; margin: auto; padding: 28px 20px 64px; }
+    header { padding: 28px 0 8px; }
+    h1 { margin: 0; font-size: clamp(2rem, 6vw, 3rem); }
+    h2 { margin: 24px 0 8px; font-size: 1.15rem; }
+    p { margin: 4px 0 0; }
+    a { color: #754024; }
+    ul { list-style: none; padding: 0; margin: 0; background: #fff; border: 1px solid #e6dcc7; border-radius: 16px; overflow: hidden; }
+    li { display: flex; align-items: center; gap: 12px; padding: 14px 16px; }
+    li + li { border-top: 1px solid #e6dcc7; }
+    .title { flex: 1; overflow-wrap: anywhere; }
+    small { display: block; color: #6b5d4a; }
+    button { flex-shrink: 0; min-height: 44px; border: 1px solid #d5c3aa; border-radius: 10px; padding: 0 12px; background: #fbf5ea; color: #553521; cursor: pointer; font: inherit; }
+    button:disabled { opacity: .6; cursor: wait; }
+    #status { margin-top: 18px; }
+  </style>
+</head>
+<body>
+  <main>
+    <a href="/">← บริการลูกบ้าน</a>
+    <header>
+      <h1>เอกสารประธาน</h1>
+      <p>นิติบุคคลหมู่บ้านจัดสรรภัทราวิลล่า 8</p>
+    </header>
+    <p id="status" role="status">กำลังตรวจสอบสิทธิ์…</p>
+    <div id="documents" hidden></div>
+    <noscript>กรุณาเปิด JavaScript เพื่อเข้าสู่ระบบและดาวน์โหลดเอกสาร</noscript>
+  </main>
+  <script>
+    window.addEventListener('DOMContentLoaded', async () => {
+      const api = 'https://asia-southeast1-pattra8-54c3f.cloudfunctions.net/chairDocuments';
+      const status = document.getElementById('status');
+      const documents = document.getElementById('documents');
+      const auth = window.PattraAuth;
+      if (!auth) {
+        status.textContent = 'โหลดระบบเข้าสู่ระบบไม่สำเร็จ กรุณาโหลดหน้าใหม่';
+        return;
+      }
+      const element = (tag, text) => {
+        const node = document.createElement(tag);
+        node.textContent = text;
+        return node;
+      };
+
+      async function request(body) {
+        const session = auth.getSession();
+        if (!session) {
+          auth.gotoLogin('/chair/');
+          throw new Error('กรุณาเข้าสู่ระบบ');
+        }
+        const response = await fetch(api, {
+          method: 'POST',
+          headers: {'Content-Type': 'application/json'},
+          body: JSON.stringify({...body, houseNo: session.houseNo, pin: session.pin})
+        });
+        if (response.status === 401) throw new Error('กรุณาเข้าสู่ระบบใหม่จากหน้าหลัก');
+        if (response.status === 403) throw new Error('เฉพาะประธานกรรมการเท่านั้นที่เปิดเอกสารได้');
+        if (!response.ok) throw new Error('เปิดเอกสารไม่สำเร็จ กรุณาลองอีกครั้ง');
+        return response;
+      }
+
+      function showDocument(list, file) {
+        const row = element('li', '');
+        const title = element('span', file.title);
+        title.className = 'title';
+        title.append(element('small', file.format));
+        const button = element('button', 'ดาวน์โหลด');
+        button.setAttribute('aria-label', 'ดาวน์โหลด ' + file.title);
+        button.addEventListener('click', async () => {
+          button.disabled = true;
+          status.textContent = 'กำลังดาวน์โหลด…';
+          try {
+            const response = await request({documentId: file.id});
+            const url = URL.createObjectURL(await response.blob());
+            const link = element('a', '');
+            link.href = url;
+            link.download = file.title + '.' + file.format.toLowerCase();
+            document.body.append(link);
+            link.click();
+            link.remove();
+            setTimeout(() => URL.revokeObjectURL(url), 30000);
+            status.textContent = '';
+          } catch (error) {
+            status.textContent = error.message;
+          } finally {
+            button.disabled = false;
+          }
+        });
+        row.append(title, button);
+        list.append(row);
+      }
+
+      try {
+        const response = await request({});
+        const groups = await response.json();
+        for (const group of groups) {
+          const list = element('ul', '');
+          for (const file of group.files) showDocument(list, file);
+          documents.append(element('h2', group.title), list);
+        }
+        documents.hidden = false;
+        status.textContent = '';
+      } catch (error) {
+        status.textContent = error.message;
+      }
+    });
+  </script>
+</body>
+</html>
