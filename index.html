@@ -2342,6 +2342,7 @@ async function handleLoginSubmit() {
     if (!resp.ok || !data.ok) {
       const msg = (data.error || '').toLowerCase();
       errEl.textContent =
+        resp.status === 429 ? 'ลอง PIN ผิดหลายครั้งเกินไป กรุณารอสักครู่แล้วลองใหม่' :
         msg.includes('pin') ? 'PIN ไม่ถูกต้อง' :
         (msg.includes('house') || resp.status === 404) ? 'ไม่พบบ้านเลขที่นี้' :
         'เข้าสู่ระบบไม่สำเร็จ กรุณาลองใหม่';

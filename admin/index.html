@@ -5760,7 +5760,7 @@
     return {
       name,
       ext,
-      url: file.url || file.downloadUrl || '',
+      url: file.url || file.downloadUrl || file.dataUrl || '',
       storagePath: file.storagePath || '',
       contentType: file.contentType || '',
       sizeBytes: file.sizeBytes || null,
@@ -5878,6 +5878,37 @@
     </div>`;
   }
 
+  // Announcements are world-readable but only the backend may change them: it
+  // checks {houseNo, pin} and the announcement permission on every call.
+  const SITE_CONTENT_URL =
+    'https://asia-southeast1-pattra8-54c3f.cloudfunctions.net/siteContentAdmin';
+
+  async function siteContentRequest(action, payload) {
+    const session = getRawSession();
+    if (!session) throw new Error('กรุณาเข้าสู่ระบบใหม่');
+    const res = await fetch(SITE_CONTENT_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ ...payload, action, ...session })
+    });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok || !data.ok) {
+      throw new Error(res.status === 403
+        ? 'บัญชีนี้ไม่มีสิทธิ์จัดการประกาศ'
+        : (data.error || `บันทึกไม่สำเร็จ (${res.status})`));
+    }
+    return data;
+  }
+
+  function readAnnFileBase64(file) {
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = () => resolve(String(reader.result).split(',')[1] || '');
+      reader.onerror = () => reject(new Error(`อ่านไฟล์ ${file.name} ไม่สำเร็จ`));
+      reader.readAsDataURL(file);
+    });
+  }
+
   async function uploadAnnouncementFiles(docId, onProgress = null) {
     const uploaded = [];
     const uploadableCount = _annFiles.filter(file => !!file.file).length;
@@ -5897,38 +5928,17 @@
         continue;
       }
 
-      const objectPath = `announcements/${docId}/${Date.now()}-${Math.random().toString(36).slice(2, 8)}-${file.name.replace(/[^a-zA-Z0-9._-]/g, '_')}`;
-      const storageRef = window._annStorage.ref(window._annStorageRoot, objectPath);
-      await window._annStorage.uploadBytes(storageRef, file.file, {
-        contentType: file.file.type || undefined
+      const { file: stored } = await siteContentRequest('uploadAnnouncementFile', {
+        id: docId,
+        file: { name: file.name, dataBase64: await readAnnFileBase64(file.file) }
       });
-      const url = await window._annStorage.getDownloadURL(storageRef);
       uploadedCount += 1;
       if (onProgress && uploadableCount > 0) {
         onProgress(uploadedCount / uploadableCount, file);
       }
-      uploaded.push({
-        name: file.name,
-        ext: file.ext,
-        url,
-        storagePath: objectPath,
-        contentType: file.file.type || '',
-        sizeBytes: file.file.size || null,
-        isImage: !!file.isImage,
-        cat: file.isImage ? 'image' : 'file'
-      });
+      uploaded.push(stored);
     }
     return uploaded;
-  }
-
-  async function deleteAnnouncementFiles(files) {
-    const deletions = (files || [])
-      .filter(file => file && file.storagePath)
-      .map(file => {
-        const storageRef = window._annStorage.ref(window._annStorageRoot, file.storagePath);
-        return window._annStorage.deleteObject(storageRef).catch(() => null);
-      });
-    await Promise.all(deletions);
   }
 
   async function initAnnounceTab() {
@@ -5938,10 +5948,8 @@
     listEl.innerHTML = '<div style="color:var(--text-muted);padding:20px;text-align:center;">กำลังเชื่อมต่อ Firebase...</div>';
     try {
       const { initializeApp, getApps } = await import('https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js');
-      const { getFirestore, collection, updateDoc, deleteDoc, doc, setDoc, onSnapshot, query, orderBy, serverTimestamp } =
+      const { getFirestore, collection, doc, getDoc, onSnapshot, query, orderBy } =
         await import('https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js');
-      const { getStorage, ref, uploadBytes, getDownloadURL, deleteObject } =
-        await import('https://www.gstatic.com/firebasejs/10.12.0/firebase-storage.js');
       const existingApp = getApps().find(a => a.name === 'announce-console');
       const app = existingApp || initializeApp({
         apiKey: 'AIzaSyC43LJfENSYm-myZ66mURGc4FPtSfji7-Y',
@@ -5953,7 +5961,6 @@
       }, 'announce-console');
       _annDb = getFirestore(app);
       _annColRef = collection(_annDb, 'announcements');
-      const storage = getStorage(app);
       const q = query(_annColRef, orderBy('createdAt', 'desc'));
       if (_annUnsubscribe) _annUnsubscribe();
       _annUnsubscribe = onSnapshot(q, snap => {
@@ -5988,10 +5995,8 @@
         listEl.innerHTML = `<div style="color:#b91c1c;padding:20px;">โหลดประกาศไม่สำเร็จ: ${escHtml(err.message)}</div>`;
       });
 
-      // Store Firestore functions for save/delete
-      window._annFirestore = { updateDoc, deleteDoc, doc, setDoc, serverTimestamp };
-      window._annStorage = { getDownloadURL, uploadBytes, deleteObject, ref };
-      window._annStorageRoot = storage;
+      // Reads only — every change goes through siteContentRequest().
+      window._annFirestore = { doc, getDoc };
     } catch(err) {
       _annLoaded = false;
       listEl.innerHTML = `<div style="color:#b91c1c;padding:20px;">เชื่อมต่อ Firebase ไม่สำเร็จ: ${escHtml(err.message)}</div>`;
@@ -6085,9 +6090,8 @@
     status.textContent = 'กำลังบันทึก...';
     setAnnouncementProgress(8, 'เริ่มเตรียมข้อมูล...');
     try {
-      const { updateDoc, doc, setDoc, serverTimestamp } = window._annFirestore;
+      const { doc } = window._annFirestore;
       const docId = document.getElementById('annDocId').value;
-      const originalFiles = _annOriginalFiles.slice();
       const newUploadCount = _annFiles.filter(file => !!file.file).length;
       const uploadProgress = ratio => {
         const percent = 18 + Math.round(ratio * 56);
@@ -6104,12 +6108,10 @@
       if (docId) {
         const photos = await uploadAnnouncementFiles(docId, uploadProgress);
         setAnnouncementProgress(82, 'กำลังอัปเดตประกาศ...');
-        await updateDoc(doc(_annDb, 'announcements', docId), {
-          title, body, type, effectiveDate, photos, updatedAt: serverTimestamp()
+        // The backend also deletes any attachment that was removed here.
+        await siteContentRequest('saveAnnouncement', {
+          id: docId, announcement: { title, body, type, effectiveDate, photos }
         });
-        const keptPaths = new Set(photos.map(file => file.storagePath).filter(Boolean));
-        setAnnouncementProgress(92, 'กำลังจัดการไฟล์เก่า...');
-        await deleteAnnouncementFiles(originalFiles.filter(file => file.storagePath && !keptPaths.has(file.storagePath)));
         setAnnouncementProgress(100, 'อัปเดตเสร็จแล้ว');
         cancelAnnEdit();
         status.textContent = '✅ อัปเดตแล้ว';
@@ -6117,9 +6119,9 @@
         const newRef = doc(_annColRef);
         const photos = await uploadAnnouncementFiles(newRef.id, uploadProgress);
         setAnnouncementProgress(84, 'กำลังบันทึกประกาศ...');
-        await setDoc(newRef, {
-          title, body, type, effectiveDate, photos,
-          createdAt: serverTimestamp(), updatedAt: serverTimestamp()
+        await siteContentRequest('saveAnnouncement', {
+          id: newRef.id, isNew: true,
+          announcement: { title, body, type, effectiveDate, photos }
         });
         setAnnouncementProgress(100, 'เพิ่มประกาศเสร็จแล้ว');
         cancelAnnEdit();
@@ -6179,12 +6181,7 @@
   async function deleteAnnouncement(docId) {
     if (!confirm('ลบประกาศนี้?')) return;
     try {
-      const { deleteDoc, doc } = window._annFirestore;
-      const { getDoc } = await import('https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js');
-      const snap = await getDoc(doc(_annDb, 'announcements', docId));
-      const files = snap.exists() ? (snap.data().photos || []).map(normaliseAnnStoredFile) : [];
-      await deleteDoc(doc(_annDb, 'announcements', docId));
-      await deleteAnnouncementFiles(files);
+      await siteContentRequest('deleteAnnouncement', { id: docId });
     } catch(err) {
       alert('ลบไม่สำเร็จ: ' + err.message);
     }

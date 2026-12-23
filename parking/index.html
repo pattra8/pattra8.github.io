@@ -463,7 +463,7 @@ body.parking-admin .admin-toolbar{display:flex;}
 
 <script type="module">
 import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js';
-import { doc, getFirestore, onSnapshot, serverTimestamp, setDoc } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js';
+import { doc, getFirestore, onSnapshot } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js';
 
 const firebaseConfig = {
   apiKey: "AIzaSyC43LJfENSYm-myZ66mURGc4FPtSfji7-Y",
@@ -494,6 +494,9 @@ let lastUpdatedAt = null;
 const LAYOUT_SCHEMA_VERSION = 1;
 // Edit access = committee members only (resolved from Center's access matrix)
 const ADMIN_ACCESS_URL = 'https://asia-southeast1-pattra8-54c3f.cloudfunctions.net/adminAccessMatrix';
+// The map is world-readable; only this endpoint may change it, and it checks
+// committee membership on every save.
+const SITE_CONTENT_URL = 'https://asia-southeast1-pattra8-54c3f.cloudfunctions.net/siteContentAdmin';
 const THAI_MONTHS = ['มกราคม','กุมภาพันธ์','มีนาคม','เมษายน','พฤษภาคม','มิถุนายน','กรกฎาคม','สิงหาคม','กันยายน','ตุลาคม','พฤศจิกายน','ธันวาคม'];
 
 function getThaiMonthYear(date = new Date()) {
@@ -673,22 +676,14 @@ function applyLayout(records) {
 }
 
 function subscribeLayout() {
-  onSnapshot(layoutDocRef, async snap => {
+  onSnapshot(layoutDocRef, snap => {
     const data = snap.exists() ? (snap.data() || {}) : null;
     if (!snap.exists() || data.schemaVersion !== LAYOUT_SCHEMA_VERSION) {
       const seed = cloneLayout(defaultLayout.length ? defaultLayout : captureCurrentLayout());
       lastRemoteLayout = cloneLayout(seed);
       remoteLayoutReady = true;
       lastUpdatedAt = new Date();
-      try {
-        await setDoc(layoutDocRef, {
-          schemaVersion: LAYOUT_SCHEMA_VERSION,
-          slots: seed,
-          updatedAt: serverTimestamp()
-        }, { merge: true });
-      } catch (error) {
-        console.warn('Unable to seed parking layout:', error);
-      }
+      // Shown locally only: a visitor's browser must never write the shared map.
       if (!editMode) applyLayout(lastRemoteLayout);
       updateSyncLabel();
       return;
@@ -715,11 +710,22 @@ async function savePositions() {
   updateSaveButton();
   updateSyncLabel();
   try {
-    await setDoc(layoutDocRef, {
-      schemaVersion: LAYOUT_SCHEMA_VERSION,
-      slots,
-      updatedAt: serverTimestamp()
-    }, { merge: true });
+    const session = getResidentSession();
+    if (!session) throw new Error('กรุณาเข้าสู่ระบบใหม่');
+    const response = await fetch(SITE_CONTENT_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        action: 'saveParkingLayout',
+        houseNo: session.houseNo,
+        pin: session.pin,
+        layout: { schemaVersion: LAYOUT_SCHEMA_VERSION, slots }
+      })
+    });
+    const data = await response.json().catch(() => ({}));
+    if (!response.ok || !data.ok) {
+      throw new Error(data.error || `HTTP ${response.status}`);
+    }
     lastRemoteLayout = cloneLayout(slots);
     hasUnsavedChanges = false;
     setEditMode(false, { restore: false });
