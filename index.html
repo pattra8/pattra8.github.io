@@ -247,16 +247,15 @@
     .service-card {
       background: var(--card);
       border-radius: var(--radius);
-      padding: 28px 24px 24px;
+      padding: 20px 20px 18px;
       box-shadow: var(--shadow);
       text-decoration: none;
       color: var(--text);
       transition: transform 0.28s cubic-bezier(.22,.68,0,1.15), box-shadow 0.28s, border-color 0.28s;
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 6px;
       height: 100%;
-      min-height: 236px;
       position: relative;
       overflow: hidden;
       border: 1px solid var(--border);
@@ -304,8 +303,7 @@
       font-size: 16px;
       font-weight: 500;
       line-height: 1.3;
-      min-height: calc(1.3em * 2);
-      margin-top: -2px;
+      margin-top: 6px;
     }
 
 
@@ -316,7 +314,7 @@
       font-weight: 400;
       display: -webkit-box;
       -webkit-box-orient: vertical;
-      -webkit-line-clamp: 4;
+      -webkit-line-clamp: 2;
       overflow: hidden;
     }
 
@@ -502,7 +500,8 @@
       color: var(--gold-text);
       letter-spacing: 0.02em;
       text-transform: uppercase;
-      margin-top: 6px;
+      margin-top: auto;
+      padding-top: 6px;
       font-family: 'IBM Plex Sans Thai', sans-serif;
     }
 
@@ -1211,9 +1210,7 @@
         gap: 22px;
       }
       .service-card {
-        padding: 26px 22px 22px;
-        min-height: 224px;
-        gap: 9px;
+        padding: 20px 20px 18px;
       }
       .section-title { margin-bottom: 22px; }
     }
@@ -1228,9 +1225,7 @@
         grid-template-columns: repeat(4, minmax(0, 1fr));
       }
       .service-card {
-        padding: 24px 20px 21px;
-        min-height: 218px;
-        gap: 8px;
+        padding: 18px 18px 16px;
       }
     }
 
@@ -1262,8 +1257,7 @@
       }
       .service-card {
         padding: 14px;
-        gap: 7px;
-        min-height: 0;
+        gap: 5px;
       }
       .service-icon {
         width: 36px;
@@ -1274,7 +1268,7 @@
       .service-title {
         font-size: 15px;
         line-height: 1.3;
-        min-height: 0;
+        margin-top: 2px;
       }
       .service-desc {
         font-size: 13px;
@@ -1449,7 +1443,7 @@
     <a href="/data/" class="service-card">
       <div class="service-icon">🏠</div>
       <div class="service-title">ข้อมูลของฉัน</div>
-      <p class="service-desc">ตรวจสอบข้อมูลบ้าน อัปเดตข้อมูลติดต่อ จัดการผู้พักอาศัย</p>
+      <p class="service-desc">ดูและแก้ไขข้อมูลบ้าน ผู้พักอาศัย</p>
       <span class="service-cta">
         ดูข้อมูลของฉัน
         <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
@@ -1459,7 +1453,7 @@
     <a href="/vehicle/" class="service-card">
       <div class="service-icon">🚗</div>
       <div class="service-title">ทะเบียนรถยนต์อัตโนมัติ</div>
-      <p class="service-desc">เพิ่มหรือแก้ไขทะเบียนรถยนต์ สำหรับระบบอ่านป้ายทะเบียนอัตโนมัติ (LPR) ของโครงการ</p>
+      <p class="service-desc">เพิ่มหรือแก้ไขทะเบียนรถของบ้านคุณ</p>
       <span class="service-cta">
         จัดการทะเบียนรถ
         <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
@@ -1469,7 +1463,7 @@
     <a href="/myvisitor/" class="service-card">
       <div class="service-icon">🪪</div>
       <div class="service-title">ผู้มาติดต่อของฉัน</div>
-      <p class="service-desc">ดูประวัติผู้มาติดต่อบ้านคุณ พร้อมรูปบัตร/รถ ย้อนหลังได้</p>
+      <p class="service-desc">ดูว่าใครมาติดต่อบ้านคุณ พร้อมรูป</p>
       <span class="service-cta">
         ดูผู้มาติดต่อ
         <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
@@ -1479,7 +1473,7 @@
     <a href="/myparking/" class="service-card">
       <div class="service-icon">💳</div>
       <div class="service-title">ค่าจอดรถของฉัน</div>
-      <p class="service-desc">แจ้งชำระค่าจอดรถของบ้านคุณ แนบสลิปใบเดียว ระบบอ่านยอดแล้วนับเดือนให้เอง</p>
+      <p class="service-desc">แจ้งชำระและแนบสลิปค่าจอดรถ</p>
       <span class="service-cta">
         แจ้งชำระ
         <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
@@ -1489,7 +1483,7 @@
     <a href="/myreceipt/" class="service-card">
       <div class="service-icon">🧾</div>
       <div class="service-title">ใบเสร็จของฉัน</div>
-      <p class="service-desc">ดูและดาวน์โหลดใบเสร็จรับเงินค่าส่วนกลาง/ค่าจอดรถของบ้านคุณ บันทึกเป็น PDF ได้ทุกใบ</p>
+      <p class="service-desc">ดูใบเสร็จการชำระ ค่าส่วนกลาง หรือ ค่าจอดรถ</p>
       <span class="service-cta">
         ดูใบเสร็จ
         <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
@@ -1499,7 +1493,7 @@
     <a href="/visitorboard/" class="service-card">
       <div class="service-icon">🔎</div>
       <div class="service-title">ผู้มาติดต่อในหมู่บ้าน</div>
-      <p class="service-desc">ดูสรุปรถเข้า-ออกวันนี้ทั้งหมู่บ้าน ค้นหาทะเบียนรถภายนอกที่มาเยือน เพื่อความอุ่นใจของทุกบ้าน</p>
+      <p class="service-desc">ดูรถเข้า-ออกหมู่บ้านวันนี้</p>
       <span class="service-cta">
         ดูภาพรวม
         <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
@@ -1509,7 +1503,7 @@
     <a href="/parking/" class="service-card">
       <div class="service-icon">🅿️</div>
       <div class="service-title">สถานะที่จอดรถ</div>
-      <p class="service-desc">ดูสถานะช่องจอดรถส่วนกลางแบบ real-time และจัดการตำแหน่งช่องจอดสำหรับนิติบุคคล</p>
+      <p class="service-desc">ดูว่าช่องจอดส่วนกลางไหนว่าง</p>
       <span class="service-cta">
         ดูที่จอดรถ
         <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
@@ -1519,7 +1513,7 @@
     <a href="/report/" class="service-card">
       <div class="service-icon">🔧</div>
       <div class="service-title">แจ้งปัญหา / ซ่อมแซม</div>
-      <p class="service-desc">แจ้งเรื่องถึงกรรมการ แนบรูปได้ และติดตามคำตอบในหน้าเดียว</p>
+      <p class="service-desc">แจ้งเรื่องถึงกรรมการและดูคำตอบ</p>
       <span class="service-cta">
         แจ้งเรื่อง
         <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
@@ -1531,7 +1525,7 @@
       <div class="tag">New</div>
       <div class="service-icon">🗑️</div>
       <div class="service-title">แจ้งทิ้งของใหญ่</div>
-      <p class="service-desc">แจ้งทิ้งเฟอร์นิเจอร์ เครื่องใช้ไฟฟ้า หรือของชิ้นใหญ่ แนบรูปได้ นิติฯ จะประสานรถมารับ</p>
+      <p class="service-desc">แนบรูป นิติฯ ประสานรถมารับ</p>
       <span class="service-cta">
         แจ้งทิ้งของ
         <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
@@ -1578,7 +1572,7 @@
         <div class="service-title">
           กล่องรับเรื่อง<span class="inbox-count" id="issueInboxCount" hidden></span>
         </div>
-        <p class="service-desc">อ่านและตอบเรื่องที่ลูกบ้านแจ้งเข้ามา ทั้งแบบระบุบ้านและไม่ประสงค์ออกนาม</p>
+        <p class="service-desc">อ่านและตอบเรื่องจากลูกบ้าน</p>
         <span class="service-cta">
           เปิดกล่อง
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
@@ -1589,7 +1583,7 @@
         data-access-permission="expense.view">
         <div class="service-icon">🧾</div>
         <div class="service-title">Expense</div>
-        <p class="service-desc">บันทึกและติดตามรายจ่ายนิติบุคคล สรุปยอดรายเดือนและรายปี</p>
+        <p class="service-desc">บันทึกและดูรายจ่ายนิติบุคคล</p>
         <span class="service-cta">
           ดูรายจ่าย
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
@@ -1603,7 +1597,7 @@
         </div>
         <div class="service-icon">💳</div>
         <div class="service-title">ตรวจค่าส่วนกลาง</div>
-        <p class="service-desc">ตรวจสลิปและออกใบเสร็จค่าส่วนกลาง ดูบ้านที่ยังไม่พบสลิป และแผนผ่อนชำระ</p>
+        <p class="service-desc">ตรวจสลิปและออกใบเสร็จค่าส่วนกลาง</p>
         <span class="service-cta">
           ตรวจสลิป
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
@@ -1617,7 +1611,7 @@
         </div>
         <div class="service-icon">🅿️</div>
         <div class="service-title">ตรวจค่าจอดรถ</div>
-        <p class="service-desc">ตรวจสลิปและออกใบเสร็จค่าจอดรถ ลากเข้าทีละหลายใบ ระบบอ่านยอดให้ พร้อมตารางรายเดือนรายบ้าน</p>
+        <p class="service-desc">ตรวจสลิปและออกใบเสร็จค่าจอดรถ</p>
         <span class="service-cta">
           ตรวจสลิป
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
@@ -1628,7 +1622,7 @@
         data-access-permission="expense.view">
         <div class="service-icon">📜</div>
         <div class="service-title">ประวัติการชำระเงิน</div>
-        <p class="service-desc">ทุกรายการที่เข้าระบบ ทั้งค่าส่วนกลางและค่าจอดรถ กดดูสลิปย้อนหลังได้แม้ตรวจไปแล้ว</p>
+        <p class="service-desc">ดูรายการชำระและสลิปย้อนหลัง</p>
         <span class="service-cta">
           ดูประวัติ
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
@@ -1639,7 +1633,7 @@
         data-access-permission="admin.audit">
         <div class="service-icon">🚘</div>
         <div class="service-title">LPR Log</div>
-        <p class="service-desc">บันทึกรถเข้า-ออกรายวัน แยกลูกบ้าน · รถภายนอก (ป้าย ยี่ห้อ สี) · สแกนไม่พบ</p>
+        <p class="service-desc">ดูบันทึกรถเข้า-ออกรายวัน</p>
         <span class="service-cta">
           ดูบันทึก
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
@@ -1650,7 +1644,7 @@
         data-access-permission="admin.audit">
         <div class="service-icon">🪪</div>
         <div class="service-title">Visitor Log</div>
-        <p class="service-desc">ตรวจสอบผู้มาติดต่อผ่าน LINE หน้าป้อม รูปภาพ ทะเบียนรถ และประวัติการเข้า-ออก</p>
+        <p class="service-desc">ดูบันทึกผู้มาติดต่อที่ป้อม พร้อมรูป</p>
         <span class="service-cta">
           ดูบันทึก
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
@@ -1661,7 +1655,7 @@
         data-access-permission="insurance.view">
         <div class="service-icon">🛡️</div>
         <div class="service-title">Asset Insurance</div>
-        <p class="service-desc">จัดเก็บเอกสารประกัน และไฟล์เคลมของทรัพย์สินส่วนกลาง</p>
+        <p class="service-desc">ดูเอกสารประกันทรัพย์สินส่วนกลาง</p>
         <span class="service-cta">
           ดูเอกสาร
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
@@ -1672,7 +1666,7 @@
         data-access-permission="blueprints.view">
         <div class="service-icon">📐</div>
         <div class="service-title">Blueprints</div>
-        <p class="service-desc">เก็บแบบก่อสร้าง แปลนระบบ และเอกสารอ้างอิงสำหรับซ่อมบำรุงหรือรีโนเวท</p>
+        <p class="service-desc">ดูแบบก่อสร้างและแปลนระบบ</p>
         <span class="service-cta">
           เปิดแบบแปลน
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
@@ -1684,7 +1678,7 @@
         <div class="tag">เฉพาะประธาน</div>
         <div class="service-icon">📁</div>
         <div class="service-title">คลังเอกสารนิติบุคคล</div>
-        <p class="service-desc">เอกสารนิติบุคคล ทะเบียนกรรมการ และเอกสารการประชุม</p>
+        <p class="service-desc">ดูเอกสารนิติบุคคลและการประชุม</p>
         <span class="service-cta">
           เปิดเอกสาร
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
@@ -1713,7 +1707,7 @@
         <div class="tag">เฉพาะประธาน</div>
         <div class="service-icon">◉</div>
         <div class="service-title">System Health</div>
-        <p class="service-desc">ตรวจสอบกล้อง ANPR 8241/8242, NVR, การเก็บภาพ และระบบอัตโนมัติ พร้อมสั่ง reboot กล้องแยกรายตัว</p>
+        <p class="service-desc">ดูสถานะกล้องและสั่ง reboot</p>
         <span class="service-cta">
           ดูสถานะ
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
@@ -1725,7 +1719,7 @@
         <div class="tag">เฉพาะประธาน</div>
         <div class="service-icon">🔀</div>
         <div class="service-title">LINE Flex Routing</div>
-        <p class="service-desc">กำหนดปลายทาง sandbox / prd สำหรับ daily, night, รปภ., pattra pay และ pattra report</p>
+        <p class="service-desc">เลือกกลุ่ม LINE ที่จะรับรายงาน</p>
         <span class="service-cta">
           ตั้งค่า
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
@@ -1737,7 +1731,7 @@
         <div class="tag">เฉพาะประธาน</div>
         <div class="service-icon">✦</div>
         <div class="service-title">LINE Broadcast</div>
-        <p class="service-desc">ส่งข้อความและรูปหลายรูปจาก Pattra Villa 8 เข้า Sandbox หรือเลือกกลุ่ม Production</p>
+        <p class="service-desc">ส่งข้อความและรูปเข้ากลุ่ม LINE</p>
         <span class="service-cta">
           เขียนข้อความ
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
