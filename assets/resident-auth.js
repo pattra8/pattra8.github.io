@@ -185,7 +185,7 @@
         '</form>' +
         '<div class="pv-auth-foot">' +
           '<button type="button" class="pv-auth-link" data-pv-dismiss>ไว้ก่อน</button>' +
-          '<a class="pv-auth-link" href="/data/?action=resetpin">ลืม PIN?</a>' +
+          '<a class="pv-auth-link" data-pv-forgot href="/forgot-pin/">ลืม PIN?</a>' +
         '</div>' +
       '</div>';
     document.body.appendChild(root);
@@ -203,6 +203,11 @@
     });
     root.querySelector('#pvAuthPin').addEventListener('input', function () {
       this.value = this.value.replace(/\D/g, '');
+    });
+    // Carry a typed house number over, so it is not asked for twice.
+    root.querySelector('[data-pv-forgot]').addEventListener('click', function () {
+      var suffix = root.querySelector('#pvAuthHouse').value.trim();
+      this.href = '/forgot-pin/' + (suffix ? '?house=' + suffix : '');
     });
     document.addEventListener('keydown', function (event) {
       if (event.key === 'Escape' && state && state.dismissible) dismiss();

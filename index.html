@@ -3,8 +3,17 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Pattra Villa 8 · Customer Service</title>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <title>Pattra Villa 8 · บริการลูกบ้าน</title>
+  <meta name="description" content="บริการออนไลน์สำหรับลูกบ้านหมู่บ้านภัทราวิลล่า 8" />
+  <meta name="theme-color" content="#f9f5ed" />
+  <link rel="icon" href="/favicon.ico" sizes="32x32" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preconnect" href="https://firestore.googleapis.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;1,300&family=IBM+Plex+Sans+Thai:wght@400;500;600&display=swap" rel="stylesheet" />
   <style>
     /* Gambetta Bold — header wordmark (embedded) */
     @font-face{font-family:'Gambetta';font-style:normal;font-weight:700;src:url(data:font/otf;base64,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) format('opentype');}
@@ -12,6 +21,7 @@
       --taupe:       #2a2218;
       --taupe-mid:   #6b5d4a;
       --gold:        #c47a2c;
+      --gold-text:   #9a5c1f;
       --gold-light:  #d4913f;
       --gold-pale:   #f7e6cd;
       --bg:          #f9f3e9;
@@ -47,50 +57,6 @@
       position: sticky;
       top: 0;
       z-index: 100;
-    }
-
-    .logo {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      text-decoration: none;
-    }
-
-    .logo-monogram {
-      width: 36px;
-      height: 36px;
-      border: 1px solid var(--gold);
-      border-radius: 8px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 15px;
-      color: var(--gold);
-      letter-spacing: 0.05em;
-    }
-
-    .logo-divider {
-      width: 1px;
-      height: 26px;
-      background: var(--border);
-    }
-
-    .logo-wordmark {
-      font-family: 'Gambetta', 'Cormorant Garamond', serif;
-      font-weight: 700;
-      font-size: 19px;
-      color: var(--taupe);
-      letter-spacing: 0.2em;
-    }
-
-    .logo-sub {
-      font-family: 'IBM Plex Sans Thai', sans-serif;
-      font-size: 10px;
-      color: var(--muted);
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-      margin-top: 1px;
     }
 
     .header-actions {
@@ -187,15 +153,6 @@
       opacity: 0.8;
     }
 
-    .hero-eyebrow {
-      font-family: 'IBM Plex Sans Thai', sans-serif;
-      font-size: 10px;
-      color: var(--muted);
-      letter-spacing: 0.25em;
-      text-transform: uppercase;
-      margin-bottom: 16px;
-    }
-
     .hero h1 {
       font-family: 'Cormorant Garamond', serif;
       font-size: clamp(40px, 6.4vw, 68px);
@@ -217,7 +174,7 @@
       max-width: 380px;
       margin: 8px auto 0;
       line-height: 1.7;
-      font-weight: 300;
+      font-weight: 400;
     }
 
     /* ─── MAIN ─── */
@@ -228,10 +185,10 @@
     }
 
     .section-eyebrow {
-      font-size: 10px;
-      color: var(--gold);
+      font-size: 12px;
+      color: var(--gold-text);
       text-transform: uppercase;
-      letter-spacing: 0.22em;
+      letter-spacing: 0.12em;
       margin-bottom: 10px;
       font-family: 'IBM Plex Sans Thai', sans-serif;
     }
@@ -260,18 +217,19 @@
 
     .admin-link {
       border: 1px solid var(--gold);
-      color: var(--gold);
+      color: var(--gold-text);
       background: var(--card);
       border-radius: 8px;
-      padding: 9px 16px;
+      padding: 11px 16px;
       text-decoration: none;
-      font-size: 11px;
-      letter-spacing: 0.08em;
+      font-size: 13px;
+      letter-spacing: 0.02em;
       text-transform: uppercase;
       white-space: nowrap;
       transition: all 0.2s;
     }
 
+    .admin-link[hidden] { display: none; }
     .admin-link:hover {
       background: var(--gold);
       color: #fff;
@@ -326,13 +284,7 @@
       left: 0%; right: 0%;
     }
 
-    /* featured — white with gold border */
-    .service-card.featured {
-      background: var(--card);
-      color: var(--text);
-    }
 
-    .service-card.featured::before { opacity: 1; left: 0; right: 0; }
 
     .service-icon {
       width: 46px;
@@ -346,10 +298,6 @@
       font-size: 20px;
     }
 
-    .service-card.featured .service-icon {
-      background: var(--gold-pale);
-      border-color: rgba(184,151,90,0.3);
-    }
 
     .service-title {
       font-family: 'IBM Plex Sans Thai', sans-serif;
@@ -360,20 +308,18 @@
       margin-top: -2px;
     }
 
-    .service-card.featured .service-title { color: var(--text); }
 
     .service-desc {
       font-size: 13px;
       color: var(--muted);
       line-height: 1.54;
-      font-weight: 300;
+      font-weight: 400;
       display: -webkit-box;
       -webkit-box-orient: vertical;
       -webkit-line-clamp: 4;
       overflow: hidden;
     }
 
-    .service-card.featured .service-desc { color: var(--muted); }
 
     .service-card.admin-only-card {
       display: none;
@@ -533,7 +479,7 @@
     }
 
     .service-card.admin-only-card .service-cta {
-      color: var(--gold);
+      color: var(--gold-text);
     }
 
     .service-card.admin-only-card .tag {
@@ -542,7 +488,7 @@
       background: #fae5e1;
       letter-spacing: 0.02em;
       text-transform: none;
-      font-size: 10.5px;
+      font-size: 11px;
       font-weight: 600;
       padding: 4px 11px;
     }
@@ -551,10 +497,10 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      font-size: 11px;
+      font-size: 13px;
       font-weight: 400;
-      color: var(--gold);
-      letter-spacing: 0.1em;
+      color: var(--gold-text);
+      letter-spacing: 0.02em;
       text-transform: uppercase;
       margin-top: 6px;
       font-family: 'IBM Plex Sans Thai', sans-serif;
@@ -568,47 +514,19 @@
       top: 18px; right: 18px;
       border: 1px solid rgba(184,151,90,0.55);
       color: var(--gold-light);
-      font-size: 9px;
-      letter-spacing: 0.14em;
+      font-size: 11px;
+      letter-spacing: 0.04em;
       text-transform: uppercase;
       padding: 3px 10px;
       border-radius: 4px;
       font-family: 'IBM Plex Sans Thai', sans-serif;
     }
 
-    /* ─── ORNAMENTAL DIVIDER ─── */
-    .ornament-divider {
-      display: flex;
-      align-items: center;
-      gap: 16px;
-      margin: 64px 0;
-    }
-    .ornament-divider-line {
-      flex: 1;
-      height: 1px;
-      background: var(--border);
-    }
-    .ornament-divider-center {
-      display: flex;
-      gap: 6px;
-      align-items: center;
-    }
-    .ornament-divider-d {
-      width: 5px; height: 5px;
-      background: var(--gold);
-      transform: rotate(45deg);
-      opacity: 0.5;
-    }
-    .ornament-divider-d.big {
-      width: 7px; height: 7px;
-      opacity: 0.7;
-    }
-
     /* ─── ANNOUNCEMENTS — HEADLINE LIST ─── */
     /* Constrain the announce section for better balance on wide screens */
     #announce {
       max-width: 820px;
-      margin: 0 auto;
+      margin: 0 auto 64px;
     }
 
     .announce-grid {
@@ -695,6 +613,33 @@
       color: var(--muted);
       font-size: 14px;
       text-align: center;
+    }
+
+    /* a fresh urgent notice, shown above the services */
+    .urgent-strip {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      width: 100%;
+      margin-bottom: 22px;
+      padding: 13px 16px;
+      border: 1px solid #e7b8af;
+      border-radius: 12px;
+      background: #fae5e1;
+      color: #8a2b1c;
+      font: 500 15px/1.4 'IBM Plex Sans Thai', sans-serif;
+      text-align: left;
+      cursor: pointer;
+    }
+    .urgent-strip[hidden] { display: none; }
+    .urgent-strip span { flex: 1; min-width: 0; }
+
+    a:focus-visible, button:focus-visible, .announce-row:focus-visible {
+      outline: 2px solid var(--gold-text);
+      outline-offset: 2px;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      * { transition: none !important; animation: none !important; }
     }
 
     /* ─── ANNOUNCE DETAIL MODAL ─── */
@@ -884,15 +829,6 @@
       flex-wrap: wrap;
     }
 
-    /* ─── ATTACHMENTS GRID ─── */
-    .announce-attachments {
-      display: flex;
-      gap: 8px;
-      margin-top: 16px;
-      flex-wrap: wrap;
-      align-items: flex-start;
-    }
-
     /* shared tile — both images and file tiles use this */
     .announce-tile {
       width: 80px;
@@ -939,7 +875,7 @@
     }
 
     .announce-file-tile-ext {
-      font-size: 9px;
+      font-size: 11px;
       font-weight: 700;
       letter-spacing: 0.08em;
       text-transform: uppercase;
@@ -947,7 +883,7 @@
     }
 
     .announce-file-tile-name {
-      font-size: 9px;
+      font-size: 11px;
       color: var(--muted);
       text-align: center;
       word-break: break-all;
@@ -956,29 +892,6 @@
       -webkit-box-orient: vertical;
       overflow: hidden;
       line-height: 1.3;
-    }
-
-    /* +N more tile */
-    .announce-more-tile {
-      width: 80px;
-      height: 80px;
-      border-radius: 10px;
-      border: 1.5px solid var(--border);
-      background: var(--gold-pale);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 13px;
-      font-weight: 500;
-      color: var(--gold);
-      cursor: pointer;
-      flex-shrink: 0;
-      transition: background 0.2s, border-color 0.2s;
-    }
-
-    .announce-more-tile:hover {
-      background: var(--bg3);
-      border-color: var(--gold);
     }
 
     /* ─── LIGHTBOX ─── */
@@ -1140,41 +1053,6 @@
     .file-modal-fallback-name { font-size: 15px; color: rgba(255,255,255,0.8); }
     .file-modal-fallback-note { font-size: 13px; }
 
-    .pagination {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      gap: 8px;
-      margin-top: 24px;
-      flex-wrap: wrap;
-    }
-
-    .page-btn {
-      min-width: 36px;
-      height: 36px;
-      border: 1px solid var(--border);
-      background: var(--card);
-      color: var(--taupe-mid);
-      border-radius: 8px;
-      font-family: 'IBM Plex Sans Thai', sans-serif;
-      font-size: 12px;
-      cursor: pointer;
-      transition: all 0.2s;
-    }
-
-    .page-btn:hover,
-    .page-btn.active {
-      border-color: var(--gold);
-      color: var(--gold);
-      background: var(--gold-pale);
-    }
-
-    .page-btn:disabled {
-      cursor: not-allowed;
-      opacity: 0.42;
-      background: var(--bg2);
-    }
-
     /* ─── FOOTER ─── */
     footer {
       background: var(--bg2);
@@ -1193,7 +1071,7 @@
     }
 
     .footer-tagline {
-      font-size: 10px;
+      font-size: 12px;
       color: var(--muted);
       letter-spacing: 0.2em;
       text-transform: uppercase;
@@ -1203,7 +1081,7 @@
     .footer-links {
       display: flex;
       justify-content: center;
-      gap: 28px;
+      gap: 4px 20px;
       margin-bottom: 20px;
       flex-wrap: wrap;
     }
@@ -1211,17 +1089,19 @@
     footer a {
       color: var(--muted);
       text-decoration: none;
-      font-size: 11px;
+      font-size: 14px;
       text-transform: uppercase;
-      letter-spacing: 0.1em;
+      letter-spacing: 0;
+      display: inline-block;
+      padding: 10px 4px;
       transition: color 0.2s;
     }
 
     footer a:hover { color: var(--gold); }
 
     .footer-copy {
-      font-size: 11px;
-      color: var(--bg3);
+      font-size: 12px;
+      color: var(--muted);
     }
 
     /* ─── IDENTITY PILL ─── */
@@ -1357,9 +1237,8 @@
     /* ─── RESPONSIVE ─── */
     @media (max-width: 640px) {
       header { padding: 0 14px; height: auto; min-height: 62px; gap: 10px; }
-      .logo-wordmark { font-size: 16px; }
       .header-actions { gap: 6px; }
-      .header-btn { padding: 7px 10px; font-size: 10px; }
+      .header-btn { padding: 10px 12px; font-size: 12px; letter-spacing: 0.02em; }
       .identity-pill { gap: 7px; padding: 5px 10px; }
       .pill-house { font-size: 0.72rem; }
       .pill-name { font-size: 0.66rem; }
@@ -1377,52 +1256,45 @@
       .section-lock { margin-left: 10px; font-size: 11px; padding: 3px 9px; vertical-align: 5px; }
       .section-row { align-items: flex-start; flex-direction: column; margin-bottom: 24px; }
       .services-grid {
-        grid-template-columns: 1fr;
-        gap: 14px;
-        margin-bottom: 44px;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+        margin-bottom: 32px;
       }
       .service-card {
-        padding: 20px 18px 18px;
-        display: flex;
-        flex-direction: column;
-        gap: 10px;
+        padding: 14px;
+        gap: 7px;
         min-height: 0;
       }
       .service-icon {
-        width: 42px;
-        height: 42px;
+        width: 36px;
+        height: 36px;
         border-radius: 10px;
-        font-size: 19px;
+        font-size: 18px;
       }
       .service-title {
         font-size: 15px;
-        line-height: 1.28;
+        line-height: 1.3;
         min-height: 0;
       }
       .service-desc {
-        font-size: 12.5px;
-        line-height: 1.55;
-        display: -webkit-box;
-        -webkit-box-orient: vertical;
-        -webkit-line-clamp: 3;
-        overflow: hidden;
+        font-size: 13px;
+        line-height: 1.5;
+        -webkit-line-clamp: 2;
       }
-      .service-cta {
-        margin-top: 2px;
-        font-size: 10px;
-        letter-spacing: 0.08em;
-      }
-      .tag {
-        top: 14px;
-        right: 14px;
-        font-size: 8px;
-        padding: 3px 8px;
+      /* the whole card is the button, so the extra link line only adds height */
+      .service-cta { display: none; }
+      .tag { top: 14px; right: 14px; padding: 3px 8px; }
+      /* too wide to share a row with the icon in a half-width card */
+      .service-card.admin-only-card:not(.inbox-card) .tag {
+        position: static;
+        order: 1;
+        align-self: flex-start;
+        padding: 2px 8px;
       }
       .card-corner { top: 14px; right: 14px; gap: 6px; }
-      .logo-sub { display: none; }
 
       /* announce headline list — mobile */
-      #announce { max-width: 100%; }
+      #announce { max-width: 100%; margin-bottom: 40px; }
       .announce-grid { border-radius: 12px; }
       .announce-row {
         padding: 16px 16px;
@@ -1438,6 +1310,9 @@
       }
       .announce-row .a-attach-icon { font-size: 13px; }
       .announce-row .a-arrow { display: none; }
+      /* the full list is one tap away */
+      .announce-row:nth-child(n+4) { display: none; }
+      .announce-row:nth-child(3) { border-bottom: none; }
 
       /* announce detail modal — mobile */
       .announce-modal {
@@ -1475,23 +1350,9 @@
       }
     }
 
-    @media (min-width: 390px) and (max-width: 640px) {
-      .services-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 12px;
-      }
-      .service-card {
-        padding: 18px 16px 16px;
-      }
-      .service-title {
-        font-size: 14px;
-      }
-      .service-desc {
-        -webkit-line-clamp: 4;
-      }
-      .service-cta {
-        font-size: 9.5px;
-      }
+    /* very narrow or zoomed screens: one card per row */
+    @media (max-width: 339px) {
+      .services-grid { grid-template-columns: 1fr; }
     }
 
     /* ── mobile "long box" — the committee inbox spans the full row and drops
@@ -1524,10 +1385,6 @@
         line-height: 1.5;
         -webkit-line-clamp: 2;
       }
-      /* the long box is self-explanatory — the English CTA only adds noise */
-      .services-grid > .service-card.inbox-card .service-cta {
-        display: none;
-      }
       /* the corner tag would collide with the wider title, so it becomes a
          banner across the top of the box */
       .services-grid > .service-card.inbox-card .tag {
@@ -1550,17 +1407,16 @@
   <script src="/assets/resident-badge.js" defer></script>
   <link rel="stylesheet" href="/assets/resident-auth.css" />
   <script src="/assets/resident-auth.js" defer></script>
-<script src="/assets/resident-header.js?v=20261118-2" defer></script>
+  <link rel="stylesheet" href="/assets/resident-header.css?v=20261224" />
+  <script src="/assets/resident-header.js?v=20261224" defer></script>
 </head>
 <body>
 
 <!-- ─── HEADER ─── -->
-<header data-resident-header>
-  <a href="/" class="logo">
-    <div>
-      <div class="logo-wordmark">Pattra Villa 8</div>
-      <div class="logo-sub">Resident Services</div>
-    </div>
+<header class="pattra-resident-header" data-resident-header>
+  <a href="/" class="pattra-resident-brand">
+    <span class="pattra-resident-wordmark">Pattra Villa 8</span>
+    <span class="pattra-resident-subtitle">Resident Services</span>
   </a>
   <div class="header-actions">
     <div id="headerIdentity"></div>
@@ -1582,8 +1438,10 @@
 <!-- ─── MAIN ─── -->
 <main class="main">
 
+  <button class="urgent-strip" id="urgentStrip" type="button" hidden>🚨 <span id="urgentTitle"></span> →</button>
+
   <!-- ═══ SECTION 1 · RESIDENTS ═══ -->
-  <div class="section-eyebrow">Our Services</div>
+  <div class="section-eyebrow">บริการออนไลน์</div>
   <div class="section-title">สำหรับลูกบ้าน</div>
 
   <div class="services-grid">
@@ -1593,7 +1451,7 @@
       <div class="service-title">ข้อมูลของฉัน</div>
       <p class="service-desc">ตรวจสอบข้อมูลบ้าน อัปเดตข้อมูลติดต่อ จัดการผู้พักอาศัย</p>
       <span class="service-cta">
-        My Profile
+        ดูข้อมูลของฉัน
         <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
       </span>
     </a>
@@ -1603,7 +1461,7 @@
       <div class="service-title">ทะเบียนรถยนต์อัตโนมัติ</div>
       <p class="service-desc">เพิ่มหรือแก้ไขทะเบียนรถยนต์ สำหรับระบบอ่านป้ายทะเบียนอัตโนมัติ (LPR) ของโครงการ</p>
       <span class="service-cta">
-        Vehicle Access
+        จัดการทะเบียนรถ
         <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
       </span>
     </a>
@@ -1613,7 +1471,7 @@
       <div class="service-title">ผู้มาติดต่อของฉัน</div>
       <p class="service-desc">ดูประวัติผู้มาติดต่อบ้านคุณ พร้อมรูปบัตร/รถ ย้อนหลังได้</p>
       <span class="service-cta">
-        My Visitor
+        ดูผู้มาติดต่อ
         <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
       </span>
     </a>
@@ -1623,7 +1481,7 @@
       <div class="service-title">ค่าจอดรถของฉัน</div>
       <p class="service-desc">แจ้งชำระค่าจอดรถของบ้านคุณ แนบสลิปใบเดียว ระบบอ่านยอดแล้วนับเดือนให้เอง</p>
       <span class="service-cta">
-        My Parking
+        แจ้งชำระ
         <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
       </span>
     </a>
@@ -1633,7 +1491,7 @@
       <div class="service-title">ใบเสร็จของฉัน</div>
       <p class="service-desc">ดูและดาวน์โหลดใบเสร็จรับเงินค่าส่วนกลาง/ค่าจอดรถของบ้านคุณ บันทึกเป็น PDF ได้ทุกใบ</p>
       <span class="service-cta">
-        My Receipts
+        ดูใบเสร็จ
         <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
       </span>
     </a>
@@ -1643,7 +1501,7 @@
       <div class="service-title">ผู้มาติดต่อในหมู่บ้าน</div>
       <p class="service-desc">ดูสรุปรถเข้า-ออกวันนี้ทั้งหมู่บ้าน ค้นหาทะเบียนรถภายนอกที่มาเยือน เพื่อความอุ่นใจของทุกบ้าน</p>
       <span class="service-cta">
-        Visitor Overview
+        ดูภาพรวม
         <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
       </span>
     </a>
@@ -1653,7 +1511,7 @@
       <div class="service-title">สถานะที่จอดรถ</div>
       <p class="service-desc">ดูสถานะช่องจอดรถส่วนกลางแบบ real-time และจัดการตำแหน่งช่องจอดสำหรับนิติบุคคล</p>
       <span class="service-cta">
-        Parking
+        ดูที่จอดรถ
         <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
       </span>
     </a>
@@ -1663,7 +1521,7 @@
       <div class="service-title">แจ้งปัญหา / ซ่อมแซม</div>
       <p class="service-desc">แจ้งเรื่องถึงกรรมการ แนบรูปได้ และติดตามคำตอบในหน้าเดียว</p>
       <span class="service-cta">
-        Report an Issue
+        แจ้งเรื่อง
         <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
       </span>
     </a>
@@ -1675,11 +1533,27 @@
       <div class="service-title">แจ้งทิ้งของใหญ่</div>
       <p class="service-desc">แจ้งทิ้งเฟอร์นิเจอร์ เครื่องใช้ไฟฟ้า หรือของชิ้นใหญ่ แนบรูปได้ นิติฯ จะประสานรถมารับ</p>
       <span class="service-cta">
-        Bulky Waste
+        แจ้งทิ้งของ
         <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
       </span>
     </a>
 
+  </div>
+
+  <!-- Announcements -->
+  <div id="announce">
+    <div class="section-eyebrow">ล่าสุด</div>
+    <div class="section-row">
+      <div class="section-title">ประกาศจากนิติบุคคล</div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <a class="admin-link" href="/announce/">ดูประกาศทั้งหมด</a>
+        <a class="admin-link" id="manageAnnounceLink" href="/admin/" hidden>จัดการประกาศ</a>
+      </div>
+    </div>
+
+    <div class="announce-grid" id="announceGrid">
+      <div class="announce-empty">กำลังโหลดประกาศ...</div>
+    </div>
   </div>
 
   <!-- ═══ SECTION 2 · COMMITTEE ═══ -->
@@ -1688,7 +1562,7 @@
   <section class="gated-section committee-band" id="committeeSection" hidden>
     <div class="committee-heading">
       <div>
-        <div class="section-eyebrow">Committee</div>
+        <div class="section-eyebrow">คณะกรรมการ</div>
         <div class="section-title">สำหรับกรรมการ</div>
       </div>
       <span class="section-lock">🔒 เฉพาะกรรมการ</span>
@@ -1706,7 +1580,7 @@
         </div>
         <p class="service-desc">อ่านและตอบเรื่องที่ลูกบ้านแจ้งเข้ามา ทั้งแบบระบุบ้านและไม่ประสงค์ออกนาม</p>
         <span class="service-cta">
-          Open Inbox
+          เปิดกล่อง
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
         </span>
       </a>
@@ -1717,7 +1591,7 @@
         <div class="service-title">Expense</div>
         <p class="service-desc">บันทึกและติดตามรายจ่ายนิติบุคคล สรุปยอดรายเดือนและรายปี</p>
         <span class="service-cta">
-          View Expenses
+          ดูรายจ่าย
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
         </span>
       </a>
@@ -1731,7 +1605,7 @@
         <div class="service-title">ตรวจค่าส่วนกลาง</div>
         <p class="service-desc">ตรวจสลิปและออกใบเสร็จค่าส่วนกลาง ดูบ้านที่ยังไม่พบสลิป และแผนผ่อนชำระ</p>
         <span class="service-cta">
-          Common Fee
+          ตรวจสลิป
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
         </span>
       </a>
@@ -1745,7 +1619,7 @@
         <div class="service-title">ตรวจค่าจอดรถ</div>
         <p class="service-desc">ตรวจสลิปและออกใบเสร็จค่าจอดรถ ลากเข้าทีละหลายใบ ระบบอ่านยอดให้ พร้อมตารางรายเดือนรายบ้าน</p>
         <span class="service-cta">
-          Parking Fee
+          ตรวจสลิป
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
         </span>
       </a>
@@ -1756,7 +1630,7 @@
         <div class="service-title">ประวัติการชำระเงิน</div>
         <p class="service-desc">ทุกรายการที่เข้าระบบ ทั้งค่าส่วนกลางและค่าจอดรถ กดดูสลิปย้อนหลังได้แม้ตรวจไปแล้ว</p>
         <span class="service-cta">
-          Transactions
+          ดูประวัติ
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
         </span>
       </a>
@@ -1767,7 +1641,7 @@
         <div class="service-title">LPR Log</div>
         <p class="service-desc">บันทึกรถเข้า-ออกรายวัน แยกลูกบ้าน · รถภายนอก (ป้าย ยี่ห้อ สี) · สแกนไม่พบ</p>
         <span class="service-cta">
-          View Daily Log
+          ดูบันทึก
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
         </span>
       </a>
@@ -1778,7 +1652,7 @@
         <div class="service-title">Visitor Log</div>
         <p class="service-desc">ตรวจสอบผู้มาติดต่อผ่าน LINE หน้าป้อม รูปภาพ ทะเบียนรถ และประวัติการเข้า-ออก</p>
         <span class="service-cta">
-          View Visitor Log
+          ดูบันทึก
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
         </span>
       </a>
@@ -1789,7 +1663,7 @@
         <div class="service-title">Asset Insurance</div>
         <p class="service-desc">จัดเก็บเอกสารประกัน และไฟล์เคลมของทรัพย์สินส่วนกลาง</p>
         <span class="service-cta">
-          Insurance Files
+          ดูเอกสาร
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
         </span>
       </a>
@@ -1800,7 +1674,7 @@
         <div class="service-title">Blueprints</div>
         <p class="service-desc">เก็บแบบก่อสร้าง แปลนระบบ และเอกสารอ้างอิงสำหรับซ่อมบำรุงหรือรีโนเวท</p>
         <span class="service-cta">
-          Open Plans
+          เปิดแบบแปลน
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
         </span>
       </a>
@@ -1841,7 +1715,7 @@
         <div class="service-title">System Health</div>
         <p class="service-desc">ตรวจสอบกล้อง ANPR 8241/8242, NVR, การเก็บภาพ และระบบอัตโนมัติ พร้อมสั่ง reboot กล้องแยกรายตัว</p>
         <span class="service-cta">
-          Operations Monitor
+          ดูสถานะ
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
         </span>
       </a>
@@ -1853,7 +1727,7 @@
         <div class="service-title">LINE Flex Routing</div>
         <p class="service-desc">กำหนดปลายทาง sandbox / prd สำหรับ daily, night, รปภ., pattra pay และ pattra report</p>
         <span class="service-cta">
-          Routing Config
+          ตั้งค่า
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
         </span>
       </a>
@@ -1865,7 +1739,7 @@
         <div class="service-title">LINE Broadcast</div>
         <p class="service-desc">ส่งข้อความและรูปหลายรูปจาก Pattra Villa 8 เข้า Sandbox หรือเลือกกลุ่ม Production</p>
         <span class="service-cta">
-          Compose Message
+          เขียนข้อความ
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
         </span>
       </a>
@@ -1873,27 +1747,10 @@
     </div>
   </section>
 
-  <!-- Announcements -->
-  <div id="announce">
-    <div class="section-eyebrow">Latest</div>
-    <div class="section-row">
-      <div class="section-title">ประกาศจากนิติบุคคล</div>
-      <div style="display:flex;gap:10px;flex-wrap:wrap">
-        <a class="admin-link" href="/announce/">ดูประกาศทั้งหมด</a>
-        <a class="admin-link" href="/admin/">Manage Announcements</a>
-      </div>
-    </div>
-
-    <div class="announce-grid" id="announceGrid">
-      <div class="announce-empty">กำลังโหลดประกาศ...</div>
-    </div>
-    <div class="pagination" id="announcePagination" aria-label="Announcement pages"></div>
-  </div>
-
 </main>
 
 <!-- ─── ANNOUNCEMENT DETAIL MODAL ─── -->
-<div class="announce-modal-overlay" id="announceModalOverlay" role="dialog" aria-modal="true">
+<div class="announce-modal-overlay" id="announceModalOverlay" role="dialog" aria-modal="true" aria-labelledby="announceModalTitle">
   <div class="announce-modal" id="announceModal">
     <button class="announce-modal-close" id="announceModalClose" aria-label="ปิด">✕</button>
     <div class="announce-modal-meta" id="announceModalMeta"></div>
@@ -1914,7 +1771,7 @@
   <div class="file-modal-header">
     <div class="file-modal-title" id="fileModalTitle"></div>
     <div class="file-modal-actions">
-      <a class="file-modal-download" id="fileModalDownload" download="">⬇ ดาวน์โหลด</a>
+      <a class="file-modal-download" id="fileModalDownload" target="_blank" rel="noopener">เปิดไฟล์</a>
       <button class="file-modal-close" id="fileModalClose" aria-label="ปิด">✕</button>
     </div>
   </div>
@@ -1926,11 +1783,11 @@
   <div class="footer-logo">Pattra Villa 8</div>
   <div class="footer-tagline">Resident Services</div>
   <div class="footer-links">
-    <a href="/report/">Report Issue</a>
-    <a href="/data/">Residents</a>
-    <a href="/data/">Vehicle Access</a>
-    <a href="/parking/">Parking</a>
-    <a href="/announce/">Announcements</a>
+    <a href="/report/">แจ้งปัญหา</a>
+    <a href="/data/">ข้อมูลของฉัน</a>
+    <a href="/vehicle/">ทะเบียนรถ</a>
+    <a href="/parking/">ที่จอดรถ</a>
+    <a href="/announce/">ประกาศ</a>
   </div>
   <div class="footer-copy">© 2026 Pattra Villa 8 · All rights reserved.</div>
 </footer>
@@ -1945,17 +1802,18 @@
       <label>บ้านเลขที่</label>
       <div class="login-house-row">
         <div class="login-prefix">38/</div>
-        <input class="login-input" type="number" id="loginSuffix"
-               placeholder="เช่น 8" min="1" max="99" />
+        <input class="login-input" type="text" inputmode="numeric" id="loginSuffix"
+               placeholder="เช่น 8" maxlength="2" />
       </div>
     </div>
     <div class="login-fg">
       <label>PIN (6 หลัก)</label>
-      <input class="login-input" type="password" id="loginPin"
+      <input class="login-input" type="password" inputmode="numeric" id="loginPin"
              maxlength="6" placeholder="••••••" />
       <div class="login-error" id="loginError"></div>
     </div>
     <button class="login-submit" id="loginSubmit">เข้าสู่ระบบ</button>
+    <p style="margin-top:14px;text-align:center;font-size:14px"><a href="/forgot-pin/" style="color:var(--gold-text)">ลืม PIN?</a></p>
   </div>
 </div>
 
@@ -2069,6 +1927,9 @@ function applyAdminAccess(access) {
   revealGatedSections();
   renderIssueInboxCount(access);
   renderPayNotiCounts(access);
+  // Same rule the backend applies to every announcement change.
+  document.getElementById('manageAnnounceLink').hidden = !(access?.active &&
+    access.permissions?.['admin.portal'] && access.permissions?.['admin.announcements']);
   const btn = document.getElementById('adminHomeBtn');
   if (btn) {
     btn.textContent = 'Admin';
@@ -2412,27 +2273,19 @@ window.addEventListener('storage', e => {
 </script>
 
 <script type="module">
-import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js';
-import { getFirestore, collection, onSnapshot, query, orderBy } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js';
-
-const firebaseConfig = {
-  apiKey: "AIzaSyC43LJfENSYm-myZ66mURGc4FPtSfji7-Y",
-  authDomain: "pattra8-54c3f.firebaseapp.com",
-  projectId: "pattra8-54c3f",
-  storageBucket: "pattra8-54c3f.firebasestorage.app",
-  messagingSenderId: "1045231989781",
-  appId: "1:1045231989781:web:ea20c8380787e82fcf4a1c"
-};
-
-const app = initializeApp(firebaseConfig);
-const db = getFirestore(app);
-
-const pageSize = 5;
+// Announcements are public, so one small REST request replaces the 134 KB
+// Firestore SDK. Asking for the newest few also skips old entries that still
+// carry whole files inside the document.
+const ANNOUNCE_URL = 'https://firestore.googleapis.com/v1/projects/pattra8-54c3f' +
+  '/databases/(default)/documents/announcements?orderBy=createdAt%20desc&pageSize=12' +
+  ['title', 'body', 'type', 'photos', 'dateText', 'source', 'createdAt']
+    .map(field => '&mask.fieldPaths=' + field).join('');
+const ANNOUNCE_CACHE_KEY = 'pattra_home_announcements_v1';
+const HOME_ANNOUNCEMENTS = 5;
+const URGENT_DAYS = 7;
 let announcements = [];
-let currentPage = 1;
 
 const grid = document.getElementById('announceGrid');
-const pager = document.getElementById('announcePagination');
 
 // ── Image lightbox ──
 const lightbox = document.getElementById('lightboxOverlay');
@@ -2453,44 +2306,28 @@ function closeFileModal() {
   fileModalBody.innerHTML = ''; // release blob/iframe memory
 }
 
-function openFilePreview(dataUrl, name, ext) {
+function openFilePreview(url, name, ext) {
   fileModalTitle.textContent = name;
-  fileModalDownload.href = dataUrl;
-  fileModalDownload.download = name;
+  fileModalDownload.href = url;
+  // Browsers refuse to open inline data: files in a tab, so those download.
+  if (url.startsWith('data:')) fileModalDownload.download = name;
+  else fileModalDownload.removeAttribute('download');
   fileModalBody.innerHTML = '';
 
-  const previewable = ['pdf'];
-  const officeTypes = ['doc','docx','xls','xlsx','ppt','pptx'];
-
-  if (previewable.includes(ext)) {
-    // PDF — native browser iframe
+  // Phones cannot page through a PDF inside a frame; they open it directly.
+  const canEmbedPdf = navigator.pdfViewerEnabled !== false &&
+    !matchMedia('(pointer: coarse)').matches;
+  if (ext === 'pdf' && canEmbedPdf) {
     const iframe = document.createElement('iframe');
-    iframe.src = dataUrl;
+    iframe.src = url;
     iframe.title = name;
     fileModalBody.appendChild(iframe);
-  } else if (officeTypes.includes(ext)) {
-    // Office files — convert dataUrl to blob URL for iframe
-    const byteStr = atob(dataUrl.split(',')[1]);
-    const mime = dataUrl.split(',')[0].split(':')[1].split(';')[0];
-    const ab = new Uint8Array(byteStr.length);
-    for (let i = 0; i < byteStr.length; i++) ab[i] = byteStr.charCodeAt(i);
-    const blob = new Blob([ab], { type: mime });
-    const blobUrl = URL.createObjectURL(blob);
-    const iframe = document.createElement('iframe');
-    // Google Docs Viewer needs a public URL — Office files show fallback with download
-    fileModalBody.innerHTML = `
-      <div class="file-modal-fallback">
-        <div class="file-modal-fallback-icon">${ext === 'pdf' ? '📄' : ext.startsWith('doc') ? '📝' : ext.startsWith('xls') ? '📊' : '📑'}</div>
-        <div class="file-modal-fallback-name">${esc(name)}</div>
-        <div class="file-modal-fallback-note">ไฟล์ประเภทนี้ไม่สามารถแสดง preview ใน browser ได้โดยตรง</div>
-        <a href="${blobUrl}" download="${esc(name)}" style="margin-top:8px;padding:10px 24px;background:var(--gold);color:#fff;border-radius:8px;text-decoration:none;font-size:14px;font-family:'Sarabun',sans-serif;">⬇ ดาวน์โหลดเพื่อเปิด</a>
-      </div>`;
   } else {
     fileModalBody.innerHTML = `
       <div class="file-modal-fallback">
-        <div class="file-modal-fallback-icon">📎</div>
+        <div class="file-modal-fallback-icon">${FILE_EXT_ICONS[ext] || '📎'}</div>
         <div class="file-modal-fallback-name">${esc(name)}</div>
-        <div class="file-modal-fallback-note">กด "ดาวน์โหลด" เพื่อเปิดไฟล์</div>
+        <div class="file-modal-fallback-note">กด "เปิดไฟล์" ด้านบนเพื่อดูหรือดาวน์โหลด</div>
       </div>`;
   }
 
@@ -2530,46 +2367,6 @@ function normaliseFiles(photos) {
   return { images, docs };
 }
 
-function buildPhotoStrip(photos) {
-  if (!photos || !photos.length) return '';
-  const { images, docs } = normaliseFiles(photos);
-  if (!images.length && !docs.length) return '';
-
-  const MAX_SHOW_IMG = 4;
-  const allImgUrls = images.map(f => f.dataUrl);
-
-  // image tiles
-  const imgTiles = images.slice(0, MAX_SHOW_IMG).map((f, i) => `
-    <div class="announce-tile" data-img-idx="${i}">
-      <img class="announce-photo-thumb" src="${esc(f.url)}" alt="รูปภาพ ${i + 1}" loading="lazy" />
-    </div>`).join('');
-
-  const extraImgs = images.length - MAX_SHOW_IMG;
-  const moreTile = extraImgs > 0
-    ? `<div class="announce-more-tile" data-more-start="${MAX_SHOW_IMG}">+${extraImgs}</div>`
-    : '';
-
-  // doc tiles — same size, click opens file preview
-  const docTiles = docs.map(f => {
-    const icon = FILE_EXT_ICONS[f.ext] || '📎';
-    const shortName = f.name.length > 16 ? f.name.slice(0, 13) + '…' : f.name;
-    return `
-      <div class="announce-tile"
-           title="${esc(f.name)}"
-           data-file-dataurl="${esc(f.url)}"
-           data-file-name="${esc(f.name)}"
-           data-file-ext="${esc(f.ext || 'file')}">
-        <div class="announce-file-tile">
-          <div class="announce-file-tile-icon">${icon}</div>
-          <div class="announce-file-tile-ext">${esc(f.ext || 'file')}</div>
-          <div class="announce-file-tile-name">${esc(shortName)}</div>
-        </div>
-      </div>`;
-  }).join('');
-
-  return `<div class="announce-attachments" data-all-images="${esc(JSON.stringify(images.map(f => f.url)))}">${imgTiles}${moreTile}${docTiles}</div>`;
-}
-
 function esc(value) {
   return String(value || '').replace(/[&<>"']/g, char => ({
     '&': '&amp;',
@@ -2582,24 +2379,23 @@ function esc(value) {
 
 function formatDate(item) {
   if (item.dateText) return item.dateText;
-  const source = item.createdAt?.toDate ? item.createdAt.toDate() : null;
+  const source = item.createdAt ? new Date(item.createdAt) : null;
   if (!source) return '';
-  return source.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+  return source.toLocaleDateString('th-TH-u-ca-gregory', { day: 'numeric', month: 'short', year: 'numeric' });
 }
 
 function renderAnnouncements() {
-  const pageItems = announcements.slice(0, pageSize);
-  pager.innerHTML = '';
+  const pageItems = announcements.slice(0, HOME_ANNOUNCEMENTS);
+  renderUrgentStrip();
 
   if (!pageItems.length) {
     grid.innerHTML = '<div class="announce-empty">ยังไม่มีประกาศจากนิติบุคคล</div>';
-    pager.innerHTML = '';
     return;
   }
 
   // Compact short date — "3 พ.ค."
   const shortDate = (item) => {
-    const src = item.createdAt?.toDate ? item.createdAt.toDate() : null;
+    const src = item.createdAt ? new Date(item.createdAt) : null;
     if (!src) return esc(item.dateText || '');
     const m = ['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'];
     return `${src.getDate()} ${m[src.getMonth()]}`;
@@ -2638,8 +2434,11 @@ const announceModalAttach = document.getElementById('announceModalAttach');
 document.getElementById('announceModalClose').addEventListener('click', closeAnnounceModal);
 announceModal.addEventListener('click', e => { if (e.target === announceModal) closeAnnounceModal(); });
 
+let announceOpener = null;
 function closeAnnounceModal() {
   announceModal.classList.remove('open');
+  announceOpener?.focus();
+  announceOpener = null;
   announceModalAttach.innerHTML = '';
 }
 
@@ -2726,7 +2525,9 @@ function openAnnounceModal(item) {
     });
   });
 
+  announceOpener = document.activeElement;
   announceModal.classList.add('open');
+  document.getElementById('announceModalClose').focus();
 }
 
 document.addEventListener('keydown', e => {
@@ -2735,42 +2536,59 @@ document.addEventListener('keydown', e => {
   }
 });
 
-function renderPagination(totalPages) {
-  if (totalPages <= 1) {
-    pager.innerHTML = '';
-    return;
-  }
-
-  const buttons = [
-    `<button class="page-btn" data-page="${currentPage - 1}" ${currentPage === 1 ? 'disabled' : ''}>Prev</button>`
-  ];
-
-  for (let page = 1; page <= totalPages; page += 1) {
-    buttons.push(`<button class="page-btn ${page === currentPage ? 'active' : ''}" data-page="${page}">${page}</button>`);
-  }
-
-  buttons.push(`<button class="page-btn" data-page="${currentPage + 1}" ${currentPage === totalPages ? 'disabled' : ''}>Next</button>`);
-  pager.innerHTML = buttons.join('');
+// Only a recent urgent notice earns the space above the services.
+function renderUrgentStrip() {
+  const strip = document.getElementById('urgentStrip');
+  const urgent = announcements.find(item => item.type === 'urgent' &&
+    Date.now() - Date.parse(item.createdAt) < URGENT_DAYS * 86400000);
+  strip.hidden = !urgent;
+  if (!urgent) return;
+  document.getElementById('urgentTitle').textContent = urgent.title || '';
+  strip.onclick = () => openAnnounceModal(urgent);
 }
 
-pager.addEventListener('click', event => {
-  const btn = event.target.closest('.page-btn');
-  if (!btn || btn.disabled) return;
-  currentPage = Number(btn.dataset.page);
-  renderAnnouncements();
-});
+// Firestore REST wraps every value in its type: {stringValue: 'x'} → 'x'.
+function plainValue(value) {
+  const [type, inner] = Object.entries(value)[0];
+  if (type === 'mapValue') return plainFields(inner.fields);
+  if (type === 'arrayValue') return (inner.values || []).map(plainValue);
+  if (type === 'integerValue') return Number(inner);
+  return type === 'nullValue' ? null : inner;
+}
+function plainFields(fields) {
+  return Object.fromEntries(
+    Object.entries(fields || {}).map(([key, value]) => [key, plainValue(value)]));
+}
 
-const announceQuery = query(collection(db, 'announcements'), orderBy('createdAt', 'desc'));
-onSnapshot(announceQuery, snapshot => {
-  announcements = snapshot.docs
-    .map(doc => ({ id: doc.id, ...doc.data() }))
-    .filter(item => item.source !== 'line_broadcast');
-  renderAnnouncements();
-}, error => {
-  console.error(error);
-  grid.innerHTML = '<div class="announce-empty">ไม่สามารถโหลดประกาศได้ในขณะนี้</div>';
-  pager.innerHTML = '';
-});
+async function loadAnnouncements() {
+  try {
+    const response = await fetch(ANNOUNCE_URL);
+    if (!response.ok) throw new Error('HTTP ' + response.status);
+    const data = await response.json();
+    announcements = (data.documents || [])
+      .map(doc => plainFields(doc.fields))
+      .filter(item => item.source !== 'line_broadcast');
+    renderAnnouncements();
+    try {
+      localStorage.setItem(ANNOUNCE_CACHE_KEY, JSON.stringify(announcements));
+    } catch { /* quota / private mode — the cache is optional */ }
+  } catch (error) {
+    console.error(error);
+    if (announcements.length) return; // keep the last known list on screen
+    grid.innerHTML = '<div class="announce-empty">ไม่สามารถโหลดประกาศได้ในขณะนี้</div>';
+  }
+}
+
+// Paint the last known list at once, then refresh it.
+try {
+  const cached = JSON.parse(localStorage.getItem(ANNOUNCE_CACHE_KEY) || '[]');
+  if (Array.isArray(cached) && cached.length) {
+    announcements = cached;
+    renderAnnouncements();
+  }
+} catch { /* unreadable cache — the request below replaces it */ }
+loadAnnouncements();
+window.addEventListener('pageshow', event => { if (event.persisted) loadAnnouncements(); });
 document.addEventListener('click', event => {
   document.querySelectorAll('.profile-menu[open]').forEach(menu => {
     if (!menu.contains(event.target)) menu.open = false;
