@@ -785,19 +785,34 @@
     .house-btn:focus-visible { outline: 2px solid var(--accent-text); outline-offset: 3px; border-radius: 4px; }
 
     /* read-only house details */
-    #houseView { width: min(460px, calc(100% - 32px)); max-height: 88dvh; margin: auto; padding: 0; border: 0; border-radius: 16px; background: #fff; color: var(--text); }
+    #houseView { width: min(400px, calc(100% - 24px)); max-height: 92dvh; margin: auto; padding: 0; border: 0; border-radius: 24px; background: #fff; color: var(--text); font-size: 16px; line-height: 1.5; }
+    .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
     #houseView::backdrop { background: rgba(30,24,20,.5); }
-    #houseView h2 { font-size: 19px; font-weight: 500; line-height: 1.4; }
-    .hv-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 14px; padding: 18px 14px 12px 22px; }
-    .hv-head p { color: var(--text-soft); font-size: 15px; }
-    .hv-close { width: 40px; height: 40px; flex: none; border: 0; border-radius: 10px; background: transparent; color: var(--text-soft); font-size: 20px; cursor: pointer; }
-    .hv-close:hover { background: var(--bg-soft); }
-    .hv-list { padding: 0 22px; }
-    .hv-list > div { display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 12px; padding: 10px 0; border-top: 1px solid var(--border-soft); font-size: 14.5px; }
-    .hv-list dt { color: var(--text-soft); }
-    .hv-list dd { margin: 0; overflow-wrap: anywhere; }
-    .hv-list .chip { font-size: 13px; }
-    .hv-foot { display: flex; justify-content: flex-end; padding: 14px 22px 20px; }
+    #houseView :is(button, a):focus-visible { outline: 2px solid #3d627f; outline-offset: -2px; }
+    /* an envelope addressed to the house: the number is the stamp */
+    .hv-env { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 158px; padding: 24px 24px 24px 26px; background: #faf6ec; }
+    .hv-env::after { content: ""; position: absolute; inset: auto 0 0; height: 4px; background: repeating-linear-gradient(115deg, #e6bdb1 0 14px, transparent 14px 26px, #b9cbd8 26px 40px, transparent 40px 52px); }
+    .hv-to { min-width: 0; padding-top: 24px; }
+    .hv-no { margin: 0; font-size: 23px; font-weight: 500; line-height: 1.35; }
+    .hv-name { margin: 3px 0 0; color: #625d4e; font-size: 16px; line-height: 1.45; overflow-wrap: anywhere; }
+    .hv-stamp { flex: none; width: 88px; height: 105px; filter: drop-shadow(0 1px 1px rgba(60,50,30,.18)); }
+    .hv-close { position: absolute; top: 8px; left: 12px; width: 44px; height: 44px; border: 0; border-radius: 50%; background: transparent; color: #625d4e; font-size: 22px; line-height: 1; cursor: pointer; }
+    .hv-close:hover { background: #f1ead9; }
+    .hv-actions { display: grid; grid-template-columns: repeat(3, 1fr); padding: 8px 14px 0; }
+    .hv-actions > * { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; border: 0; border-radius: 12px; background: transparent; color: #3d627f; font: 400 15.5px/1.5 'IBM Plex Sans Thai', sans-serif; text-decoration: none; cursor: pointer; }
+    .hv-actions > :hover { background: #f0f4f7; }
+    .hv-actions > :disabled { background: transparent; color: #767676; cursor: default; }
+    .hv-ico { width: 20px; height: 20px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+    .hv-list { margin: 0; padding: 4px 26px 0; }
+    .hv-list > div { display: flex; justify-content: space-between; gap: 18px; padding: 11px 0; border-top: 1px solid #f1eee7; }
+    .hv-list > div:first-child { border-top: 0; }
+    .hv-list dt { flex: none; color: var(--text-soft); }
+    .hv-list dd { min-width: 0; margin: 0; text-align: right; overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
+    .hv-list .over { color: #a33d30; }
+    .hv-copy { margin: -10px -8px -10px 0; padding: 10px 8px; border: 0; background: transparent; color: #3d627f; font: 400 14.5px/1.5 'IBM Plex Sans Thai', sans-serif; cursor: pointer; }
+    .hv-copy:hover { text-decoration: underline; text-underline-offset: 3px; }
+    .hv-meta { padding: 8px 26px 20px; color: var(--text-soft); font-size: 13.5px; line-height: 1.55; }
+    .hv-meta .fail { color: #a33d30; }
 
     /* car quota badge */
     .quota-badge { display: inline-flex; min-width: 24px; justify-content: center; font-weight: 700; font-size: 12px; color: var(--accent-deep); background: var(--accent-pale); border-radius: 7px; padding: 2px 8px; }
@@ -2245,13 +2260,29 @@
 
 </div>
 
-<dialog id="houseView" aria-labelledby="houseViewTitle" onclick="if(event.target===this)this.close()">
-  <div class="hv-head">
-    <div><h2 id="houseViewTitle"></h2><p id="houseViewName"></p></div>
+<dialog id="houseView" aria-labelledby="houseViewTitle houseViewName" onclick="if(event.target===this)this.close()">
+  <div class="hv-env">
     <button type="button" class="hv-close" aria-label="ปิด" onclick="this.closest('dialog').close()">×</button>
+    <div class="hv-to">
+      <h2 class="hv-no" id="houseViewTitle"></h2>
+      <p class="hv-name" id="houseViewName"></p>
+    </div>
+    <svg class="hv-stamp" viewBox="0 0 104 124" aria-hidden="true">
+      <defs><mask id="hvPerf"><rect width="104" height="124" fill="#fff"/><g fill="#000"><circle cx="0" cy="0" r="3.200"/><circle cx="0" cy="124" r="3.200"/><circle cx="13" cy="0" r="3.200"/><circle cx="13" cy="124" r="3.200"/><circle cx="26" cy="0" r="3.200"/><circle cx="26" cy="124" r="3.200"/><circle cx="39" cy="0" r="3.200"/><circle cx="39" cy="124" r="3.200"/><circle cx="52" cy="0" r="3.200"/><circle cx="52" cy="124" r="3.200"/><circle cx="65" cy="0" r="3.200"/><circle cx="65" cy="124" r="3.200"/><circle cx="78" cy="0" r="3.200"/><circle cx="78" cy="124" r="3.200"/><circle cx="91" cy="0" r="3.200"/><circle cx="91" cy="124" r="3.200"/><circle cx="104" cy="0" r="3.200"/><circle cx="104" cy="124" r="3.200"/><circle cx="0" cy="12.4" r="3.200"/><circle cx="104" cy="12.4" r="3.200"/><circle cx="0" cy="24.8" r="3.200"/><circle cx="104" cy="24.8" r="3.200"/><circle cx="0" cy="37.2" r="3.200"/><circle cx="104" cy="37.2" r="3.200"/><circle cx="0" cy="49.6" r="3.200"/><circle cx="104" cy="49.6" r="3.200"/><circle cx="0" cy="62.0" r="3.200"/><circle cx="104" cy="62.0" r="3.200"/><circle cx="0" cy="74.4" r="3.200"/><circle cx="104" cy="74.4" r="3.200"/><circle cx="0" cy="86.8" r="3.200"/><circle cx="104" cy="86.8" r="3.200"/><circle cx="0" cy="99.2" r="3.200"/><circle cx="104" cy="99.2" r="3.200"/><circle cx="0" cy="111.6" r="3.200"/><circle cx="104" cy="111.6" r="3.200"/></g></mask></defs>
+      <g mask="url(#hvPerf)">
+        <rect width="104" height="124" fill="#fff"/>
+        <rect x="9" y="9" width="86" height="84" fill="#d5e2ea"/>
+        <circle cx="75" cy="30" r="8" fill="#f6dfa6"/>
+        <path d="M9 82c18-9 32-7 44-2s26 4 42-3v16H9z" fill="#c5d5be"/>
+        <path d="M30 60h36v33H30z" fill="#fffaf0"/>
+        <path d="M23 62l25-19 25 19z" fill="#d99a86"/>
+        <path d="M43 75h10v18H43z" fill="#b59a83"/>
+        <text id="houseViewStamp" x="52" y="110" text-anchor="middle" font-family="'IBM Plex Sans Thai', sans-serif" font-weight="500" font-size="16" fill="#3d5a70"></text>
+      </g>
+    </svg>
   </div>
-  <dl class="hv-list" id="houseViewList"></dl>
-  <div class="hv-foot"><button type="button" class="primary-btn" onclick="editFromHouseView()">แก้ไขข้อมูล</button></div>
+  <div id="houseViewBody"></div>
+  <div class="hv-meta" id="houseViewMeta"></div>
 </dialog>
 
 <div class="modal-overlay" id="editModal">
@@ -5064,6 +5095,11 @@
 
   // ── Read-only house details (motorcycles live here, not in the table) ─────
   let viewingIndex = -1;
+  const HOUSE_VIEW_ICONS = {
+    tel: 'M6 3h3l2 5-2.500 1.500a12 12 0 0 0 6 6L16 13l5 2v3a3 3 0 0 1-3 3A15 15 0 0 1 3 6a3 3 0 0 1 3-3',
+    mail: 'M3 6h18v12H3zM3 7l9 7 9-7',
+    edit: 'M4 20l1-4L16 5l3 3L8 19zM14 7l3 3',
+  };
   document.getElementById('adminBody').addEventListener('click', event => {
     const row = event.target.closest('tr[data-index]');
     if (!row || String(getSelection())) return; // selecting text to copy is not a click
@@ -5073,23 +5109,47 @@
     const r = allData[index];
     if (!r) return;
     viewingIndex = index;
-    const none = '<span class="no-val">—</span>';
-    const chips = (list, type) => list.length
-      ? `<div class="veh">${list.map(p => `<span class="chip ${type}">${escHtml(p)}</span>`).join('')}</div>` : none;
+    const cars = normalizePlateArray(r.cars);
+    const motos = normalizePlateArray(r.motorcycles);
+    const quota = Number(getCarQuota(r.house_no, r.car_quota ?? r.carQuota)) || 0;
+    // "5ขฌ9398" → "5ขฌ 9398", the way a plate is written; anything else stays as typed.
+    const plate = p => escHtml(String(p).replace(/^(\d{0,2}[ก-ฮ]{1,3})[\s-]*(\d{1,4})$/, '$1 $2'));
+    const icon = name => `<svg class="hv-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="${HOUSE_VIEW_ICONS[name]}"/></svg>`;
+    const line = (label, value) => `<div><dt>${label}</dt><dd>${value}</dd></div>`;
+    const action = (name, label, href) => href
+      ? `<a href="${escHtml(href)}">${icon(name)}${label}</a>`
+      : `<button type="button" disabled>${icon(name)}${label}</button>`;
+    const carLabel = !quota ? 'รถยนต์'
+      : cars.length > quota ? `<span class="over">รถยนต์ ${cars.length} คัน<br>เกินโควต้า ${quota}</span>`
+      : `รถยนต์ ${cars.length} จาก ${quota}`;
+    document.getElementById('houseViewName').textContent = r.name || 'ยังไม่มีชื่อผู้พักอาศัย';
+    document.getElementById('houseViewTitle').textContent = `บ้านเลขที่ ${r.house_no || '—'}`;
+    document.getElementById('houseViewStamp').textContent = r.house_no || '—';
+    document.getElementById('houseViewBody').innerHTML = `
+      <div class="hv-actions">
+        ${action('tel', 'โทร', r.phone && 'tel:' + String(r.phone).replace(/[^\d+]/g, ''))}
+        ${action('mail', 'อีเมล', r.email && 'mailto:' + r.email)}
+        <button type="button" onclick="editFromHouseView()">${icon('edit')}แก้ไข</button>
+      </div>
+      <dl class="hv-list">
+        ${line('โทรศัพท์', r.phone ? `<button type="button" class="hv-copy" aria-label="คัดลอกเบอร์โทร" onclick="copyHousePhone(this)">คัดลอก</button> ${escHtml(formatPhone(r.phone))}` : 'ยังไม่มี')}
+        ${r.email ? line('อีเมล', escHtml(r.email)) : ''}
+        ${line(carLabel, cars.map(plate).join('<br>') || 'ยังไม่มี')}
+        ${motos.length ? line('มอเตอร์ไซค์', motos.map(plate).join('<br>')) : ''}
+      </dl>`;
     const lpr = lprStatus(r);
-    const quota = getCarQuota(r.house_no, r.car_quota ?? r.carQuota);
-    document.getElementById('houseViewTitle').textContent = `บ้าน ${r.house_no || '—'}`;
-    document.getElementById('houseViewName').textContent = r.name || '';
-    document.getElementById('houseViewList').innerHTML = [
-      ['โทรศัพท์', r.phone ? escHtml(formatPhone(r.phone)) : none],
-      ['อีเมล', showVal(r.email)],
-      ['รถยนต์', chips(normalizePlateArray(r.cars), 'car')],
-      ['มอเตอร์ไซค์', chips(normalizePlateArray(r.motorcycles), 'moto')],
-      ['โควต้ารถยนต์', quota ? `${escHtml(String(quota))} คัน` : none],
-      ['สถานะ LPR', lpr ? escHtml(lpr.label) : none],
-      ['อัปเดต', escHtml(fmtDate(r.last_updated))]
-    ].map(([label, value]) => `<div><dt>${label}</dt><dd>${value}</dd></div>`).join('');
+    document.getElementById('houseViewMeta').innerHTML = [
+      lpr ? `<div class="${lpr.state}">กล้อง LPR: ${escHtml(lpr.label)}</div>` : '',
+      `<div>${r.last_updated ? `อัปเดต ${escHtml(fmtDate(r.last_updated))}` : 'ยังไม่เคยอัปเดต'}</div>`
+    ].join('');
     document.getElementById('houseView').showModal();
+  }
+  async function copyHousePhone(button) {
+    try {
+      await navigator.clipboard.writeText(formatPhone(allData[viewingIndex].phone));
+      button.textContent = 'คัดลอกแล้ว';
+    } catch { button.textContent = 'คัดลอกไม่ได้'; }
+    setTimeout(() => { button.textContent = 'คัดลอก'; }, 1600);
   }
   function editFromHouseView() {
     document.getElementById('houseView').close();
