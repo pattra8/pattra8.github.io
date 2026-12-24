@@ -787,6 +787,7 @@
     /* read-only house details */
     #houseView { width: min(400px, calc(100% - 24px)); max-height: 92dvh; margin: auto; padding: 0; border: 0; border-radius: 24px; background: #fff; color: var(--text); font-size: 16px; line-height: 1.5; }
     .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+    #houseView:focus { outline: none; }
     #houseView::backdrop { background: rgba(30,24,20,.5); }
     #houseView :is(button, a):focus-visible { outline: 2px solid #3d627f; outline-offset: -2px; }
     /* an envelope addressed to the house: the number is the stamp */
@@ -803,23 +804,20 @@
     .hv-actions > :hover { background: #f0f4f7; }
     .hv-actions > :disabled { background: transparent; color: #767676; cursor: default; }
     .hv-ico { width: 20px; height: 20px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
-    .hv-list { margin: 0; padding: 4px 26px 0; }
-    .hv-list > div { display: flex; justify-content: space-between; gap: 18px; padding: 11px 0; border-top: 1px solid #f1eee7; }
-    .hv-list > div:first-child { border-top: 0; }
-    .hv-list dt { flex: none; color: var(--text-soft); }
-    .hv-list dd { min-width: 0; margin: 0; text-align: right; overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
-    .hv-list .over { color: #a33d30; }
-    .hv-copy { margin: -10px -8px -10px 0; padding: 10px 8px; border: 0; background: transparent; color: #3d627f; font: 400 14.5px/1.5 'IBM Plex Sans Thai', sans-serif; cursor: pointer; }
-    .hv-tel { white-space: nowrap; }
-    .hv-copy:hover { text-decoration: underline; text-underline-offset: 3px; }
-    .hv-meta { padding: 8px 26px 20px; color: var(--text-soft); font-size: 13.5px; line-height: 1.55; }
-    .hv-meta .fail { color: #a33d30; }
+    /* one label column, one value column, everything starts on the same two edges */
+    .hv-list { display: grid; grid-template-columns: 84px minmax(0, 1fr); gap: 16px 18px; margin: 0; padding: 14px 26px 26px; }
+    .hv-list > div { display: contents; }
+    .hv-list dt { color: var(--text-soft); }
+    .hv-list dd { min-width: 0; margin: 0; overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
+    .hv-note { display: block; color: var(--text-soft); font-size: 14px; }
+    .hv-note.over, .hv-list .fail { color: #a33d30; }
+    .hv-plates { display: flex; flex-wrap: wrap; gap: 6px; margin: -2px 0 4px; }
+    .hv-plates span { padding: 2px 10px; border-radius: 8px; background: #f3f6f8; white-space: nowrap; }
     @media (max-width: 350px) {
       .hv-env { padding-inline: 20px 16px; }
       .hv-stamp { width: 74px; height: 88px; }
       .hv-no { font-size: 20px; }
-      .hv-list { padding-inline: 20px; }
-      .hv-meta { padding-inline: 20px; }
+      .hv-list { padding-inline: 20px; column-gap: 14px; }
     }
 
     /* car quota badge */
@@ -2243,7 +2241,7 @@
 
 </div>
 
-<dialog id="houseView" aria-labelledby="houseViewTitle houseViewName" onclick="if(event.target===this)this.close()">
+<dialog id="houseView" tabindex="-1" aria-labelledby="houseViewTitle houseViewName" onclick="if(event.target===this)this.close()">
   <div class="hv-env">
     <button type="button" class="hv-close" aria-label="ปิด" onclick="this.closest('dialog').close()">×</button>
     <div class="hv-to">
@@ -2265,7 +2263,6 @@
     </svg>
   </div>
   <div id="houseViewBody"></div>
-  <div class="hv-meta" id="houseViewMeta"></div>
 </dialog>
 
 <div class="modal-overlay" id="editModal">
@@ -5074,9 +5071,11 @@
     const action = (name, label, href) => href
       ? `<a href="${escHtml(href)}">${icon(name)}${label}</a>`
       : `<button type="button" disabled>${icon(name)}${label}</button>`;
-    const carLabel = !quota ? 'รถยนต์'
-      : cars.length > quota ? `<span class="over">รถยนต์ ${cars.length} คัน<br>เกินโควต้า ${quota}</span>`
-      : `รถยนต์ ${cars.length} จาก ${quota}`;
+    const carNote = !quota ? ''
+      : cars.length > quota ? `<span class="hv-note over">${cars.length} คัน เกินโควต้า ${quota}</span>`
+      : `<span class="hv-note">ใช้ ${cars.length} จาก ${quota} คัน</span>`;
+    const plates = list => `<div class="hv-plates">${list.map(p => `<span>${plate(p)}</span>`).join('')}</div>`;
+    const lpr = lprStatus(r);
     document.getElementById('houseViewName').textContent = r.name || 'ยังไม่มีชื่อผู้พักอาศัย';
     document.getElementById('houseViewTitle').textContent = `บ้านเลขที่ ${r.house_no || '—'}`;
     document.getElementById('houseViewStamp').textContent = r.house_no || '—';
@@ -5087,24 +5086,16 @@
         <button type="button" onclick="editFromHouseView()">${icon('edit')}แก้ไข</button>
       </div>
       <dl class="hv-list">
-        ${line('โทรศัพท์', r.phone ? `<button type="button" class="hv-copy" aria-label="คัดลอกเบอร์โทร" onclick="copyHousePhone(this)">คัดลอก</button> <span class="hv-tel">${escHtml(formatPhone(r.phone))}</span>` : 'ยังไม่มี')}
+        ${line('โทรศัพท์', r.phone ? escHtml(formatPhone(r.phone)) : 'ยังไม่มี')}
         ${r.email ? line('อีเมล', escHtml(r.email)) : ''}
-        ${line(carLabel, cars.map(plate).join('<br>') || 'ยังไม่มี')}
-        ${motos.length ? line('มอเตอร์ไซค์', motos.map(plate).join('<br>')) : ''}
+        ${line('รถยนต์', cars.length ? plates(cars) + carNote : 'ยังไม่มี' + carNote)}
+        ${motos.length ? line('มอเตอร์ไซค์', plates(motos)) : ''}
+        ${lpr ? line('กล้อง LPR', `<span class="${lpr.state}">${escHtml(lpr.label)}</span>`) : ''}
+        ${line('อัปเดต', r.last_updated ? escHtml(fmtDate(r.last_updated)) : 'ยังไม่เคย')}
       </dl>`;
-    const lpr = lprStatus(r);
-    document.getElementById('houseViewMeta').innerHTML = [
-      lpr ? `<div class="${lpr.state}">กล้อง LPR: ${escHtml(lpr.label)}</div>` : '',
-      `<div>${r.last_updated ? `อัปเดต ${escHtml(fmtDate(r.last_updated))}` : 'ยังไม่เคยอัปเดต'}</div>`
-    ].join('');
-    document.getElementById('houseView').showModal();
-  }
-  async function copyHousePhone(button) {
-    try {
-      await navigator.clipboard.writeText(formatPhone(allData[viewingIndex].phone));
-      button.textContent = 'คัดลอกแล้ว';
-    } catch { button.textContent = 'คัดลอกไม่ได้'; }
-    setTimeout(() => { button.textContent = 'คัดลอก'; }, 1600);
+    const view = document.getElementById('houseView');
+    view.showModal();
+    view.focus(); // otherwise the browser rings the close button on open
   }
   function editFromHouseView() {
     document.getElementById('houseView').close();
