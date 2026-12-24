@@ -175,6 +175,7 @@ const statusStyles = {
 function CommonFeeSlip({ houseNo, onReady }) {
     const [image, setImage] = _.useState();
     const [failed, setFailed] = _.useState(false);
+    const [attempt, setAttempt] = _.useState(0);
     _.useEffect(() => {
         let active = true;
         loadCommonHistorySlip(houseNo)
@@ -183,19 +184,38 @@ function CommonFeeSlip({ houseNo, onReady }) {
             .catch(() => { if (active)
             setFailed(true); });
         return () => { active = false; };
-    }, [houseNo]);
-    _.useEffect(() => { if (image)
-        onReady?.(); }, [image, onReady]);
+    }, [houseNo, attempt]);
     if (failed)
-        return z.jsx("p", { className: "mt-3 text-sm", role: "alert", children: "\u0E42\u0E2B\u0E25\u0E14\u0E23\u0E39\u0E1B\u0E2A\u0E25\u0E34\u0E1B\u0E44\u0E21\u0E48\u0E2A\u0E33\u0E40\u0E23\u0E47\u0E08 \u0E25\u0E2D\u0E07\u0E40\u0E25\u0E37\u0E2D\u0E01\u0E1A\u0E49\u0E32\u0E19\u0E2D\u0E35\u0E01\u0E04\u0E23\u0E31\u0E49\u0E07" });
+        return z.jsxs("div", { className: "mt-3 text-sm", children: [z.jsx("p", { role: "alert", children: "\u0E42\u0E2B\u0E25\u0E14\u0E23\u0E39\u0E1B\u0E2A\u0E25\u0E34\u0E1B\u0E44\u0E21\u0E48\u0E2A\u0E33\u0E40\u0E23\u0E47\u0E08" }), z.jsx("button", { type: "button", className: "mt-2 rounded-lg border border-pp-border px-3 py-2", onClick: () => {
+                        setImage(undefined);
+                        setFailed(false);
+                        setAttempt(current => current + 1);
+                    }, children: "\u0E25\u0E2D\u0E07\u0E42\u0E2B\u0E25\u0E14\u0E2D\u0E35\u0E01\u0E04\u0E23\u0E31\u0E49\u0E07" })] });
     if (image === undefined)
         return z.jsx("p", { className: "mt-3 text-sm", role: "status", children: "\u0E01\u0E33\u0E25\u0E31\u0E07\u0E42\u0E2B\u0E25\u0E14\u0E23\u0E39\u0E1B\u0E2A\u0E25\u0E34\u0E1B\u2026" });
     if (image === null)
         return z.jsx("p", { className: "mt-3 text-sm text-pp-muted", children: "\u0E22\u0E31\u0E07\u0E44\u0E21\u0E48\u0E21\u0E35\u0E23\u0E39\u0E1B\u0E2A\u0E25\u0E34\u0E1B\u0E43\u0E19\u0E23\u0E30\u0E1A\u0E1A" });
-    return z.jsxs("details", { className: "mt-3", open: true, children: [z.jsx("summary", { className: "text-sm font-semibold", children: "\u0E23\u0E39\u0E1B\u0E2A\u0E25\u0E34\u0E1B" }), z.jsx("img", { className: "mt-2 w-full rounded-xl border border-pp-border", src: image, alt: `สลิปของบ้าน 38/${houseNo}` })] });
+    return z.jsxs("details", { className: "mt-3", open: true, children: [z.jsx("summary", { className: "text-sm font-semibold", children: "\u0E23\u0E39\u0E1B\u0E2A\u0E25\u0E34\u0E1B" }), z.jsx("img", { className: "mt-2 w-full rounded-xl border border-pp-border", src: image, onLoad: onReady, onError: () => setFailed(true), alt: `สลิปของบ้าน 38/${houseNo}` })] });
 }
 function ReviewTransaction({ row, onDecided }) {
-    const [opened, setOpened] = _.useState(false);
+    const preview = _.useRef(null);
+    const [nearViewport, setNearViewport] = _.useState(false);
+    _.useEffect(() => {
+        if (!row.hasSlip || nearViewport || !preview.current)
+            return;
+        if (typeof IntersectionObserver !== "function") {
+            setNearViewport(true);
+            return;
+        }
+        const observer = new IntersectionObserver(entries => {
+            if (entries.some(entry => entry.isIntersecting)) {
+                setNearViewport(true);
+                observer.disconnect();
+            }
+        }, { rootMargin: "120px" });
+        observer.observe(preview.current);
+        return () => observer.disconnect();
+    }, [nearViewport, row.hasSlip]);
     const [ready, setReady] = _.useState(false);
     const [saving, setSaving] = _.useState(false);
     const [error, setError] = _.useState("");
@@ -226,7 +246,8 @@ function ReviewTransaction({ row, onDecided }) {
         row.recheckDecision === "reject" ? "ตรวจแล้ว · ไม่รับหลักฐาน" :
             row.recheckDecision === "no-slip" ? "ตรวจแล้ว · ยังไม่มีสลิป" : "";
     return z.jsxs("li", { className: "space-y-3 rounded-xl border border-pp-border p-4", children: [z.jsxs("p", { children: [z.jsxs("strong", { children: ["\u0E1A\u0E49\u0E32\u0E19 38/", row.houseNo] }), row.reviewCommonFeeSatang !== undefined &&
-                        z.jsxs(z.Fragment, { children: [" \u00B7 ", (row.reviewCommonFeeSatang / 100).toLocaleString("th-TH", { style: "currency", currency: "THB" })] })] }), z.jsxs("p", { className: "text-pp-muted", children: [row.source, row.note ? ` · ${row.note}` : ""] }), z.jsxs("dl", { className: "grid grid-cols-2 gap-2", children: [z.jsxs("div", { children: [z.jsx("dt", { className: "font-semibold", children: "\u0E0A\u0E37\u0E48\u0E2D\u0E1C\u0E39\u0E49\u0E42\u0E2D\u0E19\u0E08\u0E32\u0E01\u0E2A\u0E25\u0E34\u0E1B" }), z.jsx("dd", { children: row.slipPayerName || (row.hasSlip ? "อ่านชื่อไม่ชัด" : "ไม่มีสลิป") })] }), z.jsxs("div", { children: [z.jsx("dt", { className: "font-semibold", children: "\u0E0A\u0E37\u0E48\u0E2D\u0E43\u0E19\u0E17\u0E30\u0E40\u0E1A\u0E35\u0E22\u0E19" }), z.jsx("dd", { children: row.residentName || "ไม่พบชื่อในทะเบียน" })] })] }), row.slipPayerName && z.jsxs("p", { className: "text-xs text-pp-muted", children: [comparable && (matches ? "ข้อความชื่อตรงกัน · " : "ข้อความชื่อต่างกันหรืออาจถูกย่อ · "), "\u0E0A\u0E37\u0E48\u0E2D\u0E1C\u0E39\u0E49\u0E42\u0E2D\u0E19\u0E2D\u0E48\u0E32\u0E19\u0E08\u0E32\u0E01\u0E23\u0E39\u0E1B \u0E01\u0E23\u0E38\u0E13\u0E32\u0E15\u0E23\u0E27\u0E08\u0E2A\u0E25\u0E34\u0E1B\u0E01\u0E48\u0E2D\u0E19\u0E22\u0E37\u0E19\u0E22\u0E31\u0E19"] }), outcome && z.jsx("p", { className: "font-semibold", role: "status", children: outcome }), row.hasSlip && !opened && z.jsx("button", { type: "button", className: "rounded-lg border border-pp-border px-3 py-2", onClick: () => setOpened(true), children: "\u0E40\u0E1B\u0E34\u0E14\u0E2A\u0E25\u0E34\u0E1B\u0E40\u0E1E\u0E37\u0E48\u0E2D\u0E15\u0E23\u0E27\u0E08" }), opened && z.jsx("div", { className: "max-w-sm", children: z.jsx(CommonFeeSlip, { houseNo: row.houseNo, onReady: () => setReady(true) }) }), ready && !outcome && !confirmation && z.jsxs("div", { className: "flex flex-wrap gap-2", children: [z.jsx("button", { type: "button", className: "rounded-lg border border-pp-border px-3 py-2", onClick: () => setConfirmation("approve"), children: "\u0E2D\u0E19\u0E38\u0E21\u0E31\u0E15\u0E34\u0E2A\u0E25\u0E34\u0E1B" }), z.jsx("button", { type: "button", className: "rounded-lg border border-pp-border px-3 py-2", onClick: () => setConfirmation("reject"), children: "\u0E44\u0E21\u0E48\u0E23\u0E31\u0E1A\u0E2B\u0E25\u0E31\u0E01\u0E10\u0E32\u0E19" })] }), !row.hasSlip && !outcome && !confirmation &&
+                        z.jsxs(z.Fragment, { children: [" \u00B7 ", (row.reviewCommonFeeSatang / 100).toLocaleString("th-TH", { style: "currency", currency: "THB" })] })] }), z.jsxs("p", { className: "text-pp-muted", children: [row.source, row.note ? ` · ${row.note}` : ""] }), z.jsxs("dl", { className: "grid grid-cols-2 gap-2", children: [z.jsxs("div", { children: [z.jsx("dt", { className: "font-semibold", children: "\u0E0A\u0E37\u0E48\u0E2D\u0E1C\u0E39\u0E49\u0E42\u0E2D\u0E19\u0E08\u0E32\u0E01\u0E2A\u0E25\u0E34\u0E1B" }), z.jsx("dd", { children: row.slipPayerName || (row.hasSlip ? "อ่านชื่อไม่ชัด" : "ไม่มีสลิป") })] }), z.jsxs("div", { children: [z.jsx("dt", { className: "font-semibold", children: "\u0E0A\u0E37\u0E48\u0E2D\u0E43\u0E19\u0E17\u0E30\u0E40\u0E1A\u0E35\u0E22\u0E19" }), z.jsx("dd", { children: row.residentName || "ไม่พบชื่อในทะเบียน" })] })] }), row.slipPayerName && z.jsxs("p", { className: "text-xs text-pp-muted", children: [comparable && (matches ? "ข้อความชื่อตรงกัน · " : "ข้อความชื่อต่างกันหรืออาจถูกย่อ · "), "\u0E0A\u0E37\u0E48\u0E2D\u0E1C\u0E39\u0E49\u0E42\u0E2D\u0E19\u0E2D\u0E48\u0E32\u0E19\u0E08\u0E32\u0E01\u0E23\u0E39\u0E1B \u0E01\u0E23\u0E38\u0E13\u0E32\u0E15\u0E23\u0E27\u0E08\u0E2A\u0E25\u0E34\u0E1B\u0E01\u0E48\u0E2D\u0E19\u0E22\u0E37\u0E19\u0E22\u0E31\u0E19"] }), outcome && z.jsx("p", { className: "font-semibold", role: "status", children: outcome }), row.hasSlip && z.jsx("div", { ref: preview, className: "max-w-sm", children: nearViewport ? z.jsx(CommonFeeSlip, { houseNo: row.houseNo, onReady: () => setReady(true) }) :
+                    z.jsx("p", { className: "text-sm text-pp-muted", children: "\u0E23\u0E39\u0E1B\u0E2A\u0E25\u0E34\u0E1B" }) }), ready && !outcome && !confirmation && z.jsxs("div", { className: "flex flex-wrap gap-2", children: [z.jsx("button", { type: "button", className: "rounded-lg border border-pp-border px-3 py-2", onClick: () => setConfirmation("approve"), children: "\u0E2D\u0E19\u0E38\u0E21\u0E31\u0E15\u0E34\u0E2A\u0E25\u0E34\u0E1B" }), z.jsx("button", { type: "button", className: "rounded-lg border border-pp-border px-3 py-2", onClick: () => setConfirmation("reject"), children: "\u0E44\u0E21\u0E48\u0E23\u0E31\u0E1A\u0E2B\u0E25\u0E31\u0E01\u0E10\u0E32\u0E19" })] }), !row.hasSlip && !outcome && !confirmation &&
                 z.jsx("button", { type: "button", className: "rounded-lg border border-pp-border px-3 py-2", onClick: () => setConfirmation("no-slip"), children: "\u0E1A\u0E31\u0E19\u0E17\u0E36\u0E01\u0E27\u0E48\u0E32\u0E22\u0E31\u0E07\u0E44\u0E21\u0E48\u0E1E\u0E1A\u0E2A\u0E25\u0E34\u0E1B" }), confirmation && !outcome && z.jsxs("div", { className: "space-y-2", children: [z.jsx("p", { children: confirmation === "approve" ? "ยืนยันว่าเป็นสลิปของบ้านนี้สำหรับงวดต้นปี 2026" : confirmation === "reject" ? "ยืนยันว่าไม่รับหลักฐานและไม่นับยอดนี้" : "ยืนยันว่าตรวจแล้ว ยังไม่พบสลิปสำหรับบ้านนี้" }), z.jsxs("div", { className: "flex flex-wrap gap-2", children: [z.jsx("button", { type: "button", disabled: saving, className: "rounded-lg border border-pp-border px-3 py-2", onClick: save, children: saving ? "กำลังบันทึก…" : "ยืนยันผลตรวจ" }), z.jsx("button", { type: "button", disabled: saving, className: "rounded-lg border border-pp-border px-3 py-2", onClick: () => setConfirmation(null), children: "\u0E22\u0E01\u0E40\u0E25\u0E34\u0E01" })] })] }), error && z.jsx("p", { role: "alert", children: error })] });
 }
 function CommonFeeHistory() {
