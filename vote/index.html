@@ -651,6 +651,7 @@
   let currentHouseNo = null;
   let currentPin = null;
   let currentResidentName = '';
+  let myVotesFailed = false; // signed in, but vote history did not load
   let myVotes = {};
 
   const app = document.getElementById('app');
@@ -663,7 +664,7 @@
       body: JSON.stringify(payload)
     });
     const data = await res.json().catch(() => ({}));
-    if (!res.ok || !data.ok) throw Object.assign(new Error(data.error || `HTTP ${res.status}`), {data});
+    if (!res.ok || !data.ok) throw Object.assign(new Error(data.error || `HTTP ${res.status}`), {data, status: res.status});
     return data;
   }
 
@@ -685,8 +686,8 @@
         <div class="poll-card ${closed ? 'closed' : ''}" onclick="openPoll('${esc(p.id)}')">
           <div class="poll-card-header">
             <div class="poll-title">${esc(p.title)}</div>
-            <span class="poll-badge ${closed ? 'closed' : voted ? 'voted' : currentHouseNo ? 'pending' : 'active'}">
-              ${closed ? '✅ ปิดแล้ว' : voted ? '✅ โหวตแล้ว' : currentHouseNo ? 'รอโหวต' : '🗳 กำลังโหวต'}
+            <span class="poll-badge ${closed ? 'closed' : voted ? 'voted' : currentHouseNo && !myVotesFailed ? 'pending' : 'active'}">
+              ${closed ? '✅ ปิดแล้ว' : voted ? '✅ โหวตแล้ว' : currentHouseNo && !myVotesFailed ? 'รอโหวต' : '🗳 กำลังโหวต'}
             </span>
           </div>
           ${p.description ? `<div class="poll-desc">${esc(p.description)}</div>` : ''}
@@ -710,6 +711,12 @@
           </div>
           <button type="button" onclick="logoutResident()">ออก</button>
         </div>
+        ${myVotesFailed ? `
+          <div class="session-card" role="status">
+            <div style="flex:1;font-size:.85rem;">โหลดประวัติโหวตของบ้านไม่สำเร็จ</div>
+            <button type="button" onclick="retryMyVotes(this)">ลองใหม่</button>
+          </div>
+        ` : ''}
       ` : `
         <div class="session-card">
           <div style="flex:1;">
@@ -749,6 +756,7 @@
     currentPin = pin;
     currentResidentName = data.residentName || '';
     myVotes = data.votes || {};
+    myVotesFailed = false;
     storePinSession(currentHouseNo, pin, currentResidentName);
     updateHeaderIdentity();
     return data;
@@ -763,9 +771,15 @@
       currentResidentName = session.residentName || '';
       updateHeaderIdentity();
       await loadMyVotes(session.houseNo, session.pin);
-    } catch (_) {
-      localStorage.removeItem(RESIDENT_SESSION_KEY);
+    } catch (err) {
       myVotes = {};
+      // The session is shared by every pattra8 tool: only a 401 (wrong PIN)
+      // may clear it. Any other failure keeps the resident signed in.
+      if (err.status !== 401) {
+        myVotesFailed = true;
+        return;
+      }
+      localStorage.removeItem(RESIDENT_SESSION_KEY);
       currentHouseNo = null;
       currentPin = null;
       currentResidentName = '';
@@ -773,7 +787,15 @@
     }
   }
 
+  async function retryMyVotes(btn) {
+    btn.disabled = true;
+    btn.textContent = 'กำลังโหลด…';
+    await restoreResidentSession();
+    renderPollList();
+  }
+
   function logoutResident() {
+    myVotesFailed = false;
     localStorage.removeItem(RESIDENT_SESSION_KEY);
     sessionStorage.removeItem(PIN_SESSION_KEY);
     myVotes = {};
