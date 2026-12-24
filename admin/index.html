@@ -810,9 +810,17 @@
     .hv-list dd { min-width: 0; margin: 0; text-align: right; overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
     .hv-list .over { color: #a33d30; }
     .hv-copy { margin: -10px -8px -10px 0; padding: 10px 8px; border: 0; background: transparent; color: #3d627f; font: 400 14.5px/1.5 'IBM Plex Sans Thai', sans-serif; cursor: pointer; }
+    .hv-tel { white-space: nowrap; }
     .hv-copy:hover { text-decoration: underline; text-underline-offset: 3px; }
     .hv-meta { padding: 8px 26px 20px; color: var(--text-soft); font-size: 13.5px; line-height: 1.55; }
     .hv-meta .fail { color: #a33d30; }
+    @media (max-width: 350px) {
+      .hv-env { padding-inline: 20px 16px; }
+      .hv-stamp { width: 74px; height: 88px; }
+      .hv-no { font-size: 20px; }
+      .hv-list { padding-inline: 20px; }
+      .hv-meta { padding-inline: 20px; }
+    }
 
     /* car quota badge */
     .quota-badge { display: inline-flex; min-width: 24px; justify-content: center; font-weight: 700; font-size: 12px; color: var(--accent-deep); background: var(--accent-pale); border-radius: 7px; padding: 2px 8px; }
@@ -834,19 +842,6 @@
 
     .arrow-col   { color: var(--text-muted); font-size: 11px; }
 
-    .edit-btn {
-      background: var(--accent-pale);
-      color: var(--accent-deep);
-      border: none;
-      padding: 6px 12px;
-      border-radius: 7px;
-      font-size: 12px;
-      font-weight: 600;
-      font-family: inherit;
-      cursor: pointer;
-      transition: background 0.15s, color 0.15s;
-    }
-    .edit-btn:hover { background: var(--accent); color: #fff; }
 
     .plate-stack {
       display: flex;
@@ -1538,31 +1533,19 @@
       /* table: hide non-essential columns (index, updated) */
       #adminTable .c-upd { display: none; }
 
-      /* Residents become scan-friendly cards; the desktop table remains unchanged. */
+      /* Residents become one short tappable list; a tap opens the same house card as desktop. */
       #residentsTab .table-wrap { display: none; }
-      .resident-card-list { display: grid; gap: 10px; padding: 10px 12px 18px; }
-      .resident-card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 13px 14px 12px; box-shadow: 0 4px 16px rgba(60,40,20,.045); cursor: pointer; transition: border-color .15s, box-shadow .15s, transform .12s; }
-      .resident-card:active { transform: scale(.995); }
-      .resident-card:focus-visible { outline: 3px solid rgba(196,122,44,.25); outline-offset: 2px; }
-      .resident-card.expanded { border-color: #d8ba8e; box-shadow: 0 7px 22px rgba(60,40,20,.08); }
-      .resident-card-head { display: flex; align-items: flex-start; gap: 10px; }
-      .resident-card-main { min-width: 0; flex: 1; }
-      .resident-house { font: 700 16px/1.25 'IBM Plex Mono', monospace; color: var(--accent-deep); }
-      .resident-name { margin-top: 3px; font-size: 14px; font-weight: 650; line-height: 1.35; }
-      .resident-card .edit-btn { min-width: 68px; min-height: 42px; font-size: 13px; }
-      .resident-phone { display: inline-flex; align-items: center; min-height: 40px; margin-top: 5px; color: var(--text-body); font: 600 13px/1 'IBM Plex Mono', monospace; text-decoration: none; }
-      .resident-summary { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 3px; }
-      .resident-summary-chip { display: inline-flex; align-items: center; gap: 4px; padding: 5px 8px; border-radius: 8px; background: var(--bg-soft); color: var(--text-soft); font-size: 11.5px; font-weight: 600; }
-      .resident-summary-chip.alert { background: var(--status-error-bg); color: var(--status-error); }
-      .resident-details { margin-top: 9px; border-top: 1px solid var(--border-soft); }
-      .resident-details summary { min-height: 40px; display: flex; align-items: center; justify-content: space-between; color: var(--accent-deep); font-size: 12px; font-weight: 700; cursor: pointer; list-style: none; }
-      .resident-details summary::-webkit-details-marker { display: none; }
-      .resident-details summary::after { content: '⌄'; font-size: 17px; }
-      .resident-details[open] summary::after { transform: rotate(180deg); }
-      .resident-detail-grid { display: grid; gap: 8px; padding: 0 0 6px; }
-      .resident-detail-row { display: grid; grid-template-columns: 92px 1fr; gap: 8px; font-size: 12px; }
-      .resident-detail-label { color: var(--text-muted); }
-      .resident-detail-value { min-width: 0; overflow-wrap: anywhere; color: var(--text-body); }
+      .resident-card-list { display: block; margin: 24px 12px 18px; /* the sticky toolbar rests ~13px over this gap */ border: 1px solid var(--border); border-radius: 16px; background: var(--card); overflow: hidden; }
+      .resident-row { display: grid; grid-template-columns: 58px minmax(0, 1fr) auto; align-items: center; gap: 10px; width: 100%; min-height: 62px; padding: 9px 14px; border: 0; border-top: 1px solid var(--border-soft); background: transparent; color: var(--text); font: 400 16px/1.4 'IBM Plex Sans Thai', sans-serif; text-align: left; cursor: pointer; }
+      .resident-row:first-child { border-top: 0; }
+      .resident-row:active { background: var(--bg-soft); }
+      .resident-row:focus-visible { outline: 2px solid var(--accent-text); outline-offset: -3px; border-radius: 14px; }
+      .resident-row-no { color: var(--accent-text); font-weight: 500; font-variant-numeric: tabular-nums; }
+      .resident-row-name { display: block; overflow-wrap: anywhere; }
+      .resident-row-sub { display: block; color: var(--text-soft); font-size: 14px; }
+      .resident-row-sub .fail { color: #a33d30; }
+      .resident-row svg { width: 18px; height: 18px; fill: none; stroke: #8a7a63; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+      .resident-empty { padding: 26px 16px; color: var(--text-soft); text-align: center; }
       .toolbar input[type="text"] { grid-column: 1 / -1; min-width: unset; width: 100%; min-height: 44px; font-size: 16px; }
       .toolbar #adminSearch { grid-row: 2; }
       .mobile-house-filter {
@@ -5052,44 +5035,16 @@
     const cardList = document.getElementById('residentCardList');
     if (cardList) {
       cardList.innerHTML = data.length ? data.map(r => {
-        const cars = normalizePlateArray(r.cars);
-        const motos = normalizePlateArray(r.motorcycles);
-        const lpr = lprStatus(r);
-        const dataIndex = allData.indexOf(r);
-        const phoneDigits = String(r.phone || '').replace(/\D/g, '');
-        const phoneHtml = r.phone
-          ? `<a class="resident-phone" href="tel:${escHtml(phoneDigits)}">☎ ${escHtml(formatPhone(r.phone))}</a>`
-          : '<span class="resident-phone no-val">ไม่มีเบอร์โทร</span>';
-        const plateLine = (items, type) => items.length
-          ? `<div class="veh">${items.map(p => `<span class="chip ${type}">${escHtml(p)}</span>`).join('')}</div>`
-          : '<span class="no-val">—</span>';
-        return `<article class="resident-card" tabindex="0" aria-expanded="false"
-          aria-label="บ้าน ${escHtml(r.house_no || '')} แตะเพื่อดูรายละเอียด"
-          onclick="toggleResidentCardDetails(event,this)" onkeydown="toggleResidentCardDetails(event,this)">
-          <div class="resident-card-head">
-            <div class="resident-card-main">
-              <div class="resident-house">บ้าน ${showVal(r.house_no)}</div>
-              <div class="resident-name">${showVal(shortenCompanyName(r.name))}</div>
-            </div>
-            <button class="edit-btn" type="button" onclick="openEditModal(${dataIndex})">แก้ไข</button>
-          </div>
-          ${phoneHtml}
-          <div class="resident-summary">
-            <span class="resident-summary-chip${lpr?.state === 'fail' ? ' alert' : ''}">🚗 ${cars.length} คัน${lpr?.state === 'fail' ? ' · LPR ผิดพลาด' : ''}</span>
-            <span class="resident-summary-chip">🏍 ${motos.length || 'ไม่มี'}</span>
-          </div>
-          <details class="resident-details" ontoggle="syncResidentCardExpanded(this)">
-            <summary>ดูรายละเอียด</summary>
-            <div class="resident-detail-grid">
-              <div class="resident-detail-row"><span class="resident-detail-label">รถยนต์</span><span class="resident-detail-value">${plateLine(cars, 'car')}</span></div>
-              <div class="resident-detail-row"><span class="resident-detail-label">โควต้ารถยนต์</span><span class="resident-detail-value">${showVal(getCarQuota(r.house_no, r.car_quota ?? r.carQuota))} คัน</span></div>
-              <div class="resident-detail-row"><span class="resident-detail-label">มอเตอร์ไซค์</span><span class="resident-detail-value">${plateLine(motos, 'moto')}</span></div>
-              <div class="resident-detail-row"><span class="resident-detail-label">อีเมล</span><span class="resident-detail-value">${r.email ? escHtml(r.email) : '<span class="no-val">—</span>'}</span></div>
-              <div class="resident-detail-row"><span class="resident-detail-label">อัปเดต</span><span class="resident-detail-value">${r.last_updated ? fmtDate(r.last_updated) : '—'}</span></div>
-            </div>
-          </details>
-        </article>`;
-      }).join('') : '<div class="resident-card" style="text-align:center;color:var(--text-muted);">ไม่พบข้อมูลลูกบ้าน</div>';
+        const cars = normalizePlateArray(r.cars).length;
+        const motos = normalizePlateArray(r.motorcycles).length;
+        const vehicles = [cars && `รถยนต์ ${cars}`, motos && `มอเตอร์ไซค์ ${motos}`].filter(Boolean).join(', ') || 'ยังไม่มีรถ';
+        const lprFail = lprStatus(r)?.state === 'fail' ? ' <span class="fail">LPR ผิดพลาด</span>' : '';
+        return `<button type="button" class="resident-row" onclick="openHouseView(${allData.indexOf(r)})">
+          <span class="resident-row-no">${showVal(r.house_no)}</span>
+          <span><span class="resident-row-name">${showVal(shortenCompanyName(r.name))}</span><span class="resident-row-sub">${vehicles}${lprFail}</span></span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+        </button>`;
+      }).join('') : '<div class="resident-empty">ไม่พบข้อมูลลูกบ้าน</div>';
     }
   }
 
@@ -5132,7 +5087,7 @@
         <button type="button" onclick="editFromHouseView()">${icon('edit')}แก้ไข</button>
       </div>
       <dl class="hv-list">
-        ${line('โทรศัพท์', r.phone ? `<button type="button" class="hv-copy" aria-label="คัดลอกเบอร์โทร" onclick="copyHousePhone(this)">คัดลอก</button> ${escHtml(formatPhone(r.phone))}` : 'ยังไม่มี')}
+        ${line('โทรศัพท์', r.phone ? `<button type="button" class="hv-copy" aria-label="คัดลอกเบอร์โทร" onclick="copyHousePhone(this)">คัดลอก</button> <span class="hv-tel">${escHtml(formatPhone(r.phone))}</span>` : 'ยังไม่มี')}
         ${r.email ? line('อีเมล', escHtml(r.email)) : ''}
         ${line(carLabel, cars.map(plate).join('<br>') || 'ยังไม่มี')}
         ${motos.length ? line('มอเตอร์ไซค์', motos.map(plate).join('<br>')) : ''}
@@ -5154,24 +5109,6 @@
   function editFromHouseView() {
     document.getElementById('houseView').close();
     openEditModal(viewingIndex);
-  }
-
-  function syncResidentCardExpanded(details) {
-    const card = details?.closest('.resident-card');
-    if (!card) return;
-    card.classList.toggle('expanded', details.open);
-    card.setAttribute('aria-expanded', String(details.open));
-  }
-
-  function toggleResidentCardDetails(event, card) {
-    if (!card) return;
-    const isKeyboard = event.type === 'keydown';
-    if (isKeyboard && event.key !== 'Enter' && event.key !== ' ') return;
-    if (event.target.closest('button, a, summary, input, select, textarea, label')) return;
-    if (isKeyboard) event.preventDefault();
-    const details = card.querySelector('.resident-details');
-    if (!details) return;
-    details.open = !details.open;
   }
 
   // ── Helpers ───────────────────────────────────────────────────────────────
