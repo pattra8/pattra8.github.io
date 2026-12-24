@@ -261,6 +261,12 @@
       border: 1px solid var(--border);
     }
 
+    .resident-services > .service-card {
+      min-height: 224px;
+      padding: 24px 22px 22px;
+      row-gap: 10px;
+    }
+
     /* gold shimmer top */
     .service-card::before {
       content: '';
@@ -1259,6 +1265,11 @@
         padding: 14px;
         gap: 5px;
       }
+      .resident-services > .service-card {
+        min-height: 172px;
+        padding: 18px 16px;
+        row-gap: 8px;
+      }
       .service-icon {
         width: 36px;
         height: 36px;
@@ -1438,14 +1449,13 @@
   <div class="section-eyebrow">บริการออนไลน์</div>
   <div class="section-title">สำหรับลูกบ้าน</div>
 
-  <div class="services-grid">
+  <div class="services-grid resident-services">
 
     <a href="/data/" class="service-card">
       <div class="service-icon">🏠</div>
       <div class="service-title">ข้อมูลของฉัน</div>
-      <p class="service-desc">ดูและแก้ไขข้อมูลบ้าน ผู้พักอาศัย</p>
-      <span class="service-cta">
-        ดูข้อมูลของฉัน
+      <p class="service-desc">ข้อมูลบ้านและผู้พักอาศัย</p>
+      <span class="service-cta" aria-hidden="true">
         <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
       </span>
     </a>
@@ -1453,9 +1463,8 @@
     <a href="/vehicle/" class="service-card">
       <div class="service-icon">🚗</div>
       <div class="service-title">ทะเบียนรถยนต์อัตโนมัติ</div>
-      <p class="service-desc">เพิ่มหรือแก้ไขทะเบียนรถของบ้านคุณ</p>
-      <span class="service-cta">
-        จัดการทะเบียนรถ
+      <p class="service-desc">เพิ่มหรือแก้ไขทะเบียนรถ</p>
+      <span class="service-cta" aria-hidden="true">
         <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
       </span>
     </a>
@@ -1463,9 +1472,8 @@
     <a href="/myvisitor/" class="service-card">
       <div class="service-icon">🪪</div>
       <div class="service-title">ผู้มาติดต่อของฉัน</div>
-      <p class="service-desc">ดูว่าใครมาติดต่อบ้านคุณ พร้อมรูป</p>
-      <span class="service-cta">
-        ดูผู้มาติดต่อ
+      <p class="service-desc">ประวัติพร้อมรูปผู้มาติดต่อ</p>
+      <span class="service-cta" aria-hidden="true">
         <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
       </span>
     </a>
@@ -1473,9 +1481,8 @@
     <a href="/myparking/" class="service-card">
       <div class="service-icon">💳</div>
       <div class="service-title">ค่าจอดรถของฉัน</div>
-      <p class="service-desc">แจ้งชำระและแนบสลิปค่าจอดรถ</p>
-      <span class="service-cta">
-        แจ้งชำระ
+      <p class="service-desc">แนบสลิปแจ้งชำระ</p>
+      <span class="service-cta" aria-hidden="true">
         <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
       </span>
     </a>
@@ -1483,9 +1490,8 @@
     <a href="/myreceipt/" class="service-card">
       <div class="service-icon">🧾</div>
       <div class="service-title">ใบเสร็จของฉัน</div>
-      <p class="service-desc">ดูใบเสร็จการชำระ ค่าส่วนกลาง หรือ ค่าจอดรถ</p>
-      <span class="service-cta">
-        ดูใบเสร็จ
+      <p class="service-desc">ค่าส่วนกลางและค่าจอดรถ</p>
+      <span class="service-cta" aria-hidden="true">
         <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
       </span>
     </a>
@@ -1493,9 +1499,8 @@
     <a href="/visitorboard/" class="service-card">
       <div class="service-icon">🔎</div>
       <div class="service-title">ผู้มาติดต่อในหมู่บ้าน</div>
-      <p class="service-desc">ดูรถเข้า-ออกหมู่บ้านวันนี้</p>
-      <span class="service-cta">
-        ดูภาพรวม
+      <p class="service-desc">รถเข้า–ออกวันนี้</p>
+      <span class="service-cta" aria-hidden="true">
         <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
       </span>
     </a>
@@ -1503,9 +1508,8 @@
     <a href="/parking/" class="service-card">
       <div class="service-icon">🅿️</div>
       <div class="service-title">สถานะที่จอดรถ</div>
-      <p class="service-desc">ดูว่าช่องจอดส่วนกลางไหนว่าง</p>
-      <span class="service-cta">
-        ดูที่จอดรถ
+      <p class="service-desc">ดูช่องจอดส่วนกลางที่ว่าง</p>
+      <span class="service-cta" aria-hidden="true">
         <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
       </span>
     </a>
@@ -1513,9 +1517,8 @@
     <a href="/report/" class="service-card">
       <div class="service-icon">🔧</div>
       <div class="service-title">แจ้งปัญหา / ซ่อมแซม</div>
-      <p class="service-desc">แจ้งเรื่องถึงกรรมการและดูคำตอบ</p>
-      <span class="service-cta">
-        แจ้งเรื่อง
+      <p class="service-desc">แจ้งเรื่องและติดตามคำตอบ</p>
+      <span class="service-cta" aria-hidden="true">
         <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
       </span>
     </a>
