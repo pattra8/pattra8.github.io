@@ -220,13 +220,13 @@
       border-radius: 10px;
       background: transparent;
       color: var(--text-body);
-      font: 500 15px/1.35 'IBM Plex Sans Thai', sans-serif;
+      font: 400 15px/1.35 'IBM Plex Sans Thai', sans-serif;
       text-align: left;
       cursor: pointer;
       transition: background .15s, color .15s;
     }
     .tab-btn:hover { background: var(--bg-soft); color: var(--text); }
-    .tab-btn.active { background: var(--accent-pale); color: #75430f; font-weight: 600; }
+    .tab-btn.active { background: var(--accent-pale); color: #75430f; font-weight: 500; }
     .tab-btn:focus-visible,
     .mobile-section-button:focus-visible,
     .mobile-section-item:focus-visible { outline: 2px solid var(--accent-text); outline-offset: 2px; }
@@ -748,20 +748,32 @@
     /* residents table: fluid auto layout — fills the width, no fixed-sum overflow.
        Small columns hug their content (width:1%); the two flexible columns
        (resident, vehicles) absorb the remaining space. */
-    #adminTable { table-layout: auto; min-width: 920px; }
+    #adminTable { table-layout: auto; }
+    #adminTable thead th[class] { font: 500 12px/1.5 'IBM Plex Sans Thai', sans-serif; letter-spacing: 0; color: var(--text-soft); }
     #adminTable .c-idx    { width: 1%; white-space: nowrap; text-align: right; color: #b3a58a; font-size: 0.75rem; }
     #adminTable .c-act    { width: 1%; white-space: nowrap; }
-    #adminTable .c-house  { width: 1%; white-space: nowrap; font-family: 'IBM Plex Mono', monospace; font-weight: 600; }
+    #adminTable .c-house  { width: 1%; white-space: nowrap; font-family: 'IBM Plex Mono', monospace; font-weight: 500; }
     #adminTable .c-phone  { width: 1%; white-space: nowrap; font-family: 'IBM Plex Mono', monospace; color: var(--text-body); font-variant-numeric: tabular-nums; }
     #adminTable .c-mail   { width: 1%; white-space: nowrap; text-align: center; }
     #adminTable .c-quota  { width: 1%; white-space: nowrap; text-align: center; }
     #adminTable .c-upd    { width: 1%; white-space: nowrap; color: #a2937c; font-size: 0.72rem; }
-    #adminTable .c-resident { min-width: 170px; }
-    #adminTable .c-cars     { min-width: 140px; }
-    #adminTable .c-motos    { min-width: 130px; }
+    #adminTable .c-resident { min-width: 130px; }
+    #adminTable .c-cars     { min-width: 130px; }
+    /* Narrow windows: drop the least-used columns instead of scrolling sideways. */
+    @media (max-width: 1000px) {
+      #adminTable .c-idx,
+      #adminTable .c-upd { display: none; }
+    }
+    @media (max-width: 920px) {
+      #adminTable .c-mail { display: none; }
+      #adminTable th, #adminTable td { padding-inline: 6px; }
+      #adminTable .c-resident { min-width: 84px; }
+      #adminTable .c-cars { min-width: 105px; }
+      #adminTable th.c-cars { white-space: normal; }
+    }
 
     /* resident cell: name */
-    .r-name { font-weight: 600; color: var(--text); line-height: 1.3; }
+    .r-name { font-weight: 400; color: var(--text); line-height: 1.3; }
 
     /* vehicle plates as wrapping chips (car = amber, motorcycle = sage) */
     .veh { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; }
@@ -1397,6 +1409,9 @@
       }
       #pickupBulkBar { margin-left: calc(var(--admin-nav-w) / 2); }
     }
+    @media (min-width: 721px) and (max-width: 860px) {
+      .dashboard { --admin-nav-w: 184px; }
+    }
     @media (max-width: 720px) {
       .access-shell { padding: 20px 14px 32px; }
       .access-heading { align-items: flex-start; flex-direction: column; }
@@ -1479,10 +1494,10 @@
         border-radius: 10px;
         background: transparent;
         color: var(--text-body);
-        font: 500 16px/1.3 'IBM Plex Sans Thai', sans-serif;
+        font: 400 16px/1.3 'IBM Plex Sans Thai', sans-serif;
         text-align: left;
       }
-      .mobile-section-item.active { background: var(--accent-pale); color: #75430f; font-weight: 600; }
+      .mobile-section-item.active { background: var(--accent-pale); color: #75430f; font-weight: 500; }
       @media (prefers-reduced-motion: reduce) { .mobile-section-panel { animation: none; } }
       .toolbar { position: sticky; top: 127px; z-index: 80; display: grid; grid-template-columns: 1fr auto; gap: 7px 10px; padding: 10px 12px 8px; border-bottom: 1px solid var(--border-soft); }
       .pending-wrap { padding: 6px 16px 24px; grid-template-columns: 1fr; }
@@ -1731,9 +1746,8 @@
           <th class="c-resident">ผู้พักอาศัย</th>
           <th class="c-phone">เบอร์โทรศัพท์</th>
           <th class="c-mail">อีเมล</th>
-          <th class="c-cars">🚗 รถยนต์</th>
-          <th class="c-motos">🏍 มอเตอร์ไซค์</th>
-          <th class="c-quota">โควต้ารถยนต์</th>
+          <th class="c-cars">รถยนต์ / 🏍 มอเตอร์ไซค์</th>
+          <th class="c-quota" title="โควต้ารถยนต์">โควต้า</th>
           <th class="c-upd">อัปเดต</th>
         </tr>
       </thead>
@@ -4911,7 +4925,7 @@
       } catch(e) {
         if (!cached) {
           document.getElementById('adminBody').innerHTML =
-            `<tr><td colspan="10" style="text-align:center;color:#c00;padding:20px;">โหลดข้อมูลไม่สำเร็จ: ${e.message}</td></tr>`;
+            `<tr><td colspan="9" style="text-align:center;color:#c00;padding:20px;">โหลดข้อมูลไม่สำเร็จ: ${e.message}</td></tr>`;
           setToolbarNote('โหลดไม่สำเร็จ', 'error');
         } else {
           setToolbarNote(`⚠️ แสดงข้อมูล cache · อัปเดตล่าสุดไม่สำเร็จ`, 'error');
@@ -4962,8 +4976,13 @@
       const motos = normalizePlateArray(r.motorcycles);
       const lpr = lprStatus(r);
       const lprDot = lpr ? `<span class="lpr-dot ${lpr.state}" title="${escHtml(lpr.title)}"></span>` : '';
-      const carChips  = cars.length  ? `<div class="cars-cell">${lprDot}<div class="veh">${cars.map(p => `<span class="chip car">${escHtml(p)}</span>`).join('')}</div></div>`   : '<span class="no-val">—</span>';
-      const motoChips = motos.length ? `<div class="veh">${motos.map(p => `<span class="chip moto">${escHtml(p)}</span>`).join('')}</div>` : '<span class="no-val">—</span>';
+      const plates = [
+        ...cars.map(p => `<span class="chip car">${escHtml(p)}</span>`),
+        ...motos.map(p => `<span class="chip moto" title="มอเตอร์ไซค์">🏍 ${escHtml(p)}</span>`)
+      ].join('');
+      const vehicleCell = plates
+        ? `<div class="cars-cell">${cars.length ? lprDot : ''}<div class="veh">${plates}</div></div>`
+        : '<span class="no-val">—</span>';
       return `<tr>
         <td class="c-idx">${i + 1}</td>
         <td class="c-act"><button class="edit-btn" onclick="openEditModal(${allData.indexOf(r)})">Edit</button></td>
@@ -4975,8 +4994,7 @@
         <td class="c-mail">${r.email
           ? '<span class="mail-ic has" title="มีอีเมลในระบบ">✉</span>'
           : '<span class="mail-ic no" title="ไม่มีอีเมล">✉</span>'}</td>
-        <td class="c-cars">${carChips}</td>
-        <td class="c-motos">${motoChips}</td>
+        <td class="c-cars">${vehicleCell}</td>
         <td class="c-quota"><span class="quota-badge">${showVal(getCarQuota(r.house_no, r.car_quota ?? r.carQuota))}</span></td>
         <td class="c-upd">${r.last_updated ? fmtDate(r.last_updated) : '—'}</td>
       </tr>`;
