@@ -186,7 +186,7 @@ const statusStyles = {
     "รอตรวจหลักฐาน": "border-amber-300 bg-amber-200 text-amber-950",
     "ไม่รับหลักฐาน": "border-rose-200 bg-rose-100 text-rose-700",
     "ค้างชำระ": "border-rose-200 bg-rose-100 text-rose-700",
-    "ยังไม่พบหลักฐาน": "border-pp-border bg-pp-cream text-pp-muted",
+    "ยังไม่พบหลักฐาน": "border-rose-200 bg-rose-100 text-rose-700",
 };
 function CommonFeeSlip({ houseNo, onReady }) {
     const [image, setImage] = _.useState();
@@ -278,7 +278,7 @@ const reviewScreeningLabels = {
     rejected: { label: "ไม่รับหลักฐาน", style: "border-rose-200 bg-rose-100 text-rose-700" },
     clear: { label: "Pre-approved · เลขบ้านตรง", style: "border-emerald-700 bg-emerald-600 text-white" },
     review: { label: "ให้กรรมการตรวจ", style: "border-amber-300 bg-amber-200 text-amber-950" },
-    missing: { label: "ยังไม่พบหลักฐาน", style: "border-pp-border bg-pp-cream text-pp-muted" },
+    missing: { label: "ยังไม่พบหลักฐาน", style: "border-rose-200 bg-rose-100 text-rose-700" },
 };
 function ReviewTransaction({ row, onDecided }) {
     const preview = _.useRef(null);
