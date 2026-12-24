@@ -190,103 +190,46 @@
     }
 
     /* ─── TABS ─── */
-    .tabs {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      padding: 8px 18px;
-      border-bottom: 1px solid var(--border-soft);
-      background: var(--bg);
-      flex-wrap: nowrap;
-      overflow: visible;
-    }
-    .nav-group { position: relative; flex: 0 0 auto; }
-    .nav-group > summary {
-      min-height: 38px;
-      display: flex;
-      align-items: center;
-      gap: 7px;
-      padding: 7px 13px;
-      border: 1px solid transparent;
-      border-radius: 999px;
+    .tabs { background: #fffcf6; }
+    .nav-group + .nav-group { margin-top: 14px; }
+    .nav-group-label {
+      padding: 0 12px 4px;
       color: var(--text-soft);
-      font-size: 12.5px;
-      font-weight: 650;
-      white-space: nowrap;
-      cursor: pointer;
-      list-style: none;
-      transition: background .15s, color .15s, border-color .15s;
+      font-size: 13px;
+      line-height: 1.4;
     }
-    .nav-group > summary::-webkit-details-marker { display: none; }
-    .nav-group > summary::after { content: '⌄'; font-size: 14px; transition: transform .15s; }
-    .nav-group[open] > summary::after { transform: rotate(180deg); }
-    .nav-group > summary:hover { background: var(--bg-soft); color: var(--text); }
-    .nav-group.active > summary {
-      border-color: var(--accent);
-      background: var(--accent);
-      color: #fff;
+    .nav-group-items { display: grid; gap: 2px; }
+    .nav-icon {
+      width: 20px;
+      height: 20px;
+      flex: none;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.7;
+      stroke-linecap: round;
+      stroke-linejoin: round;
     }
-    .nav-group-menu {
-      position: absolute;
-      top: calc(100% + 7px);
-      left: 0;
-      z-index: 220;
-      min-width: 210px;
-      display: grid;
-      gap: 3px;
-      padding: 7px;
-      border: 1px solid var(--border);
-      border-radius: 13px;
-      background: var(--card);
-      box-shadow: 0 14px 36px rgba(60,40,20,.16);
-    }
-    .nav-group-menu .tab-btn {
-      width: 100%;
-      min-height: 38px;
-      justify-content: flex-start;
-      border-radius: 8px;
-      padding: 8px 10px;
-    }
-    .nav-token-btn {
-      min-width: 86px;
-      min-height: 38px;
-      margin-left: auto;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      background: transparent;
-      color: var(--text-soft);
-      font: 650 12.5px 'IBM Plex Sans Thai', sans-serif;
-      cursor: pointer;
-      transition: background .15s, color .15s, border-color .15s;
-    }
-    .nav-token-btn:hover { border-color: var(--accent); background: var(--accent-pale); color: var(--accent-deep); }
     .tab-btn {
-      background: transparent;
-      border: 1px solid transparent;
-      border-radius: 999px;
-      padding: 6px 12px;
-      white-space: nowrap;
-      font-size: 12.5px;
-      font-weight: 600;
-      color: var(--text-soft);
-      cursor: pointer;
-      font-family: inherit;
+      width: 100%;
+      min-height: 40px;
       display: flex;
       align-items: center;
-      gap: 5px;
-      transition: background 0.15s, color 0.15s, border-color 0.15s;
-      flex: 0 0 auto;
+      gap: 11px;
+      padding: 7px 12px;
+      border: 0;
+      border-radius: 10px;
+      background: transparent;
+      color: var(--text-body);
+      font: 500 15px/1.35 'IBM Plex Sans Thai', sans-serif;
+      text-align: left;
+      cursor: pointer;
+      transition: background .15s, color .15s;
     }
     .tab-btn:hover { background: var(--bg-soft); color: var(--text); }
-    .tab-btn.active {
-      background: var(--accent);
-      border-color: var(--accent);
-      color: #fff;
-    }
+    .tab-btn.active { background: var(--accent-pale); color: #75430f; font-weight: 600; }
+    .tab-btn:focus-visible,
+    .mobile-section-button:focus-visible,
+    .mobile-section-item:focus-visible { outline: 2px solid var(--accent-text); outline-offset: 2px; }
     .tab-badge {
       background: #d64545;
       color: #fff;
@@ -464,11 +407,10 @@
       flex-direction: column;
       background: #fff;
       border-left: 1px solid var(--border);
-      box-shadow: -18px 0 46px rgba(60,40,20,.14);
       transform: translateX(102%);
       transition: transform .23s ease;
     }
-    .access-drawer.open { transform: translateX(0); }
+    .access-drawer.open { transform: translateX(0); box-shadow: -18px 0 46px rgba(60,40,20,.14); }
     .drawer-head {
       display: flex;
       align-items: center;
@@ -760,9 +702,6 @@
     @media (min-width: 1101px) {
       .dashboard > header {
         padding: 10px 18px;
-      }
-      .tabs {
-        padding: 8px 18px;
       }
       .toolbar {
         padding: 14px 18px;
@@ -1440,6 +1379,24 @@
     @media (max-width: 1100px) {
       .pending-wrap { grid-template-columns: repeat(2, 1fr); }
     }
+    @media (min-width: 721px) {
+      /* clip (not hidden) so the header can stick to the window */
+      html, body, .dashboard { overflow-x: clip; }
+      .dashboard { --admin-nav-w: 216px; padding-left: var(--admin-nav-w); }
+      .dashboard > header { width: auto; margin-left: calc(-1 * var(--admin-nav-w)); }
+      .tabs {
+        position: fixed;
+        top: var(--admin-header-h, 65px);
+        bottom: 0;
+        left: 0;
+        z-index: 90;
+        width: var(--admin-nav-w);
+        overflow-y: auto;
+        padding: 18px 12px 24px;
+        border-right: 1px solid var(--border);
+      }
+      #pickupBulkBar { margin-left: calc(var(--admin-nav-w) / 2); }
+    }
     @media (max-width: 720px) {
       .access-shell { padding: 20px 14px 32px; }
       .access-heading { align-items: flex-start; flex-direction: column; }
@@ -1492,41 +1449,41 @@
         position: fixed;
         inset: 0;
         z-index: 1200;
-        align-items: flex-end;
-        justify-content: center;
-        background: rgba(30,24,20,.56);
-        backdrop-filter: blur(4px);
+        background: rgba(30,24,20,.5);
       }
       .mobile-section-sheet.open { display: flex; }
       .mobile-section-panel {
-        width: 100%;
-        max-height: 82dvh;
+        width: min(300px, 84vw);
+        height: 100%;
         overflow-y: auto;
-        padding: 10px 14px max(18px, env(safe-area-inset-bottom));
-        border-radius: 20px 20px 0 0;
-        background: var(--bg);
-        box-shadow: 0 -18px 50px rgba(30,24,20,.22);
+        overscroll-behavior: contain;
+        padding: 12px 12px max(24px, env(safe-area-inset-bottom));
+        background: #fffcf6;
+        box-shadow: 12px 0 40px rgba(30,24,20,.2);
+        animation: admin-drawer-in .18s ease-out;
       }
-      .mobile-section-handle { width: 38px; height: 4px; margin: 0 auto 12px; border-radius: 99px; background: var(--border); }
-      .mobile-section-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
-      .mobile-section-head strong { font-size: 16px; }
-      .mobile-section-close { width: 40px; height: 40px; border: 0; border-radius: 50%; background: var(--bg-soft); color: var(--text-soft); font-size: 18px; }
-      .mobile-section-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+      @keyframes admin-drawer-in { from { transform: translateX(-100%); } }
+      .mobile-section-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; padding-left: 12px; }
+      .mobile-section-head strong { font-size: 17px; }
+      .mobile-section-close { width: 44px; height: 44px; border: 0; border-radius: 12px; background: transparent; color: var(--text-soft); font-size: 22px; }
+      .mobile-section-group + .mobile-section-group { margin-top: 14px; }
+      .mobile-section-group h3 { margin: 0; padding: 0 12px 4px; color: var(--text-soft); font-size: 13px; font-weight: 400; }
+      .mobile-section-grid { display: grid; gap: 2px; }
       .mobile-section-item {
-        min-height: 58px;
+        min-height: 46px;
         display: flex;
         align-items: center;
-        gap: 8px;
-        padding: 10px 11px;
-        border: 1px solid var(--border);
-        border-radius: 12px;
-        background: var(--card);
+        gap: 12px;
+        padding: 9px 12px;
+        border: 0;
+        border-radius: 10px;
+        background: transparent;
         color: var(--text-body);
-        font: 650 12.5px/1.25 'IBM Plex Sans Thai', sans-serif;
+        font: 500 16px/1.3 'IBM Plex Sans Thai', sans-serif;
         text-align: left;
       }
-      .mobile-section-item.active { border-color: var(--accent); background: var(--accent-pale); color: var(--accent-deep); }
-      .mobile-section-item.mobile-token-action { grid-column: 1 / -1; justify-content: center; }
+      .mobile-section-item.active { background: var(--accent-pale); color: #75430f; font-weight: 600; }
+      @media (prefers-reduced-motion: reduce) { .mobile-section-panel { animation: none; } }
       .toolbar { position: sticky; top: 127px; z-index: 80; display: grid; grid-template-columns: 1fr auto; gap: 7px 10px; padding: 10px 12px 8px; border-bottom: 1px solid var(--border-soft); }
       .pending-wrap { padding: 6px 16px 24px; grid-template-columns: 1fr; }
 
@@ -1623,6 +1580,21 @@
 </head>
 <body>
 
+<!-- Menu icons -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="nav-residents" viewBox="0 0 24 24"><path d="M3 11l9-7 9 7M5 10v10h14V10M10 20v-6h4v6"/></symbol>
+  <symbol id="nav-pins" viewBox="0 0 24 24"><path d="M11 11a4 4 0 1 0-3 5 4 4 0 0 0 3-3h9v3M16 13v3"/></symbol>
+  <symbol id="nav-survey" viewBox="0 0 24 24"><path d="M5 20v-9M12 20V4M19 20v-6"/></symbol>
+  <symbol id="nav-announce" viewBox="0 0 24 24"><path d="M4 10v4h4l9 5V5l-9 5zM20 10v4"/></symbol>
+  <symbol id="nav-vote" viewBox="0 0 24 24"><path d="M4 5h16v14H4zM8 12l3 3 5-6"/></symbol>
+  <symbol id="nav-pickup" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></symbol>
+  <symbol id="nav-usage" viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-9"/></symbol>
+  <symbol id="nav-log" viewBox="0 0 24 24"><path d="M12 7v5l3 2M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18"/></symbol>
+  <symbol id="nav-access" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6z"/></symbol>
+  <symbol id="nav-storage" viewBox="0 0 24 24"><path d="M4 5h16v6H4zM4 13h16v6H4zM8 8h.01M8 16h.01"/></symbol>
+  <symbol id="nav-token" viewBox="0 0 24 24"><path d="M4 12a8 8 0 0 1 14-5l2 2M20 4v5h-5M20 12a8 8 0 0 1-14 5l-2-2M4 20v-5h5"/></symbol>
+</svg>
+
 <!-- Admin Dashboard -->
 <div class="dashboard" id="dashboard">
   <header>
@@ -1640,67 +1612,84 @@
   <div class="mobile-section-picker">
     <button class="mobile-section-button" id="mobileSectionButton" type="button"
       aria-expanded="false" aria-controls="mobileSectionSheet" onclick="openMobileSectionSheet()">
-      <span id="mobileSectionLabel">📋 ข้อมูลลูกบ้าน</span>
-      <span>เปลี่ยนเมนู ⌄</span>
+      <span id="mobileSectionLabel">ข้อมูลลูกบ้าน</span>
+      <span>เปลี่ยนเมนู</span>
     </button>
   </div>
 
   <!-- Tabs -->
-  <div class="tabs">
-    <details class="nav-group active" data-tabs="residents pins survey" ontoggle="closeOtherDesktopNavGroups(this)">
-      <summary>👥 ลูกบ้าน</summary>
-      <div class="nav-group-menu">
-        <button class="tab-btn active" id="tabResidents" onclick="switchTab('residents')">📋 ข้อมูลลูกบ้าน</button>
-        <button class="tab-btn" id="tabPins" onclick="switchTab('pins')">🔑 PIN ลูกบ้าน</button>
-        <button class="tab-btn" id="tabSurvey" onclick="switchTab('survey')">📊 ไลฟ์สไตล์</button>
+  <nav class="tabs" aria-label="เมนู Admin">
+    <div class="nav-group" role="group" aria-labelledby="navGroup0">
+      <div class="nav-group-label" id="navGroup0">ลูกบ้าน</div>
+      <div class="nav-group-items">
+        <button type="button" class="tab-btn active" id="tabResidents" onclick="switchTab('residents')"><svg class="nav-icon" aria-hidden="true"><use href="#nav-residents"/></svg>ข้อมูลลูกบ้าน</button>
+        <button type="button" class="tab-btn" id="tabPins" onclick="switchTab('pins')"><svg class="nav-icon" aria-hidden="true"><use href="#nav-pins"/></svg>PIN ลูกบ้าน</button>
+        <button type="button" class="tab-btn" id="tabSurvey" onclick="switchTab('survey')"><svg class="nav-icon" aria-hidden="true"><use href="#nav-survey"/></svg>ไลฟ์สไตล์</button>
       </div>
-    </details>
-    <details class="nav-group" data-tabs="vote announce pickup" ontoggle="closeOtherDesktopNavGroups(this)">
-      <summary>📢 งานชุมชน</summary>
-      <div class="nav-group-menu">
-        <button class="tab-btn" id="tabVote" onclick="switchTab('vote')">🗳 โหวต</button>
-        <button class="tab-btn" id="tabAnnounce" onclick="switchTab('announce')">📢 ประกาศ</button>
-        <button class="tab-btn" id="tabPickup" onclick="switchTab('pickup')">🗑 ทิ้งของใหญ่</button>
+    </div>
+    <div class="nav-group" role="group" aria-labelledby="navGroup1">
+      <div class="nav-group-label" id="navGroup1">งานชุมชน</div>
+      <div class="nav-group-items">
+        <button type="button" class="tab-btn" id="tabAnnounce" onclick="switchTab('announce')"><svg class="nav-icon" aria-hidden="true"><use href="#nav-announce"/></svg>ประกาศ</button>
+        <button type="button" class="tab-btn" id="tabVote" onclick="switchTab('vote')"><svg class="nav-icon" aria-hidden="true"><use href="#nav-vote"/></svg>โหวต</button>
+        <button type="button" class="tab-btn" id="tabPickup" onclick="switchTab('pickup')"><svg class="nav-icon" aria-hidden="true"><use href="#nav-pickup"/></svg>ทิ้งของใหญ่</button>
       </div>
-    </details>
-    <details class="nav-group" data-tabs="usage log" ontoggle="closeOtherDesktopNavGroups(this)">
-      <summary>📊 การใช้งาน</summary>
-      <div class="nav-group-menu">
-        <button class="tab-btn" id="tabUsage" onclick="switchTab('usage')">📶 Home Usage</button>
-        <button class="tab-btn" id="tabLog" onclick="switchTab('log')">🧾 Activity Log</button>
+    </div>
+    <div class="nav-group" role="group" aria-labelledby="navGroup2">
+      <div class="nav-group-label" id="navGroup2">การใช้งาน</div>
+      <div class="nav-group-items">
+        <button type="button" class="tab-btn" id="tabUsage" onclick="switchTab('usage')"><svg class="nav-icon" aria-hidden="true"><use href="#nav-usage"/></svg>สถิติเข้าใช้</button>
+        <button type="button" class="tab-btn" id="tabLog" onclick="switchTab('log')"><svg class="nav-icon" aria-hidden="true"><use href="#nav-log"/></svg>ประวัติแก้ไข</button>
       </div>
-    </details>
-    <details class="nav-group" data-tabs="access storage" ontoggle="closeOtherDesktopNavGroups(this)">
-      <summary>⚙️ ระบบ</summary>
-      <div class="nav-group-menu">
-        <button class="tab-btn" id="tabAccess" onclick="switchTab('access')" style="display:none">🛡 สิทธิ์ผู้ดูแล</button>
-        <button class="tab-btn" id="tabStorage" onclick="switchTab('storage')">💾 ขนาดข้อมูล</button>
+    </div>
+    <div class="nav-group" role="group" aria-labelledby="navGroup3">
+      <div class="nav-group-label" id="navGroup3">ระบบ</div>
+      <div class="nav-group-items">
+        <button type="button" class="tab-btn" id="tabAccess" onclick="switchTab('access')" style="display:none"><svg class="nav-icon" aria-hidden="true"><use href="#nav-access"/></svg>สิทธิ์ผู้ดูแล</button>
+        <button type="button" class="tab-btn" id="tabStorage" onclick="switchTab('storage')"><svg class="nav-icon" aria-hidden="true"><use href="#nav-storage"/></svg>ขนาดข้อมูล</button>
+        <button type="button" class="tab-btn" onclick="promptUpdateToken()" title="เปลี่ยน GitHub Token"><svg class="nav-icon" aria-hidden="true"><use href="#nav-token"/></svg>เปลี่ยน Token…</button>
       </div>
-    </details>
-    <button class="nav-token-btn" type="button" onclick="promptUpdateToken()" title="เปลี่ยน GitHub Token">🔑 Token</button>
-  </div>
+    </div>
+  </nav>
 
   <div class="mobile-section-sheet" id="mobileSectionSheet" aria-hidden="true"
     onclick="if(event.target===this) closeMobileSectionSheet()">
     <div class="mobile-section-panel" role="dialog" aria-modal="true" aria-labelledby="mobileSectionTitle">
-      <div class="mobile-section-handle"></div>
       <div class="mobile-section-head">
-        <strong id="mobileSectionTitle">เลือกส่วนงาน Admin</strong>
+        <strong id="mobileSectionTitle">เมนู Admin</strong>
         <button class="mobile-section-close" type="button" aria-label="ปิด" onclick="closeMobileSectionSheet()">×</button>
       </div>
-      <div class="mobile-section-grid">
-        <button class="mobile-section-item active" id="mobileSectionResidents" data-admin-tab="residents" onclick="chooseMobileSection('residents')">📋 ข้อมูลลูกบ้าน</button>
-        <button class="mobile-section-item" id="mobileSectionPins" data-admin-tab="pins" onclick="chooseMobileSection('pins')">🔑 PIN ลูกบ้าน</button>
-        <button class="mobile-section-item" id="mobileSectionVote" data-admin-tab="vote" onclick="chooseMobileSection('vote')">🗳 โหวต</button>
-        <button class="mobile-section-item" id="mobileSectionSurvey" data-admin-tab="survey" onclick="chooseMobileSection('survey')">📊 ไลฟ์สไตล์</button>
-        <button class="mobile-section-item" id="mobileSectionAnnounce" data-admin-tab="announce" onclick="chooseMobileSection('announce')">📢 ประกาศ</button>
-        <button class="mobile-section-item" id="mobileSectionPickup" data-admin-tab="pickup" onclick="chooseMobileSection('pickup')">🗑 ทิ้งของใหญ่</button>
-        <button class="mobile-section-item" id="mobileSectionAccess" data-admin-tab="access" onclick="chooseMobileSection('access')">🛡 สิทธิ์ผู้ดูแล</button>
-        <button class="mobile-section-item" id="mobileSectionLog" data-admin-tab="log" onclick="chooseMobileSection('log')">🧾 Activity Log</button>
-        <button class="mobile-section-item" id="mobileSectionUsage" data-admin-tab="usage" onclick="chooseMobileSection('usage')">📶 Home Usage</button>
-        <button class="mobile-section-item" id="mobileSectionStorage" data-admin-tab="storage" onclick="chooseMobileSection('storage')">💾 ขนาดข้อมูล</button>
-        <button class="mobile-section-item mobile-token-action" type="button" onclick="closeMobileSectionSheet(); promptUpdateToken()">🔑 เปลี่ยน GitHub Token</button>
-      </div>
+      <section class="mobile-section-group">
+        <h3>ลูกบ้าน</h3>
+        <div class="mobile-section-grid">
+          <button type="button" class="mobile-section-item active" id="mobileSectionResidents" data-admin-tab="residents" onclick="chooseMobileSection('residents')"><svg class="nav-icon" aria-hidden="true"><use href="#nav-residents"/></svg>ข้อมูลลูกบ้าน</button>
+          <button type="button" class="mobile-section-item" id="mobileSectionPins" data-admin-tab="pins" onclick="chooseMobileSection('pins')"><svg class="nav-icon" aria-hidden="true"><use href="#nav-pins"/></svg>PIN ลูกบ้าน</button>
+          <button type="button" class="mobile-section-item" id="mobileSectionSurvey" data-admin-tab="survey" onclick="chooseMobileSection('survey')"><svg class="nav-icon" aria-hidden="true"><use href="#nav-survey"/></svg>ไลฟ์สไตล์</button>
+        </div>
+      </section>
+      <section class="mobile-section-group">
+        <h3>งานชุมชน</h3>
+        <div class="mobile-section-grid">
+          <button type="button" class="mobile-section-item" id="mobileSectionAnnounce" data-admin-tab="announce" onclick="chooseMobileSection('announce')"><svg class="nav-icon" aria-hidden="true"><use href="#nav-announce"/></svg>ประกาศ</button>
+          <button type="button" class="mobile-section-item" id="mobileSectionVote" data-admin-tab="vote" onclick="chooseMobileSection('vote')"><svg class="nav-icon" aria-hidden="true"><use href="#nav-vote"/></svg>โหวต</button>
+          <button type="button" class="mobile-section-item" id="mobileSectionPickup" data-admin-tab="pickup" onclick="chooseMobileSection('pickup')"><svg class="nav-icon" aria-hidden="true"><use href="#nav-pickup"/></svg>ทิ้งของใหญ่</button>
+        </div>
+      </section>
+      <section class="mobile-section-group">
+        <h3>การใช้งาน</h3>
+        <div class="mobile-section-grid">
+          <button type="button" class="mobile-section-item" id="mobileSectionUsage" data-admin-tab="usage" onclick="chooseMobileSection('usage')"><svg class="nav-icon" aria-hidden="true"><use href="#nav-usage"/></svg>สถิติเข้าใช้</button>
+          <button type="button" class="mobile-section-item" id="mobileSectionLog" data-admin-tab="log" onclick="chooseMobileSection('log')"><svg class="nav-icon" aria-hidden="true"><use href="#nav-log"/></svg>ประวัติแก้ไข</button>
+        </div>
+      </section>
+      <section class="mobile-section-group">
+        <h3>ระบบ</h3>
+        <div class="mobile-section-grid">
+          <button type="button" class="mobile-section-item" id="mobileSectionAccess" data-admin-tab="access" onclick="chooseMobileSection('access')" style="display:none"><svg class="nav-icon" aria-hidden="true"><use href="#nav-access"/></svg>สิทธิ์ผู้ดูแล</button>
+          <button type="button" class="mobile-section-item" id="mobileSectionStorage" data-admin-tab="storage" onclick="chooseMobileSection('storage')"><svg class="nav-icon" aria-hidden="true"><use href="#nav-storage"/></svg>ขนาดข้อมูล</button>
+          <button type="button" class="mobile-section-item" onclick="closeMobileSectionSheet(); promptUpdateToken()"><svg class="nav-icon" aria-hidden="true"><use href="#nav-token"/></svg>เปลี่ยน Token…</button>
+        </div>
+      </section>
     </div>
   </div>
 
@@ -2007,7 +1996,7 @@
     <div style="max-width:1100px;margin:28px auto;padding:0 20px;">
       <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:20px;">
         <div>
-          <h2 style="margin:0 0 4px;font-size:1.3rem;">🧾 Activity Log</h2>
+          <h2 style="margin:0 0 4px;font-size:1.3rem;">ประวัติแก้ไข</h2>
           <p style="margin:0;color:var(--text-muted);font-size:.88rem;">ประวัติการแก้ไขข้อมูลลูกบ้าน — อัปเดตโดย resident โดยตรง</p>
         </div>
         <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
@@ -2026,7 +2015,7 @@
     <div style="max-width:1100px;margin:28px auto;padding:0 20px;">
       <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:20px;">
         <div>
-          <h2 style="margin:0 0 4px;font-size:1.3rem;">📶 Home Usage</h2>
+          <h2 style="margin:0 0 4px;font-size:1.3rem;">สถิติเข้าใช้</h2>
           <p style="margin:0;color:var(--text-muted);font-size:.88rem;">สรุปการใช้งานของแต่ละบ้าน พร้อมประวัติบริการแยกตามวัน (เวลาไทย)</p>
         </div>
         <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
@@ -2675,16 +2664,16 @@
   let pendingLoadScheduled = false;
   let xlsxLoadPromise = null;
   const MOBILE_SECTION_LABELS = {
-    residents: '📋 ข้อมูลลูกบ้าน',
-    pins: '🔑 PIN ลูกบ้าน',
-    vote: '🗳 โหวต',
-    survey: '📊 ไลฟ์สไตล์',
-    announce: '📢 ประกาศ',
-    pickup: '🗑 ทิ้งของใหญ่',
-    access: '🛡 สิทธิ์ผู้ดูแล',
-    log: '🧾 Activity Log',
-    usage: '📶 Home Usage',
-    storage: '💾 ขนาดข้อมูล'
+    residents: 'ข้อมูลลูกบ้าน',
+    pins: 'PIN ลูกบ้าน',
+    survey: 'ไลฟ์สไตล์',
+    announce: 'ประกาศ',
+    vote: 'โหวต',
+    pickup: 'ทิ้งของใหญ่',
+    usage: 'สถิติเข้าใช้',
+    log: 'ประวัติแก้ไข',
+    access: 'สิทธิ์ผู้ดูแล',
+    storage: 'ขนาดข้อมูล'
   };
 
   function adminSessionHouse() {
@@ -2739,7 +2728,7 @@
     ['admin.announcements', 'ประกาศ'],
     ['admin.pickup', 'ทิ้งของใหญ่'],
     ['admin.issues', 'แจ้งปัญหา (/report)'],
-    ['admin.audit', 'Activity log']
+    ['admin.audit', 'สถิติเข้าใช้ / ประวัติแก้ไข']
   ];
   const ACCESS_RESOURCES = [
     ['expense', 'Expenses'],
@@ -3142,28 +3131,19 @@
   function showDashboard(access) {
     currentAdminAccess = access;
     document.getElementById('dashboard').style.display = 'block';
-    const permissionByTab = {
-      Residents: 'admin.residents',
-      Pins: 'admin.pins',
-      Vote: 'admin.vote',
-      Survey: 'admin.survey',
-      Announce: 'admin.announcements',
-      Pickup: 'admin.pickup',
-      Issues: 'admin.issues',
-      Log: 'admin.audit'
-    };
-    Object.entries(permissionByTab).forEach(([name, permission]) => {
-      const button = document.getElementById(`tab${name}`);
-      const mobileButton = document.getElementById(`mobileSection${name}`);
-      const allowed = canAdmin(permission);
-      if (button) button.style.display = allowed ? '' : 'none';
-      if (mobileButton) mobileButton.style.display = allowed ? '' : 'none';
-    });
     const canManageAccess = access.houseNo === '38/8';
-    document.getElementById('tabAccess').style.display =
-      canManageAccess ? '' : 'none';
-    document.getElementById('mobileSectionAccess').style.display =
-      canManageAccess ? '' : 'none';
+    // Show only the tabs this account can open; drop groups left empty.
+    Object.keys(MOBILE_SECTION_LABELS).forEach(tab => {
+      const name = tab[0].toUpperCase() + tab.slice(1);
+      const display = canOpenAdminTab(tab, canManageAccess) ? '' : 'none';
+      document.getElementById(`tab${name}`).style.display = display;
+      document.getElementById(`mobileSection${name}`).style.display = display;
+    });
+    document.querySelectorAll('.nav-group, .mobile-section-group').forEach(group => {
+      group.hidden = ![...group.querySelectorAll('button')]
+        .some(button => button.style.display !== 'none');
+    });
+    syncAdminHeaderHeight();
     if (canAdmin('admin.residents')) {
       loadAdminData().finally(schedulePendingLoad);
     }
@@ -3216,13 +3196,15 @@
       requestCloseAccessDrawer();
     }
     if (event.key === 'Escape') closeMobileSectionSheet();
-    if (event.key === 'Escape') {
-      document.querySelectorAll('.nav-group[open]').forEach(group => { group.open = false; });
-    }
   });
-  document.addEventListener('pointerdown', event => {
-    if (event.target.closest('.nav-group')) return;
-    document.querySelectorAll('.nav-group[open]').forEach(group => { group.open = false; });
+  function syncAdminHeaderHeight() {
+    const header = document.querySelector('.dashboard > header');
+    if (header) document.documentElement.style.setProperty('--admin-header-h', `${header.offsetHeight}px`);
+  }
+  window.addEventListener('resize', syncAdminHeaderHeight);
+  window.addEventListener('hashchange', () => {
+    const tab = getRequestedAdminTab();
+    if (currentAdminAccess && tab && tab !== currentTab) switchTab(tab);
   });
 
   // ── Tabs ─────────────────────────────────────────────────────────────────
@@ -3260,27 +3242,13 @@
     });
   }
 
-  function closeOtherDesktopNavGroups(current) {
-    if (!current || !current.open) return;
-    document.querySelectorAll('.nav-group[open]').forEach(group => {
-      if (group !== current) group.open = false;
-    });
-  }
-
-  function updateDesktopNavState(tab) {
-    document.querySelectorAll('.nav-group').forEach(group => {
-      const groupTabs = (group.dataset.tabs || '').split(/\s+/).filter(Boolean);
-      group.classList.toggle('active', groupTabs.includes(tab));
-      group.open = false;
-    });
-  }
-
   function switchTab(tab) {
     if (tab === 'pending') tab = 'residents';
     if (!canOpenAdminTab(tab)) return;
     currentTab = tab;
     updateMobileSectionState(tab);
-    updateDesktopNavState(tab);
+    // Keep the open tab in the URL so refresh and bookmarks return to it.
+    if (getRequestedAdminTab() !== tab) history.replaceState(null, '', `#${tab}`);
     document.getElementById('residentsTab').style.display  = tab === 'residents' ? 'block' : 'none';
     document.getElementById('pinsTab').style.display       = tab === 'pins'      ? 'block' : 'none';
     document.getElementById('voteTab').style.display       = tab === 'vote'      ? 'block' : 'none';
@@ -3296,16 +3264,12 @@
       const bb = document.getElementById('pickupBulkBar');
       if (bb) bb.style.display = 'none';
     }
-    document.getElementById('tabResidents').classList.toggle('active', tab === 'residents');
-    document.getElementById('tabPins').classList.toggle('active', tab === 'pins');
-    document.getElementById('tabVote').classList.toggle('active', tab === 'vote');
-    document.getElementById('tabSurvey').classList.toggle('active', tab === 'survey');
-    document.getElementById('tabLog').classList.toggle('active', tab === 'log');
-    document.getElementById('tabAnnounce').classList.toggle('active', tab === 'announce');
-    document.getElementById('tabPickup').classList.toggle('active', tab === 'pickup');
-    document.getElementById('tabAccess').classList.toggle('active', tab === 'access');
-    document.getElementById('tabUsage').classList.toggle('active', tab === 'usage');
-    document.getElementById('tabStorage').classList.toggle('active', tab === 'storage');
+    Object.keys(MOBILE_SECTION_LABELS).forEach(key => {
+      const button = document.getElementById(`tab${key[0].toUpperCase()}${key.slice(1)}`);
+      button.classList.toggle('active', key === tab);
+      if (key === tab) button.setAttribute('aria-current', 'page');
+      else button.removeAttribute('aria-current');
+    });
     if (tab === 'access') loadAccessMatrix();
     if (tab === 'vote') loadAdminPolls();
     if (tab === 'log') loadActivityLog();
@@ -6214,6 +6178,10 @@
   const hasPortal = (a) => Boolean(a?.active && a?.permissions?.['admin.portal']);
 
   (async function() {
+    // Tabs use code from the later <script>; wait until all of it has run.
+    if (document.readyState === 'loading') {
+      await new Promise(resolve => document.addEventListener('DOMContentLoaded', resolve, {once: true}));
+    }
     // No session: hand them to the estate's front door with ?next=, so
     // signing in returns them here instead of stranding them on /.
     const s = JSON.parse(localStorage.getItem(RESIDENT_SESSION_KEY) || 'null');
