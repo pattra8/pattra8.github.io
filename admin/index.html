@@ -769,6 +769,8 @@
       #adminTable th, #adminTable td { padding-inline: 6px; }
       #adminTable .c-resident { min-width: 84px; }
       #adminTable .c-cars { min-width: 105px; }
+      .row-actions { gap: 4px; }
+      .row-actions button { padding-inline: 7px; }
       #adminTable th.c-cars { white-space: normal; }
     }
 
@@ -780,6 +782,25 @@
     .chip { display: inline-flex; align-items: center; font-family: 'IBM Plex Mono', monospace; font-size: 11.5px; font-weight: 500; padding: 2px 8px; border-radius: 7px; white-space: nowrap; line-height: 1.5; }
     .chip.car  { background: #f6ead6; color: #7c4f16; border: 1px solid #ecdcbf; }
     .chip.moto { background: #e6ede9; color: #4a6b5d; border: 1px solid #d5e2db; }
+
+    .row-actions { display: flex; gap: 6px; }
+    .view-btn { padding: 5px 11px; border: 1px solid var(--border); border-radius: 7px; background: transparent; color: var(--text-body); font: 500 12px/1.5 'IBM Plex Sans Thai', sans-serif; cursor: pointer; }
+    .view-btn:hover { border-color: var(--accent); color: var(--accent-deep); }
+
+    /* read-only house details */
+    #houseView { width: min(460px, calc(100% - 32px)); max-height: 88dvh; margin: auto; padding: 0; border: 0; border-radius: 16px; background: #fff; color: var(--text); }
+    #houseView::backdrop { background: rgba(30,24,20,.5); }
+    #houseView h2 { font-size: 19px; font-weight: 500; line-height: 1.4; }
+    .hv-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 14px; padding: 18px 14px 12px 22px; }
+    .hv-head p { color: var(--text-soft); font-size: 15px; }
+    .hv-close { width: 40px; height: 40px; flex: none; border: 0; border-radius: 10px; background: transparent; color: var(--text-soft); font-size: 20px; cursor: pointer; }
+    .hv-close:hover { background: var(--bg-soft); }
+    .hv-list { padding: 0 22px; }
+    .hv-list > div { display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 12px; padding: 10px 0; border-top: 1px solid var(--border-soft); font-size: 14.5px; }
+    .hv-list dt { color: var(--text-soft); }
+    .hv-list dd { margin: 0; overflow-wrap: anywhere; }
+    .hv-list .chip { font-size: 13px; }
+    .hv-foot { display: flex; justify-content: flex-end; padding: 14px 22px 20px; }
 
     /* car quota badge */
     .quota-badge { display: inline-flex; min-width: 24px; justify-content: center; font-weight: 700; font-size: 12px; color: var(--accent-deep); background: var(--accent-pale); border-radius: 7px; padding: 2px 8px; }
@@ -1746,7 +1767,7 @@
           <th class="c-resident">ผู้พักอาศัย</th>
           <th class="c-phone">เบอร์โทรศัพท์</th>
           <th class="c-mail">อีเมล</th>
-          <th class="c-cars">รถยนต์ / 🏍 มอเตอร์ไซค์</th>
+          <th class="c-cars">รถยนต์</th>
           <th class="c-quota" title="โควต้ารถยนต์">โควต้า</th>
           <th class="c-upd">อัปเดต</th>
         </tr>
@@ -2229,6 +2250,15 @@
   </div>
 
 </div>
+
+<dialog id="houseView" aria-labelledby="houseViewTitle" onclick="if(event.target===this)this.close()">
+  <div class="hv-head">
+    <div><h2 id="houseViewTitle"></h2><p id="houseViewName"></p></div>
+    <button type="button" class="hv-close" aria-label="ปิด" onclick="this.closest('dialog').close()">×</button>
+  </div>
+  <dl class="hv-list" id="houseViewList"></dl>
+  <div class="hv-foot"><button type="button" class="primary-btn" onclick="editFromHouseView()">แก้ไขข้อมูล</button></div>
+</dialog>
 
 <div class="modal-overlay" id="editModal">
   <div class="modal">
@@ -4973,19 +5003,18 @@
     document.getElementById('recordCount').textContent = `${data.length} รายการ`;
     document.getElementById('adminBody').innerHTML = data.map((r, i) => {
       const cars  = normalizePlateArray(r.cars);
-      const motos = normalizePlateArray(r.motorcycles);
       const lpr = lprStatus(r);
       const lprDot = lpr ? `<span class="lpr-dot ${lpr.state}" title="${escHtml(lpr.title)}"></span>` : '';
-      const plates = [
-        ...cars.map(p => `<span class="chip car">${escHtml(p)}</span>`),
-        ...motos.map(p => `<span class="chip moto" title="มอเตอร์ไซค์">🏍 ${escHtml(p)}</span>`)
-      ].join('');
+      const plates = cars.map(p => `<span class="chip car">${escHtml(p)}</span>`).join('');
       const vehicleCell = plates
-        ? `<div class="cars-cell">${cars.length ? lprDot : ''}<div class="veh">${plates}</div></div>`
+        ? `<div class="cars-cell">${lprDot}<div class="veh">${plates}</div></div>`
         : '<span class="no-val">—</span>';
       return `<tr>
         <td class="c-idx">${i + 1}</td>
-        <td class="c-act"><button class="edit-btn" onclick="openEditModal(${allData.indexOf(r)})">Edit</button></td>
+        <td class="c-act"><div class="row-actions">
+          <button type="button" class="view-btn" aria-label="ดูข้อมูลบ้าน ${escHtml(r.house_no || '')}" onclick="openHouseView(${allData.indexOf(r)})">ดู</button>
+          <button type="button" class="edit-btn" aria-label="แก้ไขบ้าน ${escHtml(r.house_no || '')}" onclick="openEditModal(${allData.indexOf(r)})">แก้ไข</button>
+        </div></td>
         <td class="c-house">${showVal(r.house_no)}</td>
         <td class="c-resident">
           <div class="r-name" title="${escHtml(r.name || '')}">${showVal(shortenCompanyName(r.name))}</div>
@@ -5042,6 +5071,35 @@
         </article>`;
       }).join('') : '<div class="resident-card" style="text-align:center;color:var(--text-muted);">ไม่พบข้อมูลลูกบ้าน</div>';
     }
+  }
+
+  // ── Read-only house details (motorcycles live here, not in the table) ─────
+  let viewingIndex = -1;
+  function openHouseView(index) {
+    const r = allData[index];
+    if (!r) return;
+    viewingIndex = index;
+    const none = '<span class="no-val">—</span>';
+    const chips = (list, type) => list.length
+      ? `<div class="veh">${list.map(p => `<span class="chip ${type}">${escHtml(p)}</span>`).join('')}</div>` : none;
+    const lpr = lprStatus(r);
+    const quota = getCarQuota(r.house_no, r.car_quota ?? r.carQuota);
+    document.getElementById('houseViewTitle').textContent = `บ้าน ${r.house_no || '—'}`;
+    document.getElementById('houseViewName').textContent = r.name || '';
+    document.getElementById('houseViewList').innerHTML = [
+      ['โทรศัพท์', r.phone ? escHtml(formatPhone(r.phone)) : none],
+      ['อีเมล', showVal(r.email)],
+      ['รถยนต์', chips(normalizePlateArray(r.cars), 'car')],
+      ['มอเตอร์ไซค์', chips(normalizePlateArray(r.motorcycles), 'moto')],
+      ['โควต้ารถยนต์', quota ? `${escHtml(String(quota))} คัน` : none],
+      ['สถานะ LPR', lpr ? escHtml(lpr.label) : none],
+      ['อัปเดต', escHtml(fmtDate(r.last_updated))]
+    ].map(([label, value]) => `<div><dt>${label}</dt><dd>${value}</dd></div>`).join('');
+    document.getElementById('houseView').showModal();
+  }
+  function editFromHouseView() {
+    document.getElementById('houseView').close();
+    openEditModal(viewingIndex);
   }
 
   function syncResidentCardExpanded(details) {
