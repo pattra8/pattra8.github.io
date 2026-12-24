@@ -15,54 +15,84 @@
     @font-face{font-family:'Gambetta';font-style:normal;font-weight:700;src:url(data:font/otf;base64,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) format('opentype');}
     :root {
       color-scheme: light;
-      --cream: #f9f3e9;
-      --paper: #fffdf9;
-      --ink: #35291f;
+      --bg: #f9f3e9;
+      --card: #fffcf6;
+      --ink: #2a2218;
       --muted: #6b5d4a;
-      --accent: #8b491f;
-      --wash: #f5e8d5;
+      --accent: #9a5c1f;
+      --pale: #f7e6cd;
+      --desk: #e9dfce;
       --line: #e6dcc7;
     }
     * { box-sizing: border-box; }
-    body { margin: 0; background: var(--cream); color: var(--ink); font: 16px/1.55 "IBM Plex Sans Thai", sans-serif; }
-    .wrap { max-width: 920px; margin: auto; padding-inline: clamp(16px, 5vw, 40px); }
-    .site-header { position: sticky; top: 0; z-index: 100; }
+    [hidden] { display: none !important; }
+    body { display: flex; flex-direction: column; height: 100vh; height: 100dvh; margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.5 "IBM Plex Sans Thai", sans-serif; }
+    .site-header { flex: none; position: relative; z-index: 100; }
     .header-actions { display: flex; align-items: center; gap: 10px; }
-    a { color: var(--accent); text-decoration: none; }
-    a:hover { text-decoration: underline; }
-    main { padding-block: clamp(26px, 5vw, 54px) 64px; }
-    .page-heading { margin-bottom: 26px; }
-    h1 { margin: 0; font-size: clamp(1.65rem, 4vw, 2.4rem); line-height: 1.25; }
-    .page-heading p { margin: 6px 0 0; color: var(--muted); }
-    .group { overflow: hidden; margin-block: 0 18px; border: 1px solid var(--line); border-radius: 16px; background: var(--paper); }
-    h2 { margin: 0; padding: 14px 20px; background: #f3e8d6; font-size: 1rem; font-weight: 600; }
-    ul { margin: 0; padding: 0; list-style: none; }
-    li { display: grid; grid-template-columns: 42px minmax(0, 1fr) auto; align-items: center; gap: 13px; padding: 14px 20px; border-top: 1px solid var(--line); }
-    li:is(:hover, :focus-within) { background: #fbf5eb; }
-    .file-icon, .file-action { display: grid; place-items: center; border-radius: 9px; }
-    .file-icon { width: 42px; height: 42px; background: var(--wash); color: var(--accent); }
-    .title { font-weight: 600; overflow-wrap: anywhere; }
-    .format { display: block; margin-top: 2px; color: var(--muted); font-size: .75rem; font-weight: 500; letter-spacing: .04em; }
-    .actions { display: flex; gap: 3px; }
-    button { color: var(--accent); font: inherit; cursor: pointer; }
-    .file-action { width: 44px; height: 44px; border: 1px solid transparent; background: transparent; }
-    .file-action:hover { background: var(--wash); border-color: var(--line); }
+    main { flex: 1; min-height: 0; display: grid; grid-template-columns: 340px minmax(0, 1fr); }
+    button { color: inherit; font: inherit; cursor: pointer; }
+    button:disabled { opacity: .5; cursor: default; }
     :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-    button:disabled { opacity: .55; cursor: wait; }
-    svg { width: 19px; height: 19px; }
-    #status { color: var(--muted); }
-    #status:empty { margin: 0; }
-    dialog { width: min(940px, calc(100% - 24px)); max-height: 92dvh; padding: 0; border: 1px solid var(--line); border-radius: 14px; background: var(--paper); color: var(--ink); }
-    dialog::backdrop { background: #35291fb3; }
-    .preview-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 16px; border-bottom: 1px solid var(--line); }
-    .preview-bar strong { overflow-wrap: anywhere; }
-    #preview-body { height: min(72dvh, 780px); background: var(--cream); }
-    #preview-body iframe, #preview-body img { display: block; width: 100%; height: 100%; border: 0; object-fit: contain; }
-    @media (max-width: 520px) {
-      h2 { padding-inline: 12px; }
-      li { grid-template-columns: 32px minmax(0, 1fr) auto; padding: 12px 8px 12px 12px; gap: 8px; }
-      .file-icon { width: 32px; height: 36px; }
-      .actions { gap: 0; }
+
+    /* List */
+    .library { overflow-y: auto; padding: 24px 14px 32px; border-right: 1px solid var(--line); background: var(--card); }
+    h1 { margin: 0 10px; font-size: 1.5rem; font-weight: 700; line-height: 1.35; }
+    #status { margin: 14px 10px; color: var(--muted); }
+    #status:empty { display: none; }
+    h2 { margin: 22px 10px 6px; color: var(--muted); font-size: .9rem; font-weight: 500; }
+    .library ul { display: grid; gap: 2px; margin: 0; padding: 0; list-style: none; }
+    .doc { display: flex; align-items: center; gap: 13px; width: 100%; min-height: 64px; padding: 8px 10px; border: 0; border-radius: 12px; background: transparent; font-weight: 500; line-height: 1.45; text-align: left; }
+    .doc:hover { background: #f3ecdd; }
+    .doc[aria-current] { background: var(--pale); font-weight: 600; }
+    .chip { display: grid; place-items: center; flex: none; width: 42px; height: 48px; border-radius: 7px; background: var(--kind, #6b5d4a); color: #fff; font-size: .75rem; font-weight: 700; }
+
+    /* Reader */
+    .reader { display: flex; flex-direction: column; min-width: 0; min-height: 0; background: var(--desk); }
+    .reader-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; flex: none; padding: 12px 18px; }
+    .reader-title { flex: 1 1 200px; min-width: 0; margin: 0; font-size: 1.05rem; font-weight: 600; line-height: 1.4; overflow-wrap: anywhere; }
+    .tools { display: flex; align-items: center; gap: 8px; }
+    .btn { min-height: 44px; padding: 8px 16px; border: 1px solid #cdb893; border-radius: 10px; background: var(--card); font-weight: 600; white-space: nowrap; }
+    .btn:hover { border-color: var(--accent); }
+    .btn.primary { border-color: var(--accent); background: var(--accent); color: #fff; }
+    .btn.primary:hover { background: #7f4a16; }
+    .zoom { display: flex; align-items: center; }
+    .zoom button { width: 44px; height: 44px; border: 0; border-radius: 10px; background: transparent; font-size: 1.4rem; line-height: 1; }
+    .zoom button:hover:enabled { background: #dccfb8; }
+    .zoom output { min-width: 3.2em; text-align: center; font-size: .9rem; font-variant-numeric: tabular-nums; }
+    .back { display: none; }
+    .stage { position: relative; flex: 1; min-height: 0; overflow: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; padding: 4px 18px 28px; }
+    .pages { width: calc(min(100%, var(--page-max, 860px)) * var(--zoom, 1)); margin: 0 auto; }
+    .page { margin: 0 0 14px; background: #fff; box-shadow: 0 2px 12px rgb(80 50 20 / .15); }
+    .page canvas, .pages > img { display: block; width: 100%; height: auto; }
+    .page canvas { height: 100%; }
+    .pages > iframe { display: block; width: 100%; height: 75vh; border: 0; background: #fff; }
+    .page-count { position: absolute; right: 18px; bottom: 16px; padding: 5px 12px; border-radius: 9px; background: rgb(42 34 24 / .82); color: #fff; font-size: .875rem; font-variant-numeric: tabular-nums; pointer-events: none; }
+    .reader { position: relative; }
+    .message { max-width: 380px; margin: 14vh auto 0; text-align: center; }
+    .message p { margin: 0 0 16px; }
+
+    /* Full-window reading */
+    .reader.full { position: fixed; inset: 0; z-index: 1000; --page-max: 1100px; }
+    .reader.full .reader-bar { padding: max(8px, env(safe-area-inset-top)) 18px 8px; border-bottom: 1px solid #d5c7ae; }
+    .reader.full .stage { padding-top: 16px; }
+
+    @media (max-width: 760px) {
+      main { display: block; height: 100%; }
+      .library, .reader { height: 100%; }
+      .library { padding: 20px 8px 28px; border: 0; }
+      .reader { display: none; }
+      main.reading .library { display: none; }
+      main.reading .reader { display: flex; }
+      .back { display: block; min-height: 40px; margin: 0; padding: 0; border: 0; background: none; color: var(--accent); font-weight: 600; }
+      .reader-bar { padding: 6px 14px 10px; gap: 4px 10px; }
+      .back, .reader-title { flex: 1 0 100%; text-align: left; }
+      .tools { flex: 1; }
+      .tools .btn { flex: 1; padding-inline: 10px; }
+      .stage { padding: 2px 10px 24px; }
+      .reader.full .stage { padding: 0 0 24px; }
+      .reader.full .back, .reader.full .reader-title, .reader.full #download { display: none; }
+      .reader.full .reader-bar { padding-inline: 10px; }
+      .reader.full #full { flex: none; margin-left: auto; }
     }
   </style>
 </head>
@@ -74,27 +104,38 @@
     </a>
     <div class="header-actions"><div id="headerIdentity"></div></div>
   </header>
-  <main class="wrap">
-    <header class="page-heading">
+  <main id="main">
+    <nav class="library" id="library" aria-label="รายการเอกสาร">
       <h1>คลังเอกสารนิติบุคคล</h1>
-      <p>นิติบุคคลหมู่บ้านจัดสรรภัทราวิลล่า 8</p>
-    </header>
-    <p id="status" role="status">กำลังตรวจสอบสิทธิ์…</p>
-    <div id="documents" hidden></div>
-    <noscript>กรุณาเปิด JavaScript เพื่อเข้าสู่ระบบและดาวน์โหลดเอกสาร</noscript>
+      <p id="status" role="status">กำลังตรวจสอบสิทธิ์…</p>
+      <div id="documents"></div>
+      <noscript>กรุณาเปิด JavaScript เพื่อเข้าสู่ระบบและอ่านเอกสาร</noscript>
+    </nav>
+    <section class="reader" id="reader" aria-label="อ่านเอกสาร">
+      <div class="reader-bar" id="readerBar" hidden>
+        <button type="button" class="back" id="back">‹ เอกสารทั้งหมด</button>
+        <h2 class="reader-title" id="readerTitle" style="color:inherit"></h2>
+        <div class="zoom" id="zoomTools" hidden>
+          <button type="button" id="zoomOut" aria-label="ย่อ">−</button>
+          <output id="zoomValue" aria-live="polite">100%</output>
+          <button type="button" id="zoomIn" aria-label="ขยาย">+</button>
+        </div>
+        <div class="tools">
+          <button type="button" class="btn" id="full" aria-pressed="false">อ่านเต็มจอ</button>
+          <button type="button" class="btn primary" id="download">ดาวน์โหลด</button>
+        </div>
+      </div>
+      <div class="stage" id="stage" tabindex="0" aria-label="เนื้อหาเอกสาร"></div>
+      <div class="page-count" id="pageCount" hidden></div>
+    </section>
   </main>
-  <dialog id="preview" aria-labelledby="preview-title">
-    <div class="preview-bar">
-      <strong id="preview-title"></strong>
-      <div class="actions" id="preview-actions"></div>
-    </div>
-    <div id="preview-body"></div>
-  </dialog>
   <script>
     window.addEventListener('DOMContentLoaded', async () => {
       const api = 'https://asia-southeast1-pattra8-54c3f.cloudfunctions.net/chairDocuments';
-      const status = document.getElementById('status');
-      const documents = document.getElementById('documents');
+      const $ = id => document.getElementById(id);
+      const main = $('main'), library = $('library'), status = $('status');
+      const reader = $('reader'), stage = $('stage'), fullButton = $('full'), downloadButton = $('download');
+      const phone = matchMedia('(max-width: 760px)');
       const auth = window.PattraAuth;
       if (!auth) {
         status.textContent = 'โหลดระบบเข้าสู่ระบบไม่สำเร็จ กรุณาโหลดหน้าใหม่';
@@ -104,9 +145,10 @@
         onLogin: () => auth.gotoLogin('/documents/'),
         onLogout: () => location.assign('/')
       });
-      const element = (tag, text) => {
+      const element = (tag, text = '', className = '') => {
         const node = document.createElement(tag);
         node.textContent = text;
+        if (className) node.className = className;
         return node;
       };
 
@@ -127,60 +169,6 @@
         return response;
       }
 
-      const icons = {
-        file: '<path d="M6 3h8l4 4v14H6z M14 3v5h4 M9 12h6 M9 16h6"/>',
-        view: '<path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6z"/><circle cx="12" cy="12" r="2.5"/>',
-        download: '<path d="M12 3v12m-4-4 4 4 4-4M5 16v4h14v-4"/>',
-        close: '<path d="m6 6 12 12M18 6 6 18"/>'
-      };
-      const icon = (name) => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + icons[name] + '</svg>';
-      const preview = document.getElementById('preview');
-      const previewBody = document.getElementById('preview-body');
-      const previewActions = document.getElementById('preview-actions');
-      let previewUrl;
-
-      function action(name, label, handler) {
-        const button = element('button', '');
-        button.type = 'button';
-        button.className = 'file-action';
-        button.title = label;
-        button.setAttribute('aria-label', label);
-        button.innerHTML = icon(name);
-        button.addEventListener('click', handler);
-        return button;
-      }
-
-      function download(url, filename) {
-        const link = element('a', '');
-        link.href = url;
-        link.download = filename;
-        document.body.append(link);
-        link.click();
-        link.remove();
-      }
-
-      preview.addEventListener('close', () => {
-        previewBody.replaceChildren();
-        if (previewUrl) URL.revokeObjectURL(previewUrl);
-        previewUrl = null;
-      });
-
-      function openPreview(url, title, filename, format) {
-        if (previewUrl) URL.revokeObjectURL(previewUrl);
-        previewUrl = url;
-        document.getElementById('preview-title').textContent = title;
-        const media = element(format === 'JPG' ? 'img' : 'iframe', '');
-        media.src = url;
-        if (format === 'JPG') media.alt = title;
-        else media.title = title;
-        previewBody.replaceChildren(media);
-        previewActions.replaceChildren(
-          action('download', 'ดาวน์โหลด ' + title, () => download(url, filename)),
-          action('close', 'ปิดตัวอย่าง', () => preview.close())
-        );
-        preview.showModal();
-      }
-
       const documentTitles = {
         'registration.pdf': 'หนังสือจัดตั้งนิติบุคคลหมู่บ้าน',
         'bylaws.pdf': 'ข้อบังคับนิติบุคคล',
@@ -188,63 +176,303 @@
         'meeting-notice.docx': 'หนังสือเชิญประชุม ประจำปี 2568',
         'meeting-minutes.docx': 'รายงานการประชุม ประจำปี 2568'
       };
+      const kinds = {PDF: ['PDF', '#b23a2b'], JPG: ['JPG', '#3f6431'], DOCX: ['Word', '#2c5a94']};
+      const titleOf = file => documentTitles[file.id] || file.title;
 
-      function showDocument(list, file) {
-        const title = documentTitles[file.id] || file.title;
-        const filename = title + '.' + file.format.toLowerCase();
-        const row = element('li', '');
-        const glyph = element('span', '');
-        glyph.className = 'file-icon';
-        glyph.innerHTML = icon('file');
-        const label = element('span', title);
-        label.className = 'title';
-        const format = element('small', file.format);
-        format.className = 'format';
-        label.append(format);
-        const actions = element('div', '');
-        actions.className = 'actions';
-
-        async function fetchFile(event, view) {
-          const button = event.currentTarget;
-          button.disabled = true;
-          status.textContent = 'กำลังโหลด ' + title + '…';
-          try {
-            const response = await request({documentId: file.id});
-            const url = URL.createObjectURL(await response.blob());
-            if (view) openPreview(url, title, filename, file.format);
-            else {
-              download(url, filename);
-              setTimeout(() => URL.revokeObjectURL(url), 30000);
-            }
-            status.textContent = '';
-          } catch (error) {
-            status.textContent = error.message;
-          } finally {
-            button.disabled = false;
-          }
+      // Files stay in memory for this visit, so switching back is instant.
+      const blobs = new Map();
+      function loadBlob(file) {
+        if (!blobs.has(file.id)) {
+          const pending = request({documentId: file.id}).then(response => response.blob());
+          pending.catch(() => blobs.delete(file.id));
+          blobs.set(file.id, pending);
         }
-
-        if (file.format === 'PDF' || file.format === 'JPG') {
-          actions.append(action('view', 'ดูตัวอย่าง ' + title, event => fetchFile(event, true)));
-        }
-        actions.append(action('download', 'ดาวน์โหลด ' + title, event => fetchFile(event, false)));
-        row.append(glyph, label, actions);
-        list.append(row);
+        return blobs.get(file.id);
       }
 
-      try {
-        const response = await request({});
-        const groups = await response.json();
-        for (const group of groups) {
-          const list = element('ul', '');
-          for (const file of group.files) showDocument(list, file);
-          const section = element('section', '');
-          section.className = 'group';
-          section.append(element('h2', group.title), list);
-          documents.append(section);
+      // ── PDF pages ─────────────────────────────────────────────────────
+      // Phones cannot show a PDF inside a page, so pages are drawn by pdf.js.
+      // Both scripts are pinned and hash-checked; the document never leaves the browser.
+      const PDFJS = 'https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/';
+      let pdfjsPromise;
+      function loadPdfjs() {
+        const script = async (name, integrity) => {
+          const response = await fetch(PDFJS + 'legacy/build/' + name, {integrity});
+          if (!response.ok) throw new Error('pdf.js unavailable');
+          return URL.createObjectURL(new Blob([await response.text()], {type: 'text/javascript'}));
+        };
+        pdfjsPromise ||= Promise.all([
+          script('pdf.min.mjs', 'sha384-z/XbAtvhBXJoK+yvYimnFuTCF6/2wTCDSIFD09/HtIfwFtvDKOMdAe5Z3wOChkmW'),
+          script('pdf.worker.min.mjs', 'sha384-vbNBYP03jHFPlgtK4qSXtazEmGfmpTWlSsfq9OiU20MroW/Q9TbaEXiM7PpeWg+6')
+        ]).then(async ([library, worker]) => {
+          const pdfjs = await import(library);
+          pdfjs.GlobalWorkerOptions.workerSrc = worker;
+          return pdfjs;
+        });
+        pdfjsPromise.catch(() => { pdfjsPromise = null; });
+        return pdfjsPromise;
+      }
+
+      let current = null;   // file being read
+      let cleanup = () => {};
+      let redraw = () => {};
+      let zoom = 1;
+
+      async function showPdf(blob, pages, isCurrent) {
+        const pdfjs = await loadPdfjs();
+        const pdf = await pdfjs.getDocument({
+          data: await blob.arrayBuffer(),
+          isEvalSupported: false,
+          cMapUrl: PDFJS + 'cmaps/',
+          cMapPacked: true,
+          standardFontDataUrl: PDFJS + 'standard_fonts/'
+        }).promise;
+        if (!isCurrent()) { pdf.destroy(); return; }
+        const first = (await pdf.getPage(1)).getViewport({scale: 1});
+        if (!isCurrent()) { pdf.destroy(); return; }
+        const visible = new Set();
+        const sheets = Array.from({length: pdf.numPages}, (_, index) => {
+          const node = element('div', '', 'page');
+          node.style.aspectRatio = first.width + ' / ' + first.height;
+          return {number: index + 1, node, width: 0, task: null};
+        });
+        const byNode = new Map(sheets.map(sheet => [sheet.node, sheet]));
+
+        async function draw(sheet) {
+          const cssWidth = sheet.node.clientWidth;
+          if (!cssWidth || sheet.width === cssWidth) return;
+          sheet.width = cssWidth;
+          sheet.task?.cancel();
+          try {
+            const page = await pdf.getPage(sheet.number);
+            if (sheet.width !== cssWidth) return;
+            const base = page.getViewport({scale: 1});
+            sheet.node.style.aspectRatio = base.width + ' / ' + base.height;
+            const pixels = Math.min(cssWidth * Math.min(devicePixelRatio || 1, 2.5), 2600);
+            const viewport = page.getViewport({scale: pixels / base.width});
+            const canvas = element('canvas');
+            canvas.width = Math.round(viewport.width);
+            canvas.height = Math.round(viewport.height);
+            canvas.setAttribute('role', 'img');
+            canvas.setAttribute('aria-label', 'หน้า ' + sheet.number);
+            const task = page.render({canvasContext: canvas.getContext('2d'), viewport});
+            sheet.task = task;
+            await task.promise;
+            if (sheet.width === cssWidth) sheet.node.replaceChildren(canvas);
+          } catch (error) {
+            if (error.name !== 'RenderingCancelledException') {
+              sheet.width = 0;
+              console.error('PDF page failed', sheet.number, error);
+            }
+          }
         }
-        documents.hidden = false;
+        // Draw only the pages near the screen, and free the ones far away.
+        const observer = new IntersectionObserver(entries => {
+          for (const entry of entries) {
+            const sheet = byNode.get(entry.target);
+            if (entry.isIntersecting) {
+              visible.add(sheet);
+              draw(sheet);
+            } else {
+              visible.delete(sheet);
+              sheet.task?.cancel();
+              sheet.width = 0;
+              sheet.node.replaceChildren();
+            }
+          }
+        }, {root: stage, rootMargin: '100% 0px'});
+        const count = $('pageCount');
+        const updateCount = () => {
+          const line = stage.getBoundingClientRect().top + stage.clientHeight * .4;
+          const at = sheets.findLast(sheet => sheet.node.getBoundingClientRect().top <= line) || sheets[0];
+          count.textContent = 'หน้า ' + at.number + ' / ' + sheets.length;
+        };
+        pages.replaceChildren(...sheets.map(sheet => sheet.node));
+        sheets.forEach(sheet => observer.observe(sheet.node));
+        stage.addEventListener('scroll', updateCount, {passive: true});
+        count.hidden = false;
+        updateCount();
+        redraw = () => { visible.forEach(draw); updateCount(); };
+        cleanup = () => {
+          observer.disconnect();
+          stage.removeEventListener('scroll', updateCount);
+          count.hidden = true;
+          redraw = () => {};
+          pdf.destroy();
+        };
+      }
+
+      // ── Reader ────────────────────────────────────────────────────────
+      function message(text, buttonText, handler) {
+        const box = element('div', '', 'message');
+        box.append(element('p', text));
+        if (buttonText) {
+          const button = element('button', buttonText, 'btn primary');
+          button.type = 'button';
+          button.addEventListener('click', handler);
+          box.append(button);
+        }
+        stage.replaceChildren(box);
+      }
+
+      async function read(file) {
+        if (current === file && stage.querySelector('.pages')) return;
+        cleanup();
+        cleanup = () => {};
+        current = file;
+        const isCurrent = () => current === file;
+        document.querySelectorAll('.doc').forEach(button => {
+          if (button.dataset.id === file.id) button.setAttribute('aria-current', 'true');
+          else button.removeAttribute('aria-current');
+        });
+        $('readerBar').hidden = false;
+        $('readerTitle').textContent = titleOf(file);
+        stage.scrollTo(0, 0);
+        setZoom(1);
+        const readable = file.format === 'PDF' || file.format === 'JPG';
+        fullButton.hidden = $('zoomTools').hidden = !readable;
+        downloadButton.hidden = !readable;
+        if (!readable) {
+          message('ไฟล์ Word เปิดอ่านบนเว็บไม่ได้ ดาวน์โหลดแล้วเปิดในเครื่องได้เลย', 'ดาวน์โหลด', event => save(file, event.currentTarget));
+          return;
+        }
+        message('กำลังเปิดเอกสาร…');
+        try {
+          const blob = await loadBlob(file);
+          if (!isCurrent()) return;
+          const pages = element('div', '', 'pages');
+          const embed = tag => {
+            const url = URL.createObjectURL(blob.type ? blob : new Blob([blob], {type: 'application/pdf'}));
+            const media = element(tag);
+            media.src = url;
+            media[tag === 'img' ? 'alt' : 'title'] = titleOf(file);
+            pages.replaceChildren(media);
+            cleanup = () => URL.revokeObjectURL(url);
+          };
+          if (file.format === 'JPG') embed('img');
+          else {
+            stage.append(pages);
+            try {
+              await showPdf(blob, pages, isCurrent);
+            } catch (error) {
+              if (!isCurrent()) return;
+              console.error('PDF reader failed; using the browser viewer', error);
+              embed('iframe');
+            }
+          }
+          if (isCurrent()) {
+            stage.replaceChildren(pages);
+            redraw();
+          }
+        } catch (error) {
+          if (isCurrent()) message(error.message, 'ลองอีกครั้ง', () => { current = null; read(file); });
+        }
+      }
+
+      async function save(file, button) {
+        const label = button.textContent;
+        button.disabled = true;
+        button.textContent = 'กำลังโหลด…';
+        try {
+          const url = URL.createObjectURL(await loadBlob(file));
+          const link = element('a');
+          link.href = url;
+          link.download = titleOf(file) + '.' + file.format.toLowerCase();
+          document.body.append(link);
+          link.click();
+          link.remove();
+          setTimeout(() => URL.revokeObjectURL(url), 30000);
+        } catch (error) {
+          if (current === file) message(error.message, 'ลองอีกครั้ง', () => { current = null; read(file); });
+        } finally {
+          button.disabled = false;
+          button.textContent = label;
+        }
+      }
+      downloadButton.addEventListener('click', () => save(current, downloadButton));
+
+      const zoomSteps = [1, 1.25, 1.5, 2, 2.5, 3];
+      function setZoom(value) {
+        const ratio = value / zoom;
+        const middle = stage.scrollTop + stage.clientHeight / 2;
+        const across = stage.scrollLeft + stage.clientWidth / 2;
+        zoom = value;
+        stage.style.setProperty('--zoom', zoom);
+        $('zoomValue').textContent = Math.round(zoom * 100) + '%';
+        $('zoomOut').disabled = zoom === zoomSteps[0];
+        $('zoomIn').disabled = zoom === zoomSteps.at(-1);
+        if (ratio !== 1) stage.scrollTo(across * ratio - stage.clientWidth / 2, middle * ratio - stage.clientHeight / 2);
+        redraw();
+      }
+      $('zoomIn').addEventListener('click', () => setZoom(zoomSteps[zoomSteps.indexOf(zoom) + 1]));
+      $('zoomOut').addEventListener('click', () => setZoom(zoomSteps[zoomSteps.indexOf(zoom) - 1]));
+
+      // Fills the window everywhere; also hides the browser itself where allowed (not on iPhone).
+      function setFull(on) {
+        if (reader.classList.contains('full') === on) return;
+        const place = stage.scrollTop / stage.scrollHeight;
+        reader.classList.toggle('full', on);
+        library.inert = on;
+        document.querySelector('.site-header').inert = on;
+        fullButton.textContent = on ? 'ออกจากเต็มจอ' : 'อ่านเต็มจอ';
+        fullButton.setAttribute('aria-pressed', String(on));
+        if (on) reader.requestFullscreen?.().catch(() => {});
+        else if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+        stage.scrollTop = place * stage.scrollHeight;
+        if (on) stage.focus({preventScroll: true});
+        else fullButton.focus({preventScroll: true});
+      }
+      fullButton.addEventListener('click', () => setFull(!reader.classList.contains('full')));
+      document.addEventListener('fullscreenchange', () => {
+        if (!document.fullscreenElement) setFull(false);
+      });
+      document.addEventListener('keydown', event => {
+        if (event.key === 'Escape') setFull(false);
+      });
+
+      let resizeTimer;
+      new ResizeObserver(() => {
+        clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(() => redraw(), 120);
+      }).observe(stage);
+
+      // On phones the reader replaces the list, and the phone's Back button returns to it.
+      function choose(file) {
+        if (phone.matches && !main.classList.contains('reading')) {
+          history.pushState({reading: true}, '');
+          main.classList.add('reading');
+        }
+        read(file);
+      }
+      addEventListener('popstate', () => {
+        setFull(false);
+        main.classList.remove('reading');
+        document.querySelector('.doc[aria-current]')?.focus();
+      });
+      $('back').addEventListener('click', () => history.back());
+
+      try {
+        const groups = await (await request({})).json();
+        for (const group of groups) {
+          const list = element('ul');
+          for (const file of group.files) {
+            const [kind, color] = kinds[file.format] || [file.format, ''];
+            const button = element('button', '', 'doc');
+            button.type = 'button';
+            button.dataset.id = file.id;
+            const chip = element('span', kind, 'chip');
+            if (color) chip.style.setProperty('--kind', color);
+            button.append(chip, element('span', titleOf(file).replace(/(\d)-(\d)/g, '$1\u2060-\u2060$2')));
+            button.addEventListener('click', () => choose(file));
+            const row = element('li');
+            row.append(button);
+            list.append(row);
+          }
+          $('documents').append(element('h2', group.title), list);
+        }
         status.textContent = '';
+        const first = groups.flatMap(group => group.files)[0];
+        if (first && !phone.matches) read(first);
       } catch (error) {
         status.textContent = error.message;
       }
