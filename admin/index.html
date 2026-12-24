@@ -774,9 +774,6 @@
 
     /* vehicle plates as wrapping chips (car = amber, motorcycle = sage) */
     .veh { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; }
-    .chip { display: inline-flex; align-items: center; font-family: 'IBM Plex Mono', monospace; font-size: 11.5px; font-weight: 500; padding: 2px 8px; border-radius: 7px; white-space: nowrap; line-height: 1.5; }
-    .chip.car  { background: #f6ead6; color: #7c4f16; border: 1px solid #ecdcbf; }
-    .chip.moto { background: #e6ede9; color: #4a6b5d; border: 1px solid #d5e2db; }
 
     /* the whole row opens the house; the number is the real button (keyboard, screen readers) */
     #adminBody tr[data-index] { cursor: pointer; }
@@ -818,6 +815,10 @@
     .hv-plate::before { content: ""; position: absolute; inset: 2px; border: 1.5px solid #17181a; border-radius: 4px; pointer-events: none; }
     .hv-plate small { font-size: 9.5px; line-height: 1.3; }
     .hv-plate.moto { min-width: 74px; height: 64px; font-size: 17px; line-height: 1.1; }
+    /* the same plate, sized for a table row */
+    .veh .hv-plate { min-width: 80px; height: auto; min-height: 30px; padding: 4px 8px; border-radius: 5px; font-size: 13px; }
+    .veh .hv-plate::before { border-width: 1px; border-radius: 3px; }
+    .veh .hv-plate small { font-size: 8.5px; }
     .hv-plates + .hv-note { margin-top: 6px; }
     @media (max-width: 430px) {
       .hv-plates { gap: 6px; }
@@ -5013,6 +5014,16 @@
     el.textContent = `${icon} LPR: ${s.label}${when}${hint}`;
   }
 
+  // Laid out like the real plate. The province is only drawn when it was typed in; it is never guessed.
+  function plateHtml(p, moto) {
+    const m = String(p).match(/^(\d{0,2}[ก-ฮ]{1,3})(\d{1,4})([ก-๙.]*)$/);
+    const prov = m && m[3] ? `<small>${escHtml(m[3])}</small>` : '';
+    const face = !m ? escHtml(p)
+      : moto ? `<span>${escHtml(m[1])}</span>${prov}<span>${m[2]}</span>`
+      : `<span>${escHtml(m[1])} ${m[2]}</span>${prov}`;
+    return `<span class="hv-plate${moto && m ? ' moto' : ''}">${face}</span>`;
+  }
+
   // ── Render residents table ────────────────────────────────────────────────
   function renderAdmin(data) {
     document.getElementById('recordCount').textContent = `${data.length} รายการ`;
@@ -5020,7 +5031,7 @@
       const cars  = normalizePlateArray(r.cars);
       const lpr = lprStatus(r);
       const lprDot = lpr ? `<span class="lpr-dot ${lpr.state}" title="${escHtml(lpr.title)}"></span>` : '';
-      const plates = cars.map(p => `<span class="chip car">${escHtml(p)}</span>`).join('');
+      const plates = cars.map(p => plateHtml(p)).join('');
       const vehicleCell = plates
         ? `<div class="cars-cell">${lprDot}<div class="veh">${plates}</div></div>`
         : '<span class="no-val">—</span>';
@@ -5074,15 +5085,6 @@
     const cars = normalizePlateArray(r.cars);
     const motos = normalizePlateArray(r.motorcycles);
     const quota = Number(getCarQuota(r.house_no, r.car_quota ?? r.carQuota)) || 0;
-    // Laid out like the real plate. The province is only drawn when it was typed in; it is never guessed.
-    const plate = (p, moto) => {
-      const m = String(p).match(/^(\d{0,2}[ก-ฮ]{1,3})(\d{1,4})([ก-๙.]*)$/);
-      const prov = m && m[3] ? `<small>${escHtml(m[3])}</small>` : '';
-      const face = !m ? escHtml(p)
-        : moto ? `<span>${escHtml(m[1])}</span>${prov}<span>${m[2]}</span>`
-        : `<span>${escHtml(m[1])} ${m[2]}</span>${prov}`;
-      return `<span class="hv-plate${moto && m ? ' moto' : ''}">${face}</span>`;
-    };
     const icon = name => `<svg class="hv-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="${HOUSE_VIEW_ICONS[name]}"/></svg>`;
     const line = (label, value) => `<div><dt>${label}</dt><dd>${value}</dd></div>`;
     const action = (name, label, href) => href
@@ -5091,7 +5093,7 @@
     // Only an over-quota house needs a note.
     const carNote = quota && cars.length > quota
       ? `<span class="hv-note over">${cars.length} คัน เกินโควต้า ${quota}</span>` : '';
-    const plates = (list, moto) => `<div class="hv-plates">${list.map(p => plate(p, moto)).join('')}</div>`;
+    const plates = (list, moto) => `<div class="hv-plates">${list.map(p => plateHtml(p, moto)).join('')}</div>`;
     document.getElementById('houseViewName').textContent = r.name || 'ยังไม่มีชื่อผู้พักอาศัย';
     document.getElementById('houseViewTitle').textContent = `บ้านเลขที่ ${r.house_no || '—'}`;
     document.getElementById('houseViewStamp').textContent = r.house_no || '—';
