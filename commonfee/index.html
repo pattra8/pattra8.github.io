@@ -37,6 +37,27 @@
 @media (max-width: 420px) {
   .common-fee-compare-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
+.common-fee-compare-tile,
+.common-fee-compare-chip {
+  display: grid;
+  place-items: center;
+  border-radius: .5rem;
+  min-height: 1.75rem;
+  padding: .25rem;
+  font-size: .75rem;
+}
+.common-fee-compare-chip { padding-inline: .625rem; }
+.common-fee-compare-tile[data-status="verified"],
+.common-fee-compare-chip[data-status="verified"] { background: #dcefe6; color: #145b45; }
+.common-fee-compare-tile[data-status="unpaid"],
+.common-fee-compare-chip[data-status="unpaid"] { background: #fbe4e7; color: #a92b45; }
+.common-fee-compare-tile[data-status="pending"],
+.common-fee-compare-chip[data-status="pending"] { background: #fff1ce; color: #804900; }
+.common-fee-compare-tile[data-status="installment"],
+.common-fee-compare-chip[data-status="installment"] { background: #eee6fa; color: #5c3186; }
+@media (min-width: 768px) {
+  .common-fee-compare-tile { min-height: 2.5rem; font-size: .875rem; }
+}
 </style>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
@@ -222,14 +243,14 @@ function rememberCommonFeeTab(key, value) {
 
 const HOUSES = Array.from({ length: 68 }, (_, i) => i + 1);
 const states = {
-    verified: { label: "นับยอดแล้ว", tone: "bg-emerald-50 text-emerald-800" },
-    pending: { label: "รอตรวจ", tone: "bg-amber-100 text-amber-900" },
-    installment: { label: "กำลังผ่อน", tone: "bg-violet-100 text-violet-900" },
-    unpaid: { label: "ไม่พบหลักฐาน", tone: "bg-rose-100 text-rose-800" },
+    verified: "นับยอดแล้ว",
+    pending: "รอตรวจ",
+    installment: "กำลังผ่อน",
+    unpaid: "ไม่พบหลักฐาน",
 };
 function ComparisonPeriod({ title, received, statuses }) {
     const counted = statuses.filter(status => status === "verified").length;
-    return z.jsxs("section", { className: "min-w-0 rounded-2xl border border-pp-border bg-white p-3 sm:p-5", children: [z.jsxs("div", { className: "flex items-start justify-between gap-2", children: [z.jsxs("div", { children: [z.jsx("h3", { className: "text-lg font-semibold text-pp-ink sm:text-2xl", children: title }), z.jsxs("p", { className: "mt-1 text-xs text-pp-muted sm:text-sm", children: [counted, "/", HOUSES.length, " \u0E2B\u0E25\u0E31\u0E07"] })] }), z.jsxs("strong", { className: "text-2xl tabular-nums text-pp-sage sm:text-4xl", children: [Math.round(counted / HOUSES.length * 100), "%"] })] }), z.jsxs("p", { className: "mt-3 flex flex-wrap items-baseline justify-between gap-1 border-b border-pp-border pb-3 text-sm text-pp-muted", children: ["\u0E22\u0E2D\u0E14\u0E23\u0E31\u0E1A", z.jsx("strong", { className: "text-lg tabular-nums text-pp-ink sm:text-2xl", children: received === null ? "—" : `฿${Math.round(received).toLocaleString("th-TH")}` })] }), z.jsx("ol", { className: "common-fee-compare-grid mt-3", "aria-label": `สถานะรายบ้าน ${title}`, children: statuses.map((status, index) => z.jsx("li", { className: `grid place-items-center rounded-lg py-1.5 text-xs font-semibold tabular-nums sm:text-sm ${states[status].tone}`, "aria-label": `บ้าน 38/${index + 1} · ${states[status].label}`, title: states[status].label, children: index + 1 }, index)) })] });
+    return z.jsxs("section", { className: "min-w-0 rounded-2xl border border-pp-border bg-white p-3 sm:p-5", children: [z.jsxs("div", { className: "flex items-start justify-between gap-2", children: [z.jsxs("div", { children: [z.jsx("h3", { className: "text-lg font-semibold text-pp-ink sm:text-2xl", children: title }), z.jsxs("p", { className: "mt-1 text-xs text-pp-muted sm:text-sm", children: [counted, "/", HOUSES.length, " \u0E2B\u0E25\u0E31\u0E07"] })] }), z.jsxs("strong", { className: "text-2xl tabular-nums text-pp-sage sm:text-4xl", children: [Math.round(counted / HOUSES.length * 100), "%"] })] }), z.jsxs("p", { className: "mt-3 flex flex-wrap items-baseline justify-between gap-1 border-b border-pp-border pb-3 text-sm text-pp-muted", children: ["\u0E22\u0E2D\u0E14\u0E23\u0E31\u0E1A", z.jsx("strong", { className: "text-lg tabular-nums text-pp-ink sm:text-2xl", children: received === null ? "—" : `฿${Math.round(received).toLocaleString("th-TH")}` })] }), z.jsx("ol", { className: "common-fee-compare-grid mt-3", "aria-label": `สถานะรายบ้าน ${title}`, children: statuses.map((status, index) => z.jsx("li", { "data-status": status, className: "common-fee-compare-tile font-semibold tabular-nums", "aria-label": `บ้าน 38/${index + 1} · ${states[status]}`, title: states[status], children: index + 1 }, index)) })] });
 }
 function CommonFeeComparison({ payments, paymentsReady }) {
     const [data, setData] = _.useState(null);
@@ -265,7 +286,7 @@ function CommonFeeComparison({ payments, paymentsReady }) {
     const missingBoth = HOUSES.filter((_, i) => early[i] === "unpaid" && middle[i] === "unpaid");
     const missingOne = HOUSES.filter((_, i) => (early[i] === "unpaid") !== (middle[i] === "unpaid"));
     const visibleStates = [...new Set([...early, ...middle])];
-    return z.jsxs("section", { className: "space-y-4", children: [z.jsxs("div", { className: "flex flex-wrap items-center justify-between gap-2", children: [z.jsx("h2", { className: "text-xl font-semibold text-pp-ink", children: "\u0E40\u0E17\u0E35\u0E22\u0E1A\u0E04\u0E48\u0E32\u0E2A\u0E48\u0E27\u0E19\u0E01\u0E25\u0E32\u0E07 2026" }), z.jsx("div", { className: "flex flex-wrap gap-2 text-xs", children: visibleStates.map(status => z.jsx("span", { className: `rounded-lg px-2 py-1 ${states[status].tone}`, children: states[status].label }, status)) })] }), z.jsxs("div", { className: "common-fee-compare-periods", children: [z.jsx(ComparisonPeriod, { title: "\u0E07\u0E27\u0E14\u0E15\u0E49\u0E19\u0E1B\u0E35", received: earlyReceived, statuses: early }), z.jsx(ComparisonPeriod, { title: "\u0E07\u0E27\u0E14\u0E01\u0E25\u0E32\u0E07\u0E1B\u0E35", received: midyear.received, statuses: middle })] }), z.jsx("div", { className: "common-fee-compare-summary rounded-2xl border border-pp-border bg-white p-4 sm:p-5", children: [
+    return z.jsxs("section", { className: "space-y-4", children: [z.jsxs("div", { className: "flex flex-wrap items-center justify-between gap-2", children: [z.jsx("h2", { className: "text-xl font-semibold text-pp-ink", children: "\u0E40\u0E17\u0E35\u0E22\u0E1A\u0E04\u0E48\u0E32\u0E2A\u0E48\u0E27\u0E19\u0E01\u0E25\u0E32\u0E07 2026" }), z.jsx("div", { className: "flex flex-wrap gap-2 text-xs", children: visibleStates.map(status => z.jsx("span", { "data-status": status, className: "common-fee-compare-chip", children: states[status] }, status)) })] }), z.jsxs("div", { className: "common-fee-compare-periods", children: [z.jsx(ComparisonPeriod, { title: "\u0E07\u0E27\u0E14\u0E15\u0E49\u0E19\u0E1B\u0E35", received: earlyReceived, statuses: early }), z.jsx(ComparisonPeriod, { title: "\u0E07\u0E27\u0E14\u0E01\u0E25\u0E32\u0E07\u0E1B\u0E35", received: midyear.received, statuses: middle })] }), z.jsx("div", { className: "common-fee-compare-summary rounded-2xl border border-pp-border bg-white p-4 sm:p-5", children: [
                     { title: "ไม่พบหลักฐานทั้ง 2 งวด", houses: missingBoth },
                     { title: "ไม่พบหลักฐาน 1 งวด", houses: missingOne },
                 ].map(({ title, houses }) => z.jsxs("div", { className: "min-w-0", children: [z.jsxs("h3", { className: "text-sm font-semibold text-rose-800", children: [title, " \u00B7 ", houses.length, " \u0E2B\u0E25\u0E31\u0E07"] }), z.jsx("p", { className: "mt-2 flex flex-wrap gap-x-2 gap-y-1 break-words text-sm font-semibold text-pp-ink", children: houses.length === 0 ? "—" : houses.map(house => z.jsxs("span", { children: ["38/", house] }, house)) })] }, title)) })] });
