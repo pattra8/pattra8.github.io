@@ -750,8 +750,6 @@
        (resident, vehicles) absorb the remaining space. */
     #adminTable { table-layout: auto; }
     #adminTable thead th[class] { font: 500 12px/1.5 'IBM Plex Sans Thai', sans-serif; letter-spacing: 0; color: var(--text-soft); }
-    #adminTable .c-idx    { width: 1%; white-space: nowrap; text-align: right; color: #b3a58a; font-size: 0.75rem; }
-    #adminTable .c-act    { width: 1%; white-space: nowrap; }
     #adminTable .c-house  { width: 1%; white-space: nowrap; font-family: 'IBM Plex Mono', monospace; font-weight: 500; }
     #adminTable .c-phone  { width: 1%; white-space: nowrap; font-family: 'IBM Plex Mono', monospace; color: var(--text-body); font-variant-numeric: tabular-nums; }
     #adminTable .c-mail   { width: 1%; white-space: nowrap; text-align: center; }
@@ -761,7 +759,6 @@
     #adminTable .c-cars     { min-width: 130px; }
     /* Narrow windows: drop the least-used columns instead of scrolling sideways. */
     @media (max-width: 1000px) {
-      #adminTable .c-idx,
       #adminTable .c-upd { display: none; }
     }
     @media (max-width: 920px) {
@@ -769,8 +766,6 @@
       #adminTable th, #adminTable td { padding-inline: 6px; }
       #adminTable .c-resident { min-width: 84px; }
       #adminTable .c-cars { min-width: 105px; }
-      .row-actions { gap: 4px; }
-      .row-actions button { padding-inline: 7px; }
       #adminTable th.c-cars { white-space: normal; }
     }
 
@@ -783,9 +778,11 @@
     .chip.car  { background: #f6ead6; color: #7c4f16; border: 1px solid #ecdcbf; }
     .chip.moto { background: #e6ede9; color: #4a6b5d; border: 1px solid #d5e2db; }
 
-    .row-actions { display: flex; gap: 6px; }
-    .view-btn { padding: 5px 11px; border: 1px solid var(--border); border-radius: 7px; background: transparent; color: var(--text-body); font: 500 12px/1.5 'IBM Plex Sans Thai', sans-serif; cursor: pointer; }
-    .view-btn:hover { border-color: var(--accent); color: var(--accent-deep); }
+    /* the whole row opens the house; the number is the real button (keyboard, screen readers) */
+    #adminBody tr[data-index] { cursor: pointer; }
+    .house-btn { padding: 6px 0; border: 0; background: none; color: var(--accent-text); font: inherit; font-size: 14px; cursor: pointer; }
+    #adminBody tr:hover .house-btn { text-decoration: underline; text-underline-offset: 3px; }
+    .house-btn:focus-visible { outline: 2px solid var(--accent-text); outline-offset: 3px; border-radius: 4px; }
 
     /* read-only house details */
     #houseView { width: min(460px, calc(100% - 32px)); max-height: 88dvh; margin: auto; padding: 0; border: 0; border-radius: 16px; background: #fff; color: var(--text); }
@@ -1524,7 +1521,6 @@
       .pending-wrap { padding: 6px 16px 24px; grid-template-columns: 1fr; }
 
       /* table: hide non-essential columns (index, updated) */
-      #adminTable .c-idx,
       #adminTable .c-upd { display: none; }
 
       /* Residents become scan-friendly cards; the desktop table remains unchanged. */
@@ -1761,9 +1757,7 @@
     <table id="adminTable">
       <thead>
         <tr>
-          <th class="c-idx">#</th>
-          <th class="c-act">จัดการ</th>
-          <th class="c-house">บ้านเลขที่</th>
+          <th class="c-house">บ้าน</th>
           <th class="c-resident">ผู้พักอาศัย</th>
           <th class="c-phone">เบอร์โทรศัพท์</th>
           <th class="c-mail">อีเมล</th>
@@ -4955,7 +4949,7 @@
       } catch(e) {
         if (!cached) {
           document.getElementById('adminBody').innerHTML =
-            `<tr><td colspan="9" style="text-align:center;color:#c00;padding:20px;">โหลดข้อมูลไม่สำเร็จ: ${e.message}</td></tr>`;
+            `<tr><td colspan="7" style="text-align:center;color:#c00;padding:20px;">โหลดข้อมูลไม่สำเร็จ: ${e.message}</td></tr>`;
           setToolbarNote('โหลดไม่สำเร็จ', 'error');
         } else {
           setToolbarNote(`⚠️ แสดงข้อมูล cache · อัปเดตล่าสุดไม่สำเร็จ`, 'error');
@@ -5001,7 +4995,7 @@
   // ── Render residents table ────────────────────────────────────────────────
   function renderAdmin(data) {
     document.getElementById('recordCount').textContent = `${data.length} รายการ`;
-    document.getElementById('adminBody').innerHTML = data.map((r, i) => {
+    document.getElementById('adminBody').innerHTML = data.map(r => {
       const cars  = normalizePlateArray(r.cars);
       const lpr = lprStatus(r);
       const lprDot = lpr ? `<span class="lpr-dot ${lpr.state}" title="${escHtml(lpr.title)}"></span>` : '';
@@ -5009,13 +5003,8 @@
       const vehicleCell = plates
         ? `<div class="cars-cell">${lprDot}<div class="veh">${plates}</div></div>`
         : '<span class="no-val">—</span>';
-      return `<tr>
-        <td class="c-idx">${i + 1}</td>
-        <td class="c-act"><div class="row-actions">
-          <button type="button" class="view-btn" aria-label="ดูข้อมูลบ้าน ${escHtml(r.house_no || '')}" onclick="openHouseView(${allData.indexOf(r)})">ดู</button>
-          <button type="button" class="edit-btn" aria-label="แก้ไขบ้าน ${escHtml(r.house_no || '')}" onclick="openEditModal(${allData.indexOf(r)})">แก้ไข</button>
-        </div></td>
-        <td class="c-house">${showVal(r.house_no)}</td>
+      return `<tr data-index="${allData.indexOf(r)}">
+        <td class="c-house"><button type="button" class="house-btn" aria-label="ดูข้อมูลบ้าน ${escHtml(r.house_no || '')}">${showVal(r.house_no)}</button></td>
         <td class="c-resident">
           <div class="r-name" title="${escHtml(r.name || '')}">${showVal(shortenCompanyName(r.name))}</div>
         </td>
@@ -5075,6 +5064,11 @@
 
   // ── Read-only house details (motorcycles live here, not in the table) ─────
   let viewingIndex = -1;
+  document.getElementById('adminBody').addEventListener('click', event => {
+    const row = event.target.closest('tr[data-index]');
+    if (!row || String(getSelection())) return; // selecting text to copy is not a click
+    openHouseView(Number(row.dataset.index));
+  });
   function openHouseView(index) {
     const r = allData[index];
     if (!r) return;
