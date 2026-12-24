@@ -538,7 +538,6 @@
         return true;
       });
     }
-    function docRaw(o){return (o&&String(o.documentNumber||'').replace(/\D/g,''))||'';}
 
     async function call(body){
       var res=await fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},cache:'no-store',body:JSON.stringify(body)});
@@ -707,7 +706,8 @@
       elEditPurposeCategory.value=r.purposeCategory||'other';
       elEditPurposeText.value=r.purposeText||'';
       elEditName.value=personName(o);
-      elEditDocNo.value=docRaw(o);
+      elEditDocNo.value='';
+      elEditDocNo.placeholder=docNo(o)?docNo(o)+' (เว้นว่าง = ใช้เลขเดิม)':'';
       elEditPlate.value=vc.plateText||'';
       elEditVehicleType.value=vehicleTypeLabel(vc.vehicleType);
       elEditOverlay.classList.add('open');
@@ -739,7 +739,7 @@
           purposeCategory:elEditPurposeCategory.value,
           purposeText:elEditPurposeText.value,
           personName:elEditName.value,
-          documentNumber:elEditDocNo.value,
+          documentNumber:elEditDocNo.value.trim()||undefined,
           plateText:elEditPlate.value,
           vehicleType:elEditVehicleType.value
         }});
