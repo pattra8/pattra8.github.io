@@ -217,17 +217,60 @@ function normalizeReviewName(name) {
     return name.trim().replace(/^(นางสาว|นาย|นาง|น\.\s*ส\.|คุณ)\s*/u, "")
         .replace(/\s+/g, "").toLowerCase();
 }
+// Album photo numbers where the written house was checked on the original slip.
+const writtenHouseEvidence = {
+    1: 54,
+    5: 39,
+    10: 15,
+    11: 27,
+    12: 33,
+    16: 51,
+    17: 44,
+    18: 19,
+    20: 8,
+    21: 26,
+    23: 41,
+    24: 45,
+    25: 21,
+    26: 17,
+    27: 53,
+    28: 12,
+    30: 35,
+    31: 49,
+    32: 36,
+    33: 9,
+    34: 3,
+    35: 46,
+    36: 5,
+    37: 6,
+    38: 18,
+    40: 22,
+    44: 31,
+    45: 13,
+    47: 42,
+    48: 38,
+    50: 30,
+    52: 11,
+    53: 20,
+    54: 25,
+    55: 55,
+    56: 29,
+    57: 40,
+    59: 56,
+    61: 52,
+    62: 10,
+    65: 57,
+    68: 14,
+};
 function reviewScreening(row) {
     if (!row.hasSlip)
         return "missing";
-    const slip = normalizeReviewName(row.slipPayerName || "");
-    const resident = normalizeReviewName(row.residentName || "");
-    const standardSlip = /^สลิปอัลบั้มต้นปี รูป \d+$/.test(row.note);
+    const photo = Number(row.note.match(/^สลิปอัลบั้มต้นปี รูป (\d+)/)?.[1]);
     return row.source === "พบสลิป" && row.commonFeeSatang === 960000 + row.houseNo &&
-        standardSlip && slip && resident && slip === resident ? "clear" : "review";
+        writtenHouseEvidence[row.houseNo] === photo ? "clear" : "review";
 }
 const reviewScreeningLabels = {
-    clear: { label: "พร้อมอนุมัติ · ชื่อตรง", style: "border-emerald-700 bg-emerald-600 text-white" },
+    clear: { label: "Pre-approved · เลขบ้านตรง", style: "border-emerald-700 bg-emerald-600 text-white" },
     review: { label: "ให้กรรมการตรวจ", style: "border-amber-300 bg-amber-200 text-amber-950" },
     missing: { label: "ยังไม่พบหลักฐาน", style: "border-pp-border bg-pp-cream text-pp-muted" },
 };
@@ -279,14 +322,14 @@ function ReviewTransaction({ row, onDecided }) {
             row.recheckDecision === "no-slip" ? "ตรวจแล้ว · ยังไม่มีสลิป" : "";
     return z.jsxs("li", { className: "space-y-3 rounded-xl border border-pp-border p-4", children: [z.jsxs("p", { children: [z.jsxs("strong", { children: ["\u0E1A\u0E49\u0E32\u0E19 38/", row.houseNo] }), row.reviewCommonFeeSatang !== undefined &&
                         z.jsxs(z.Fragment, { children: [" \u00B7 ", (row.reviewCommonFeeSatang / 100).toLocaleString("th-TH", { style: "currency", currency: "THB" })] })] }), z.jsx("p", { className: `inline-block rounded-lg border px-2.5 py-1 text-sm ${reviewScreeningLabels[screening].style}`, children: reviewScreeningLabels[screening].label }), z.jsxs("p", { className: "text-pp-muted", children: [row.source, row.note ? ` · ${row.note}` : ""] }), z.jsxs("dl", { className: "grid grid-cols-2 gap-2", children: [z.jsxs("div", { children: [z.jsx("dt", { className: "font-semibold", children: "\u0E0A\u0E37\u0E48\u0E2D\u0E1C\u0E39\u0E49\u0E42\u0E2D\u0E19\u0E08\u0E32\u0E01\u0E2A\u0E25\u0E34\u0E1B" }), z.jsx("dd", { children: row.slipPayerName || (row.hasSlip ? "อ่านชื่อไม่ชัด" : "ไม่มีสลิป") })] }), z.jsxs("div", { children: [z.jsx("dt", { className: "font-semibold", children: "\u0E0A\u0E37\u0E48\u0E2D\u0E43\u0E19\u0E17\u0E30\u0E40\u0E1A\u0E35\u0E22\u0E19" }), z.jsx("dd", { children: row.residentName || "ไม่พบชื่อในทะเบียน" })] })] }), row.slipPayerName && z.jsxs("p", { className: "text-xs text-pp-muted", children: [comparable && (matches ? "ข้อความชื่อตรงกัน · " : "ข้อความชื่อต่างกันหรืออาจถูกย่อ · "), "\u0E0A\u0E37\u0E48\u0E2D\u0E1C\u0E39\u0E49\u0E42\u0E2D\u0E19\u0E2D\u0E48\u0E32\u0E19\u0E08\u0E32\u0E01\u0E23\u0E39\u0E1B \u0E01\u0E23\u0E38\u0E13\u0E32\u0E15\u0E23\u0E27\u0E08\u0E2A\u0E25\u0E34\u0E1B\u0E01\u0E48\u0E2D\u0E19\u0E22\u0E37\u0E19\u0E22\u0E31\u0E19"] }), outcome && z.jsx("p", { className: "font-semibold", role: "status", children: outcome }), row.hasSlip && z.jsx("div", { ref: preview, className: "max-w-sm", children: nearViewport ? z.jsx(CommonFeeSlip, { houseNo: row.houseNo, onReady: () => setReady(true) }) :
-                    z.jsx("p", { className: "text-sm text-pp-muted", children: "\u0E23\u0E39\u0E1B\u0E2A\u0E25\u0E34\u0E1B" }) }), ready && !outcome && !confirmation && z.jsxs("div", { className: "flex flex-wrap gap-2", children: [z.jsx("button", { type: "button", className: "rounded-lg border border-pp-border px-3 py-2", onClick: () => setConfirmation("approve"), children: "\u0E2D\u0E19\u0E38\u0E21\u0E31\u0E15\u0E34\u0E2A\u0E25\u0E34\u0E1B" }), z.jsx("button", { type: "button", className: "rounded-lg border border-pp-border px-3 py-2", onClick: () => setConfirmation("reject"), children: "\u0E44\u0E21\u0E48\u0E23\u0E31\u0E1A\u0E2B\u0E25\u0E31\u0E01\u0E10\u0E32\u0E19" })] }), !row.hasSlip && !outcome && !confirmation &&
+                    z.jsx("p", { className: "text-sm text-pp-muted", children: "\u0E23\u0E39\u0E1B\u0E2A\u0E25\u0E34\u0E1B" }) }), screening === "review" && ready && !outcome && !confirmation && z.jsxs("div", { className: "flex flex-wrap gap-2", children: [z.jsx("button", { type: "button", className: "rounded-lg border border-pp-border px-3 py-2", onClick: () => setConfirmation("approve"), children: "\u0E2D\u0E19\u0E38\u0E21\u0E31\u0E15\u0E34\u0E2A\u0E25\u0E34\u0E1B" }), z.jsx("button", { type: "button", className: "rounded-lg border border-pp-border px-3 py-2", onClick: () => setConfirmation("reject"), children: "\u0E44\u0E21\u0E48\u0E23\u0E31\u0E1A\u0E2B\u0E25\u0E31\u0E01\u0E10\u0E32\u0E19" })] }), !row.hasSlip && !outcome && !confirmation &&
                 z.jsx("button", { type: "button", className: "rounded-lg border border-pp-border px-3 py-2", onClick: () => setConfirmation("no-slip"), children: "\u0E1A\u0E31\u0E19\u0E17\u0E36\u0E01\u0E27\u0E48\u0E32\u0E22\u0E31\u0E07\u0E44\u0E21\u0E48\u0E1E\u0E1A\u0E2A\u0E25\u0E34\u0E1B" }), confirmation && !outcome && z.jsxs("div", { className: "space-y-2", children: [z.jsx("p", { children: confirmation === "approve" ? "ยืนยันว่าเป็นสลิปของบ้านนี้สำหรับงวดต้นปี 2026" : confirmation === "reject" ? "ยืนยันว่าไม่รับหลักฐานและไม่นับยอดนี้" : "ยืนยันว่าตรวจแล้ว ยังไม่พบสลิปสำหรับบ้านนี้" }), z.jsxs("div", { className: "flex flex-wrap gap-2", children: [z.jsx("button", { type: "button", disabled: saving, className: "rounded-lg border border-pp-border px-3 py-2", onClick: save, children: saving ? "กำลังบันทึก…" : "ยืนยันผลตรวจ" }), z.jsx("button", { type: "button", disabled: saving, className: "rounded-lg border border-pp-border px-3 py-2", onClick: () => setConfirmation(null), children: "\u0E22\u0E01\u0E40\u0E25\u0E34\u0E01" })] })] }), error && z.jsx("p", { role: "alert", children: error })] });
 }
 function CommonFeeHistory() {
     const [rows, setRows] = _.useState(null);
     const [error, setError] = _.useState(false);
     const [selected, setSelected] = _.useState(null);
-    const [screeningFilter, setScreeningFilter] = _.useState("all");
+    const [screeningFilter, setScreeningFilter] = _.useState("review");
     _.useEffect(() => {
         let active = true;
         loadCommonHistory().then(data => { if (active)
