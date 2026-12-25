@@ -670,6 +670,12 @@
       font-weight: 600;
       white-space: nowrap;
     }
+    /* paid up: next half-year can be paid ahead, so an invitation, not an alarm */
+    .due-bar.ahead { background: #fef3c7; color: #78350f; border-bottom: 1px solid #fcd34d; }
+    .due-bar.ahead:hover { background: #fdecb0; }
+    .due-bar.ahead .due-icon { animation: none; }
+    .due-bar.ahead .due-title { font-size: 17px; }
+    .due-bar.ahead .due-action { background: #92400e; color: #fff; }
     @keyframes due-pulse { 50% { transform: scale(1.22); } }
     .service-card.is-due { border: 2px solid #b3261e; background: #fdeeec; }
     .service-card.is-due .service-desc { color: #b3261e; font-weight: 600; }
@@ -1526,6 +1532,15 @@
   </span>
 </a>
 
+<!-- ─── NEXT HALF-YEAR OPEN (house with nothing unpaid) ─── -->
+<a class="due-bar ahead" id="aheadBar" href="/upload-slip/" hidden>
+  <span class="due-inner">
+    <span class="due-icon" aria-hidden="true">📅</span>
+    <span class="due-text"><span class="due-title" id="aheadTitle"></span></span>
+    <span class="due-action">ชำระ</span>
+  </span>
+</a>
+
 <!-- ─── HERO ─── -->
 <section class="hero">
   <div class="hero-ornament">
@@ -2125,18 +2140,43 @@ function paintCommonFeeDue(terms, house) {
   desc.textContent = amount + ' · ' + terms.length + ' งวด';
 }
 
+// The January-June term a paid-up house can pay before it is late; it opens the
+// July before. Returns its year, or 0 when any started term is not settled.
+function commonFeeAheadYear(billings, nowMs) {
+  const year = billings[billings.length - 1].year;
+  const cards = billings.flatMap(({ year, periods }) => periods.map(card => ({ year, card })));
+  const target = cards.find(term => term.year === year && term.card.period === 'H1');
+  const settled = cards.every(term => term === target || term.card.status === 'paid' ||
+    nowMs < Date.UTC(term.year, term.card.period === 'H1' ? 0 : 6, 1) - 7 * 3600000);
+  const late = nowMs >= Date.UTC(year, 1, 1) - 7 * 3600000;
+  return settled && !late && target?.card.status === 'open' ? year : 0;
+}
+
+function paintCommonFeeAhead(year) {
+  const bar = document.getElementById('aheadBar');
+  bar.hidden = !year;
+  if (!year) return;
+  bar.href = '/upload-slip/?year=' + year;
+  document.getElementById('aheadTitle').textContent = 'ชำระงวดต้นปี ' + year + ' ได้แล้ว';
+}
+
 let commonFeeRequest = 0;
 let commonFeeHouse = 0;
 async function renderCommonFeeDue() {
   const request = ++commonFeeRequest;
   const house = Number(String(getResidentSession()?.houseNo || '').split('/').pop()) || 0;
   // Never leave one house's balance on screen for another.
-  if (house !== commonFeeHouse) { commonFeeHouse = house; paintCommonFeeDue([], house); }
+  if (house !== commonFeeHouse) {
+    commonFeeHouse = house;
+    paintCommonFeeDue([], house);
+    paintCommonFeeAhead(0);
+  }
   if (!house) return;
   try {
     const now = Date.now();
-    const thisYear = new Date(now + 7 * 3600000).getUTCFullYear();
-    const years = Array.from({ length: thisYear - 2025 }, (_, i) => 2026 + i);
+    const today = new Date(now + 7 * 3600000);
+    const lastYear = today.getUTCFullYear() + (today.getUTCMonth() < 6 ? 0 : 1);
+    const years = Array.from({ length: lastYear - 2025 }, (_, i) => 2026 + i);
     const billings = await Promise.all(years.map(async year => {
       const response = await fetch(PAY_API_URL, {
         method: 'POST',
@@ -2147,7 +2187,9 @@ async function renderCommonFeeDue() {
       if (!response.ok || !data.ok) throw new Error('HTTP ' + response.status);
       return data;
     }));
-    if (request === commonFeeRequest) paintCommonFeeDue(overdueCommonTerms(billings, now), house);
+    if (request !== commonFeeRequest) return;
+    paintCommonFeeDue(overdueCommonTerms(billings, now), house);
+    paintCommonFeeAhead(commonFeeAheadYear(billings, now));
   } catch {
     // Unknown is not overdue: a failed lookup changes nothing on screen.
   }
