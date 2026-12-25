@@ -6,6 +6,7 @@
 <title>Pattra Villa 8 — รายจ่ายนิติบุคคล</title>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&family=IBM+Plex+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/resident-badge.css">
 <script src="/assets/resident-badge.js" defer></script>
 <link rel="stylesheet" href="/assets/resident-auth.css">
@@ -94,7 +95,8 @@
   .container { max-width:1040px; margin:0 auto; padding:28px 20px 80px; }
 
   /* ── TABS ── */
-  .expense-page-title { margin:0 0 8px; font-size:22px; font-weight:500; line-height:1.5; }
+  .expense-page-title, .page-tabs, .month-card { font-family:'Sarabun','IBM Plex Sans Thai',sans-serif; }
+  .expense-page-title { margin:0 0 8px; font-size:22px; font-weight:600; line-height:1.5; }
   .page-tabs {
     display:flex; gap:2px; background:var(--surface); border:1px solid var(--border);
     border-radius:var(--r-md); padding:4px; width:fit-content; margin-bottom:28px;
@@ -160,10 +162,10 @@
   .mc-month { margin:0; font-size:16px; font-weight:500; color:var(--text-mid); line-height:1.5; }
   .mc-amount {
     text-align:left; white-space:nowrap;
-    font-family:var(--font-num); font-size:24px; font-weight:500;
+    font-size:24px; font-weight:600;
     color:var(--text-hi); line-height:1.25; font-variant-numeric:tabular-nums;
   }
-  .mc-unit { margin-left:5px; font-family:'IBM Plex Sans Thai',sans-serif; font-size:14px; font-weight:400; color:var(--text-mid); }
+  .mc-unit { margin-left:5px; font-size:14px; font-weight:400; color:var(--text-mid); }
   .month-card-add { flex-shrink:0; height:42px; padding:0 18px; border-radius:12px; font-size:14px; white-space:nowrap; }
   #pageDashboard > .section-header[hidden] { display:none; }
   #pageDashboard > .section-header .section-title { font-size:14px; font-weight:500; color:var(--text-mid); }
@@ -2241,7 +2243,7 @@ function renderMonthHero() {
   const pendingOn = activeDashboardStatus === 'pending';
   document.getElementById('monthHeroCard').innerHTML = `
     <div class="mh-summary">
-      <h2 class="mc-month">${MONTH_TH[mi]} ${yr}</h2>
+      <h2 class="mc-month">ค่าใช้จ่ายเดือน ${MONTH_TH[mi]} ${yr}</h2>
       <div class="mc-amount">${sign}${whole}<span class="mc-unit">บาท</span></div>
     </div>
     <div class="mh-nav">
