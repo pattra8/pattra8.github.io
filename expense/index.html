@@ -76,7 +76,6 @@
     font-weight:700; color:#fff; font-size:13px; flex-shrink:0;
   }
   .header-title { font-family:'Gambetta', var(--font-display); font-size:19px; font-weight:700; color:var(--text-hi); line-height:1.1; letter-spacing:.2em; white-space:nowrap; }
-  .header-sub   { font-family:'IBM Plex Sans Thai',sans-serif; font-size:10px; color:var(--text-mid); letter-spacing:.18em; text-transform:uppercase; margin-top:1px; }
   .header-right { display:flex; align-items:center; gap:10px; }
   .badge-admin  {
     font-size:11px; font-weight:600; color:var(--ok);
@@ -95,6 +94,7 @@
   .container { max-width:1040px; margin:0 auto; padding:28px 20px 80px; }
 
   /* ── TABS ── */
+  .expense-page-title { margin:0 0 8px; font-size:22px; font-weight:500; line-height:1.5; }
   .page-tabs {
     display:flex; gap:2px; background:var(--surface); border:1px solid var(--border);
     border-radius:var(--r-md); padding:4px; width:fit-content; margin-bottom:28px;
@@ -155,12 +155,11 @@
   }
   #monthHeroCard { flex:1; min-width:0; }
   .mh-summary {
-    display:flex; flex-wrap:wrap; justify-content:space-between; align-items:baseline;
-    gap:4px 12px;
+    display:grid; justify-items:start; gap:4px;
   }
   .mc-month { margin:0; font-size:16px; font-weight:500; color:var(--text-mid); line-height:1.5; }
   .mc-amount {
-    margin-left:auto; text-align:right; white-space:nowrap;
+    text-align:left; white-space:nowrap;
     font-family:var(--font-num); font-size:24px; font-weight:500;
     color:var(--text-hi); line-height:1.25; font-variant-numeric:tabular-nums;
   }
@@ -840,7 +839,6 @@
     header { height:60px; gap:8px; }
     .header-brand { min-width:0; }
     .header-title { font-size:16px; letter-spacing:.09em; }
-    .header-sub { font-size:8px; letter-spacing:.11em; white-space:nowrap; }
     .header-right { gap:6px; min-width:0; }
     .badge-admin { padding:3px 7px; font-size:10px; white-space:nowrap; }
     .page-tabs { width:100%; margin-bottom:14px; }
@@ -865,7 +863,7 @@
   }
   .project-report { --pj-ink:#2A2218; --pj-mid:#6B5D4A; --pj-rose:#A2395B; --pj-bar:#D9534F; --pj-track:#EFE4D2; max-width:1040px; margin:0 auto; color:var(--pj-ink); font-family:'IBM Plex Sans Thai',sans-serif; font-variant-numeric:tabular-nums; }
   .project-head { display:flex; align-items:center; justify-content:space-between; gap:12px; }
-  .project-head h1 { margin:0; font-size:18px; font-weight:600; line-height:1.3; }
+  .project-head h2 { margin:0; font-size:18px; font-weight:600; line-height:1.3; }
   .project-year { appearance:none; -webkit-appearance:none; width:auto; height:38px; padding:0 30px 0 14px; font:inherit; font-size:14px; font-weight:600; color:var(--pj-ink); border:0; border-radius:999px; cursor:pointer;
     background:#EFE4D2 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%232A2218' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 11px center; }
   .project-year:focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
@@ -1091,7 +1089,6 @@
      Full-width rows (date moves from a 54px gutter to a day header), bigger
      type, no kebab (tap a row → detail has แก้ไข/ลบ), 16px search (no iOS zoom). */
   @media(max-width:580px) {
-    .header-sub { font-size:10px; letter-spacing:.08em; }
     .page-tab { font-size:13.5px; min-height:44px; white-space:normal; line-height:1.25; }
     .filter-search, .month-filter-select, .status-filter-select { font-size:16px; }
     .day-block { display:block; }
@@ -1334,7 +1331,6 @@
     .page-tabs { margin-bottom:12px; padding:3px; }
     .page-tab { min-height:44px; font-size:14px; padding:6px 0; }
     .month-card { padding:12px; margin-bottom:12px; border-radius:16px; }
-    .mh-summary { column-gap:8px; }
     .mh-pending { margin-top:10px; min-height:42px; padding:8px 12px; font-size:14px; }
     #pageDashboard > .transaction-toolbar { margin-bottom:8px; }
     #pageDashboard > .transaction-toolbar .filter-search { height:44px; }
@@ -1419,7 +1415,6 @@
   <a href="/" class="header-brand" onclick="return returnToCenter(event)">
     <div>
       <div class="header-title">Pattra Villa 8</div>
-      <div class="header-sub">Management Expenses</div>
     </div>
   </a>
   <div class="header-right">
@@ -1430,6 +1425,7 @@
 
 <!-- CONTAINER -->
 <div class="container">
+  <h1 class="expense-page-title">ค่าใช้จ่าย</h1>
   <div class="page-tabs">
     <button class="page-tab active" data-page="dashboard" aria-pressed="true" onclick="showPage('dashboard')">รายเดือน</button>
     <button class="page-tab" data-page="expenses" aria-pressed="false" onclick="showPage('expenses', true)">ทั้งหมด</button>
@@ -2245,7 +2241,7 @@ function renderMonthHero() {
   const pendingOn = activeDashboardStatus === 'pending';
   document.getElementById('monthHeroCard').innerHTML = `
     <div class="mh-summary">
-      <h1 class="mc-month">รายจ่ายเดือน${MONTH_TH[mi]} ${yr}</h1>
+      <h2 class="mc-month">${MONTH_TH[mi]} ${yr}</h2>
       <div class="mc-amount">${sign}${whole}<span class="mc-unit">บาท</span></div>
     </div>
     <div class="mh-nav">
@@ -2538,7 +2534,7 @@ function renderProjects() {
   document.getElementById('pageProjects').innerHTML = `
     <div class="project-report">
       <div class="project-head">
-        <h1>รายจ่ายตามโปรเจค</h1>
+        <h2>รายจ่ายตามโปรเจค</h2>
         <select class="project-year" aria-label="ช่วงรายงาน" onchange="setReportYear(this.value)">
           ${[...years, 'all'].map(y => `<option value="${y}" ${y === reportYear ? 'selected' : ''}>${y === 'all' ? 'ทุกปี' : y}</option>`).join('')}
         </select>
