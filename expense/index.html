@@ -100,11 +100,11 @@
     border-radius:var(--r-md); padding:4px; width:fit-content; margin-bottom:28px;
   }
   .page-tab {
-    padding:7px 18px; border-radius:var(--r-sm); border:none;
-    background:transparent; font-family:inherit; font-size:13px;
+    min-width:100px; min-height:44px; padding:6px 12px; border-radius:var(--r-sm); border:none;
+    background:transparent; font-family:inherit; font-size:14px; text-align:center;
     color:var(--text-mid); cursor:pointer; transition:all .18s; font-weight:500;
   }
-  .page-tab.active { background:var(--accent); color:#fff; font-weight:600; }
+  .page-tab.active { background:#9a5c1f; color:#fff; }
 
   /* ── SECTION HEADER ── */
   .section-header { display:flex; align-items:center; justify-content:space-between; margin-bottom:16px; }
@@ -151,23 +151,25 @@
     display:flex; align-items:center; justify-content:space-between; gap:16px;
     background:var(--surface); border:1px solid var(--border); border-radius:16px;
     box-shadow:0 1px 2px rgba(42,34,24,.04), 0 8px 24px rgba(42,34,24,.06);
-    padding:22px 26px; margin-bottom:18px;
+    padding:12px 16px; margin-bottom:18px;
   }
-  .month-card #monthHeroCard { min-width:0; }
-  .mc-month { margin:0; font-size:19px; font-weight:500; color:var(--text-mid); line-height:1.35; }
-  .mc-month b { font-weight:600; color:var(--accent-dk); }
+  #monthHeroCard { flex:1; min-width:0; }
+  .mh-summary {
+    display:flex; flex-wrap:wrap; justify-content:space-between; align-items:baseline;
+    gap:4px 12px;
+  }
+  .mc-month { margin:0; font-size:16px; font-weight:500; color:var(--text-mid); line-height:1.5; }
   .mc-amount {
-    margin-top:6px; font-family:var(--font-num); font-size:34px; font-weight:700;
-    color:var(--text-hi); line-height:1.05; letter-spacing:-.02em; font-variant-numeric:tabular-nums;
+    margin-left:auto; text-align:right; white-space:nowrap;
+    font-family:var(--font-num); font-size:24px; font-weight:500;
+    color:var(--text-hi); line-height:1.25; font-variant-numeric:tabular-nums;
   }
-  .mc-unit { margin-left:8px; font-family:'IBM Plex Sans Thai',sans-serif; font-size:17px; font-weight:600; color:var(--text-mid); letter-spacing:0; }
+  .mc-unit { margin-left:5px; font-family:'IBM Plex Sans Thai',sans-serif; font-size:14px; font-weight:400; color:var(--text-mid); }
   .month-card-add { flex-shrink:0; height:42px; padding:0 18px; border-radius:12px; font-size:14px; white-space:nowrap; }
   #pageDashboard > .section-header[hidden] { display:none; }
   #pageDashboard > .section-header .section-title { font-size:14px; font-weight:500; color:var(--text-mid); }
   @media(max-width:620px) {
     .month-card { padding:18px; margin-bottom:12px; }
-    .mc-month { font-size:17px; }
-    .mc-amount { font-size:30px; }
     .month-card-add { display:none !important; }
   }
   .hero-chips  { display:flex; gap:6px; margin-top:9px; flex-wrap:wrap; }
@@ -1130,27 +1132,19 @@
      One focus: the month total. Month ‹ ›, pending box, type chips,
      plain day headings over white day cards, icon rows, whole-baht amounts,
      labelled FAB, and a full-height add sheet that can only scroll up/down. */
-  .page-tab .ts, .mh-arrow, .mh-sub, .mh-pending, .type-chips, .type-ico, .amt-whole, .fab-label, .mc-baht, .more-toggle, .status-slot { display:none; }
-  .mh-nav { display:contents; }
+  .mh-nav, .mh-pending, .type-chips, .type-ico, .amt-whole, .fab-label, .more-toggle, .status-slot { display:none; }
   @media(max-width:580px) {
-    .page-tab .tl { display:none; }
-    .page-tab .ts { display:inline; }
-    .page-tab { font-size:15px; white-space:nowrap; }
-
-    .month-card { display:block; padding:14px 16px 16px; border-radius:20px; }
-    .mh-nav { display:flex; align-items:center; justify-content:space-between; gap:8px; }
+    .page-tab { min-width:0; white-space:nowrap; }
+    .month-card { display:block; }
+    .mh-nav { display:flex; align-items:center; gap:8px; margin-top:6px; }
     .mh-arrow {
       display:grid; place-items:center; width:44px; height:44px; flex:none;
-      border:1px solid var(--border); border-radius:12px; background:var(--surface);
-      font-size:22px; line-height:1; color:var(--text-mid); cursor:pointer; font-family:inherit;
+      border:1px solid var(--border); border-radius:10px; background:var(--surface2);
+      font-size:20px; line-height:1; color:var(--text-mid); cursor:pointer; font-family:inherit;
     }
-    .mc-month { font-size:16px; text-align:center; }
-    .mc-month .mc-pre { display:none; }
-    .mc-month b { color:var(--text-mid); font-weight:600; }
-    .mc-amount { text-align:center; font-size:44px; margin-top:8px; letter-spacing:-.03em; }
-    .mc-baht { display:inline; font-size:24px; color:var(--text-lo); margin-right:3px; vertical-align:6px; }
-    .mc-unit { display:none; }
-    .mh-sub { display:block; text-align:center; font-size:14px; color:var(--text-mid); margin-top:4px; }
+    .mh-sub { margin-left:auto; font-size:14px; color:var(--text-lo); }
+    .mc-month { font-size:15px; }
+    .mc-amount { font-size:22px; }
     .mh-pending {
       display:flex; width:100%; align-items:center; justify-content:space-between; gap:10px;
       margin-top:12px; min-height:46px; padding:10px 14px; border:0; border-radius:12px;
@@ -1266,8 +1260,6 @@
     .container { padding:20px 18px calc(120px + env(safe-area-inset-bottom)); }
     .page-tabs { margin-bottom:18px; }
     .month-card { padding:18px 18px 20px; margin-bottom:20px; }
-    .mc-amount { margin-top:14px; }
-    .mh-sub { margin-top:8px; }
     .mh-pending { margin-top:18px; }
     #pageDashboard > .transaction-toolbar { margin-bottom:12px; }
     #pageDashboard > .type-chips { margin:0 0 18px; padding:2px 0 4px; }
@@ -1340,19 +1332,10 @@
     /* Fix1 — home: shorter header area, one continuous list */
     .container { padding:12px 14px calc(104px + env(safe-area-inset-bottom)); }
     .page-tabs { margin-bottom:12px; padding:3px; }
-    .page-tab { min-height:38px; font-size:14.5px; padding:6px 0; }
-    .month-card { padding:12px 14px 14px; margin-bottom:12px; border-radius:16px; }
-    #monthHeroCard {
-      display:grid; grid-template-columns:minmax(0,1fr) auto;
-      grid-template-areas:"nav sub" "amt amt" "pend pend"; align-items:center; row-gap:2px;
-    }
-    .mh-nav { grid-area:nav; justify-content:flex-start; gap:2px; }
-    .mh-arrow { width:34px; height:34px; border:0; background:var(--surface2); border-radius:10px; font-size:18px; }
-    .mc-month { font-size:15px; text-align:left; margin:0 6px; white-space:nowrap; }
-    .mh-sub { grid-area:sub; margin:0; font-size:13.5px; color:var(--text-lo); text-align:right; }
-    .mc-amount { grid-area:amt; text-align:left; font-size:36px; margin:6px 0 0 2px; }
-    .mc-baht { font-size:20px; vertical-align:5px; }
-    .mh-pending { grid-area:pend; margin-top:10px; min-height:42px; padding:8px 12px; font-size:14px; }
+    .page-tab { min-height:44px; font-size:14px; padding:6px 0; }
+    .month-card { padding:12px; margin-bottom:12px; border-radius:16px; }
+    .mh-summary { column-gap:8px; }
+    .mh-pending { margin-top:10px; min-height:42px; padding:8px 12px; font-size:14px; }
     #pageDashboard > .transaction-toolbar { margin-bottom:8px; }
     #pageDashboard > .transaction-toolbar .filter-search { height:44px; }
     #pageDashboard > .type-chips { margin:0 0 10px; padding:0; }
@@ -1448,9 +1431,9 @@
 <!-- CONTAINER -->
 <div class="container">
   <div class="page-tabs">
-    <button class="page-tab active" data-page="dashboard" aria-pressed="true" onclick="showPage('dashboard')"><span class="tl">รายจ่ายประจำเดือน</span><span class="ts">รายเดือน</span></button>
-    <button class="page-tab" data-page="expenses" aria-pressed="false" onclick="showPage('expenses', true)"><span class="tl">รายจ่ายทั้งหมด</span><span class="ts">ทั้งหมด</span></button>
-    <button class="page-tab" data-page="projects" aria-pressed="false" onclick="showPage('projects')"><span class="tl">รายจ่ายตามโปรเจค</span><span class="ts">โปรเจค</span></button>
+    <button class="page-tab active" data-page="dashboard" aria-pressed="true" onclick="showPage('dashboard')">รายเดือน</button>
+    <button class="page-tab" data-page="expenses" aria-pressed="false" onclick="showPage('expenses', true)">ทั้งหมด</button>
+    <button class="page-tab" data-page="projects" aria-pressed="false" onclick="showPage('projects')">ตามโปรเจค</button>
   </div>
 
   <!-- DASHBOARD -->
@@ -2261,13 +2244,15 @@ function renderMonthHero() {
   const pending = me.filter(e => e.status !== 'paid');
   const pendingOn = activeDashboardStatus === 'pending';
   document.getElementById('monthHeroCard').innerHTML = `
+    <div class="mh-summary">
+      <h1 class="mc-month">รายจ่ายเดือน${MONTH_TH[mi]} ${yr}</h1>
+      <div class="mc-amount">${sign}${whole}<span class="mc-unit">บาท</span></div>
+    </div>
     <div class="mh-nav">
       <button type="button" class="mh-arrow" onclick="stepDashMonth(-1)" aria-label="เดือนก่อนหน้า">‹</button>
-      <h1 class="mc-month"><span class="mc-pre">ค่าใช้จ่ายเดือน</span><b>${MONTH_TH[mi]}</b> ${yr}</h1>
       <button type="button" class="mh-arrow" onclick="stepDashMonth(1)" aria-label="เดือนถัดไป">›</button>
+      <div class="mh-sub">${me.length} รายการ</div>
     </div>
-    <div class="mc-amount"><span class="mc-baht">฿</span>${sign}${whole}<span class="mc-unit">บาท</span></div>
-    <div class="mh-sub">${me.length} รายการ</div>
     ${pending.length ? `<button type="button" class="mh-pending${pendingOn ? ' on' : ''}" onclick="togglePendingFilter()" aria-pressed="${pendingOn}">
       <span>⏳ รอดำเนินการ <b>${pending.length}</b> รายการ</span>
       <span class="mh-pending-r">${pendingOn ? 'ดูทั้งหมด ✕' : `${fmtWhole(sumNetExpenses(pending))} ›`}</span>
