@@ -2033,7 +2033,10 @@ async function resolveAdminAccess() {
       })
     });
     const data = await response.json().catch(() => ({}));
-    return response.ok && data.ok ? data.access : null;
+    if (response.ok && data.ok) return data.access;
+    // A server error or a rate limit says nothing about this house's rights.
+    return response.ok || response.status === 429 || response.status >= 500
+      ? undefined : null;
   } catch {
     // Network failure — signal "unknown" so the cached paint survives offline.
     return undefined;
@@ -2310,7 +2313,13 @@ function paintCachedAdminAccess() {
 async function renderAdminCards() {
   const session = getResidentSession();
   const access = await resolveAdminAccess();
-  if (access === undefined) return; // offline — keep whatever cache painted
+  // Signed out or switched house while waiting: this answer is not theirs.
+  const now = getResidentSession();
+  if (now?.houseNo !== session?.houseNo || now?.pin !== session?.pin) return;
+  if (access === undefined) { // unknown — keep what this house's cache says
+    applyAdminAccess(getCachedAdminAccess(session.houseNo));
+    return;
+  }
   applyAdminAccess(access);
   if (session?.houseNo && access) storeCachedAdminAccess(session.houseNo, access);
   else clearCachedAdminAccess();
@@ -2381,21 +2390,28 @@ function logoutResident() {
   renderCommonFeeDue();
 }
 
+// The account menu builds its own links (one carries &action=changepin), so
+// only links outside the header are rewritten.
+function serviceLinks() {
+  return [...document.querySelectorAll('a[href^="/data/"],a[href^="/vehicle/"]')]
+    .filter(a => !a.closest('#headerIdentity'));
+}
+
 function clearServiceLinks() {
-  document.querySelectorAll('a[href^="/data/"],a[href^="/vehicle/"]').forEach(a => {
+  serviceLinks().forEach(a => {
     a.href = a.getAttribute('href').split('?')[0];
   });
 }
 
 function updateServiceLinks(houseNo) {
-  document.querySelectorAll('a[href^="/data/"],a[href^="/vehicle/"]').forEach(a => {
+  serviceLinks().forEach(a => {
     const base = a.getAttribute('href').split('?')[0];
     a.href = base + '?house=' + encodeURIComponent(houseNo);
   });
 }
 
-// Everything the page has to repaint once a resident signs in, wherever the
-// sign-in happened — the shared sheet, or the fallback modal below.
+// Everything the page has to repaint after a sign-in through the fallback
+// modal below. The shared sheet repaints through resyncResidentUi().
 function afterResidentSignIn(session) {
   if (!session) return;
   renderHeaderIdentity(getResidentSession());
@@ -2411,10 +2427,9 @@ function afterResidentSignIn(session) {
 function showLoginModal() {
   if (window.PattraAuth) {
     window.PattraAuth.open({
-      onDone: function (session) {
-        afterResidentSignIn(session);
-        window.PattraAuth.returnTo();
-      }
+      // The repaint comes from PattraAuth.onChange, which also fires when the
+      // sheet was closed before the sign-in finished.
+      onDone: function () { window.PattraAuth.returnTo(); }
     });
     return;
   }
@@ -2484,6 +2499,7 @@ async function handleLoginSubmit() {
 document.addEventListener('DOMContentLoaded', () => {
   const session = getResidentSession();
   if (!mountResidentBadge()) renderHeaderIdentity(session);
+  if (window.PattraAuth) window.PattraAuth.onChange(resyncResidentUi);
   renderAdminCards();
   renderCommonFeeDue();
   if (session) updateServiceLinks(session.houseNo);
@@ -2522,6 +2538,9 @@ document.addEventListener('DOMContentLoaded', () => {
 // in again. `storage` covers the same drift across tabs.
 function resyncResidentUi() {
   const session = getResidentSession();
+  // Slips and tickets may have been handled since; count them again.
+  payCountsLoaded = false;
+  issueCountLoaded = false;
   renderHeaderIdentity(session);
   if (session) updateServiceLinks(session.houseNo); else clearServiceLinks();
   renderAdminCards();
@@ -2529,7 +2548,8 @@ function resyncResidentUi() {
 }
 window.addEventListener('pageshow', e => { if (e.persisted) resyncResidentUi(); });
 window.addEventListener('storage', e => {
-  if (e.key === RESIDENT_SESSION_KEY) resyncResidentUi();
+  // PattraAuth.onChange already reports this when that script is loaded.
+  if (e.key === RESIDENT_SESSION_KEY && !window.PattraAuth) resyncResidentUi();
 });
 </script>
 
