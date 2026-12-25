@@ -436,7 +436,7 @@
   // label names the whole span rather than just the month it starts on.
   function periodLabel(r) {
     if (r.feeType === 'common') {
-      return r.period === 'H1' ? 'ครึ่งปีแรก (ม.ค.–มิ.ย.)' : 'ครึ่งปีหลัง (ก.ค.–ธ.ค.)';
+      return r.period === 'H1' ? 'งวดต้นปี (ม.ค.–มิ.ย.)' : 'งวดปลายปี (ก.ค.–ธ.ค.)';
     }
     if (r.periods && r.periods.length > 1) {
       return monthLabel(r.periods[0]) + ' – ' + monthLabel(r.periods[r.periods.length - 1]) +
@@ -662,7 +662,7 @@
         '</div>' +
         '<div class="rc-fee">' + esc(periodLabel(r)) + '</div>' +
         // The year only earns a line when the period label lacks it: parking
-        // reads "สิงหาคม 2026" already, the common fee reads "ครึ่งปีหลัง".
+        // reads "สิงหาคม 2026" already, the common fee reads "งวดปลายปี".
         (showYear ? '<div class="rc-period">ปี ' + esc(r.year) + '</div>' : '') +
         '<div class="rc-amount-row">' +
           '<span class="rc-amount-label">จำนวนเงิน</span>' +
