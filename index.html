@@ -688,6 +688,22 @@
       font-size: 13px;
       font-weight: 600;
     }
+    /* next January-June term open for payment: amber reminder, never arrears red */
+    .service-card.is-next { border: 2px solid #d97706; background: #fffbeb; }
+    .service-card.is-next .service-icon { background: #fde68a; border-color: #f0b429; }
+    .service-card.is-next .service-desc { color: #78350f; font-weight: 600; }
+    .fee-next {
+      display: block;
+      margin-top: 6px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      background: #fde68a;
+      color: #78350f;
+      font-size: 15px;
+      line-height: 1.5;
+    }
+    .fee-next[hidden] { display: none; }
+    .fee-next strong { display: block; font-weight: 600; }
 
     a:focus-visible, button:focus-visible, .announce-row:focus-visible {
       outline: 2px solid var(--gold-text);
@@ -1568,6 +1584,7 @@
       <div class="service-title">ค่าส่วนกลางของฉัน</div>
       <p class="service-desc" id="commonFeeDesc">แนบสลิปแจ้งชำระ</p>
       <span class="due-tag" id="commonFeeTag" hidden>ค้างชำระ</span>
+      <span class="fee-next" id="commonFeeNext" hidden><strong id="commonFeeNextTitle"></strong><span id="commonFeeNextDetail"></span></span>
       <span class="service-cta" aria-hidden="true">
         <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
       </span>
@@ -2160,6 +2177,38 @@ function paintCommonFeeAhead(year) {
   document.getElementById('aheadTitle').textContent = 'ชำระงวดต้นปี ' + year + ' ได้แล้ว';
 }
 
+// The same term for the card, shown to every house that has not paid it, arrears
+// or not. Held back while a current term is open but not yet late: that is first.
+function commonFeeNextTerm(billings, nowMs) {
+  const { year, periods } = billings[billings.length - 1];
+  const card = periods.find(card => card.period === 'H1');
+  if (card?.status !== 'open' || nowMs >= Date.UTC(year, 1, 1) - 7 * 3600000) return null;
+  const currentOpen = billings.some(billing => billing.periods.some(other => {
+    const month = other.period === 'H1' ? 0 : 6;
+    return other !== card && other.status === 'open' &&
+      nowMs >= Date.UTC(billing.year, month, 1) - 7 * 3600000 &&
+      nowMs < Date.UTC(billing.year, month + 1, 1) - 7 * 3600000;
+  }));
+  return currentOpen ? null : { year, card };
+}
+
+// Runs after paintCommonFeeDue: a house in arrears keeps its red card and text.
+function paintCommonFeeNext(term) {
+  const card = document.getElementById('commonFeeCard');
+  const due = card.classList.contains('is-due');
+  document.getElementById('commonFeeNext').hidden = !term;
+  card.classList.toggle('is-next', Boolean(term) && !due);
+  card.href = '/upload-slip/' + (term && !due ? '?year=' + term.year : '');
+  if (!term) return;
+  const amount = '฿' + term.card.transferAmount.toLocaleString('th-TH',
+    { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  if (!due) document.getElementById('commonFeeDesc').textContent = 'งวดต้นปี ' + term.year + ' · ' + amount;
+  document.getElementById('commonFeeNextTitle').textContent = due
+    ? '🔔 งวดต้นปี ' + term.year + ' ชำระได้แล้ว' : '🔔 ชำระได้แล้ววันนี้';
+  document.getElementById('commonFeeNextDetail').textContent =
+    (due ? amount + ' · ' : '') + 'ชำระภายใน 31 ม.ค. ' + term.year;
+}
+
 let commonFeeRequest = 0;
 let commonFeeHouse = 0;
 async function renderCommonFeeDue() {
@@ -2170,6 +2219,7 @@ async function renderCommonFeeDue() {
     commonFeeHouse = house;
     paintCommonFeeDue([], house);
     paintCommonFeeAhead(0);
+    paintCommonFeeNext(null);
   }
   if (!house) return;
   try {
@@ -2190,6 +2240,7 @@ async function renderCommonFeeDue() {
     if (request !== commonFeeRequest) return;
     paintCommonFeeDue(overdueCommonTerms(billings, now), house);
     paintCommonFeeAhead(commonFeeAheadYear(billings, now));
+    paintCommonFeeNext(commonFeeNextTerm(billings, now));
   } catch {
     // Unknown is not overdue: a failed lookup changes nothing on screen.
   }
