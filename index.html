@@ -1827,6 +1827,18 @@
         </span>
       </a>
 
+      <a href="/stm/" class="service-card admin-only-card"
+        data-admin-card data-access-permission="admin.portal" data-access-house="38/8">
+        <div class="tag">เฉพาะประธาน</div>
+        <div class="service-icon">📊</div>
+        <div class="service-title">เงินเข้า-ออกแต่ละปี</div>
+        <p class="service-desc">สรุปบัญชีหมู่บ้านจาก Statement</p>
+        <span class="service-cta">
+          ดูสรุป
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </span>
+      </a>
+
     </div>
   </section>
 
@@ -2059,7 +2071,9 @@ function applyAdminAccess(access) {
   document.querySelectorAll('[data-admin-card]').forEach(card => {
     const permission = card.dataset.accessPermission;
     const canAccess = Boolean(
-      access?.active && access.permissions?.[permission]
+      access?.active && access.permissions?.[permission] &&
+      (!card.dataset.accessHouse ||
+        card.dataset.accessHouse === getResidentSession()?.houseNo)
     );
     card.classList.toggle('show', canAccess);
   });
