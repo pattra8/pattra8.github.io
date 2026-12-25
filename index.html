@@ -2230,7 +2230,7 @@ async function renderCommonFeeDue() {
     const today = new Date(now + 7 * 3600000);
     const lastYear = today.getUTCFullYear() + (today.getUTCMonth() < 6 ? 0 : 1);
     const years = Array.from({ length: lastYear - 2025 }, (_, i) => 2026 + i);
-    const billings = await Promise.all(years.map(async year => {
+    const answers = await Promise.all(years.map(async year => {
       const response = await fetch(PAY_API_URL, {
         method: 'POST',
         headers: {'Content-Type': 'application/json'},
@@ -2241,6 +2241,8 @@ async function renderCommonFeeDue() {
       return data;
     }));
     if (request !== commonFeeRequest) return;
+    // Terms from before 2026 still on record for a house come first, as on /upload-slip/.
+    const billings = answers.flatMap(answer => [...(answer.earlier || []), answer]);
     paintCommonFeeDue(overdueCommonTerms(billings, now), house);
     paintCommonFeeAhead(commonFeeAheadYear(billings, now));
     paintCommonFeeNext(commonFeeNextTerm(billings, now));
