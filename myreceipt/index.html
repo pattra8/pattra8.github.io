@@ -397,9 +397,9 @@
   <div class="doc-head">
     <span class="doc-title" id="docTitle">ใบเสร็จรับเงิน</span>
     <div class="doc-head-actions">
-      <button class="doc-btn" id="docPrint">
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
-        บันทึก PDF / พิมพ์
+      <button class="doc-btn" id="docPdf">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M4 20h16"/></svg>
+        <span id="docPdfLabel">ดาวน์โหลด PDF</span>
       </button>
       <button class="doc-btn doc-btn-ghost" id="docMail">
         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 6l-10 7L2 6"/></svg>
@@ -436,7 +436,8 @@
   // label names the whole span rather than just the month it starts on.
   function periodLabel(r) {
     if (r.feeType === 'common') {
-      return r.period === 'H1' ? 'งวดต้นปี (ม.ค.–มิ.ย.)' : 'งวดปลายปี (ก.ค.–ธ.ค.)';
+      var y = r.year ? ' ' + r.year : '';
+      return r.period === 'H1' ? 'งวดต้นปี' + y + ' (ม.ค.–มิ.ย.)' : 'งวดปลายปี' + y + ' (ก.ค.–ธ.ค.)';
     }
     if (r.periods && r.periods.length > 1) {
       return monthLabel(r.periods[0]) + ' – ' + monthLabel(r.periods[r.periods.length - 1]) +
@@ -651,7 +652,6 @@
       ? '<span class="em"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v16H4z" style="display:none"/><path d="M22 6l-10 7L2 6"/><rect x="2" y="4" width="20" height="16" rx="2"/></svg>ส่งอีเมลแล้ว</span>'
       : '';
     var dateStr = thaiDate(r.verifiedAt);
-    var showYear = r.year && String(periodLabel(r)).indexOf(String(r.year)) === -1;
     // The chip carries the fee type, so the title is free to be the thing a
     // resident actually looks for: which period this receipt covers.
     return '<div class="card ' + feeClass(r.feeType) + '">' +
@@ -661,9 +661,6 @@
           '<span class="badge complete"><span class="dot"></span>ชำระแล้ว</span>' +
         '</div>' +
         '<div class="rc-fee">' + esc(periodLabel(r)) + '</div>' +
-        // The year only earns a line when the period label lacks it: parking
-        // reads "สิงหาคม 2026" already, the common fee reads "งวดปลายปี".
-        (showYear ? '<div class="rc-period">ปี ' + esc(r.year) + '</div>' : '') +
         '<div class="rc-amount-row">' +
           '<span class="rc-amount-label">จำนวนเงิน</span>' +
           '<span class="rc-amount mono">฿' + money(r.amount) + '</span>' +
@@ -1096,14 +1093,50 @@
   });
 
   document.getElementById('docClose').addEventListener('click', function() { closeReceipt(); });
-  document.getElementById('docPrint').addEventListener('click', function() {
-    try {
-      elDocFrame.contentWindow.focus();
-      elDocFrame.contentWindow.print();
-    } catch (e) {
-      window.print();
-    }
-  });
+  function saveReceiptPdf() {
+    var s = getSession();
+    if (!s) { showLogin(); return; }
+    var btn = document.getElementById('docPdf');
+    var label = document.getElementById('docPdfLabel');
+    var id = CURRENT_DOC_ID;
+    btn.disabled = true;
+    label.textContent = 'กำลังสร้าง PDF…';
+    fetch(PAY_API, {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      cache: 'no-store',
+      body: JSON.stringify({action: 'myReceiptPdf', houseNo: s.houseNo, pin: s.pin, id: id})
+    }).then(function(res) {
+      if (res.status === 401) {
+        localStorage.removeItem(SESSION_KEY);
+        closeReceipt();
+        showLogin('เซสชันหมดอายุ กรุณาเข้าสู่ระบบใหม่');
+        return;
+      }
+      return res.json().then(function(data) {
+        if (!res.ok || !data.ok || !data.pdf) {
+          alert('ดาวน์โหลดไม่สำเร็จ' + (data.error ? '\n' + data.error : '') + '\nหรือกด "ส่งเข้าอีเมล" เพื่อรับไฟล์ PDF');
+          return;
+        }
+        var bytes = Uint8Array.from(atob(data.pdf), function(c) { return c.charCodeAt(0); });
+        var url = URL.createObjectURL(new Blob([bytes], {type: 'application/pdf'}));
+        var a = document.createElement('a');
+        a.href = url;
+        a.download = data.filename || 'receipt.pdf';
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        // Safari reads the file after the click returns.
+        setTimeout(function() { URL.revokeObjectURL(url); }, 60000);
+      });
+    }).catch(function() {
+      alert('เชื่อมต่อไม่สำเร็จ กรุณาลองใหม่');
+    }).then(function() {
+      btn.disabled = false;
+      label.textContent = 'ดาวน์โหลด PDF';
+    });
+  }
+  document.getElementById('docPdf').addEventListener('click', saveReceiptPdf);
   document.addEventListener('keydown', function(e) {
     if (e.key === 'Escape') {
       closeReceipt();
