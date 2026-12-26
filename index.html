@@ -841,6 +841,11 @@
       font-weight: 400;
     }
 
+    .announce-modal-body mark {
+      background: #ffe58f;
+      color: inherit;
+    }
+
     .announce-modal-attach-wrap {
       margin-top: 24px;
       padding-top: 22px;
@@ -2632,7 +2637,7 @@ window.addEventListener('storage', e => {
 // carry whole files inside the document.
 const ANNOUNCE_URL = 'https://firestore.googleapis.com/v1/projects/pattra8-54c3f' +
   '/databases/(default)/documents/announcements?orderBy=createdAt%20desc&pageSize=12' +
-  ['title', 'body', 'type', 'photos', 'dateText', 'source', 'createdAt']
+  ['title', 'body', 'bodyHtml', 'type', 'photos', 'dateText', 'source', 'createdAt']
     .map(field => '&mask.fieldPaths=' + field).join('');
 const ANNOUNCE_CACHE_KEY = 'pattra_home_announcements_v1';
 const HOME_ANNOUNCEMENTS = 5;
@@ -2789,10 +2794,12 @@ document.getElementById('announceModalClose').addEventListener('click', closeAnn
 announceModal.addEventListener('click', e => { if (e.target === announceModal) closeAnnounceModal(); });
 
 let announceOpener = null;
+let openAnnouncement = null;
 function closeAnnounceModal() {
   announceModal.classList.remove('open');
   announceOpener?.focus();
   announceOpener = null;
+  openAnnouncement = null;
   announceModalAttach.innerHTML = '';
 }
 
@@ -2847,6 +2854,38 @@ function buildAnnounceMediaForModal(photos) {
   return galleryHtml + docHtml;
 }
 
+function renderAnnouncementBody(item) {
+  if (typeof item.bodyHtml !== 'string' || !item.bodyHtml) {
+    announceModalBody.textContent = item.body || '';
+    return;
+  }
+
+  // Accept only the markup emitted by the announcement editor.
+  const template = document.createElement('template');
+  template.innerHTML = item.bodyHtml;
+  const allowed = new Set(['p', 'div', 'br', 'b', 'strong', 'i', 'em', 'mark', 'font']);
+  function appendClean(source, target) {
+    for (const node of source.childNodes) {
+      if (node.nodeType === Node.TEXT_NODE) {
+        target.append(node.data);
+        continue;
+      }
+      if (node.nodeType !== Node.ELEMENT_NODE ||
+          node.namespaceURI !== 'http://www.w3.org/1999/xhtml' ||
+          !allowed.has(node.localName)) continue;
+      const clean = document.createElement(node.localName);
+      const size = node.getAttribute('size');
+      if (node.localName === 'font' && /^[1-7]$/.test(size)) clean.setAttribute('size', size);
+      appendClean(node, clean);
+      target.append(clean);
+    }
+  }
+  const content = document.createDocumentFragment();
+  appendClean(template.content, content);
+  if (content.textContent.trim()) announceModalBody.replaceChildren(content);
+  else announceModalBody.textContent = item.body || '';
+}
+
 function openAnnounceModal(item) {
   const type = (item.type || '').toLowerCase();
   const TYPE_LABELS = { urgent: 'ด่วน', info: 'ข่าวสาร', event: 'กิจกรรม', '': 'ประกาศ' };
@@ -2855,7 +2894,8 @@ function openAnnounceModal(item) {
     <span class="announce-modal-date">${esc(formatDate(item))}</span>
   `;
   announceModalTitle.textContent = item.title || '';
-  announceModalBody.textContent = item.body || '';
+  openAnnouncement = item;
+  renderAnnouncementBody(item);
 
   const media = buildAnnounceMediaForModal(item.photos);
   announceModalAttach.innerHTML = media ? `<div class="announce-modal-attach-wrap">${media}</div>` : '';
@@ -2920,9 +2960,18 @@ async function loadAnnouncements() {
     if (!response.ok) throw new Error('HTTP ' + response.status);
     const data = await response.json();
     announcements = (data.documents || [])
-      .map(doc => plainFields(doc.fields))
+      .map(doc => ({ ...plainFields(doc.fields), id: doc.name }))
       .filter(item => item.source !== 'line_broadcast');
     renderAnnouncements();
+    if (openAnnouncement) {
+      const refreshed = announcements.find(item => openAnnouncement.id
+        ? item.id === openAnnouncement.id
+        : item.createdAt === openAnnouncement.createdAt && item.title === openAnnouncement.title);
+      if (refreshed) {
+        openAnnouncement = refreshed;
+        renderAnnouncementBody(refreshed);
+      }
+    }
     try {
       localStorage.setItem(ANNOUNCE_CACHE_KEY, JSON.stringify(announcements));
     } catch { /* quota / private mode — the cache is optional */ }
