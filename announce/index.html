@@ -67,20 +67,24 @@
     }
 
     /* ─── LATEST ANNOUNCEMENT ─── */
+    /* Two text sizes and one ink: the title, and everything else. */
     .feature {
-      padding: 34px 40px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 32px;
+      padding: 30px 36px;
       border-radius: 20px;
-      background: var(--accent-deep);
-      color: #fff;
-      box-shadow: 0 14px 30px rgb(97 62 28 / 20%);
+      background: linear-gradient(120deg, #ffe0a3, #f9c872);
+      color: #4a2c08;
+      box-shadow: 0 12px 28px rgb(180 120 30 / 20%);
     }
-    .feature .date { color: var(--accent-pale); }
-    .feature h2 { margin: 4px 0 10px; font-size: 32px; line-height: 1.45; text-wrap: balance; }
-    .feature .action { margin-top: 6px; background: #fff; color: var(--accent-deep); }
-    .feature .action:hover { background: var(--accent-pale); }
-    .feature :focus-visible { outline-color: #fff; }
-    .deadline { margin-bottom: 10px; }
-    .deadline time { font-size: 24px; font-weight: 500; color: #ffd9a0; white-space: nowrap; }
+    .feature > div { min-width: 0; }
+    .feature .date { font-size: 16px; color: inherit; }
+    .feature h2 { margin: 4px 0; font-size: 28px; line-height: 1.45; text-wrap: balance; }
+    .feature .action { flex-shrink: 0; }
+    .feature .action:hover { background: var(--accent-deep); }
+    .deadline time { font-weight: 500; white-space: nowrap; }
 
     /* ─── EARLIER ANNOUNCEMENTS ─── */
     .archive { margin-top: 32px; }
@@ -332,9 +336,9 @@
     @media (max-width: 679px) {
       .wrap { padding-top: 22px; }
       h1 { font-size: 32px; margin-bottom: 16px; }
-      .feature { padding: 22px; }
-      .feature h2 { font-size: 25px; }
-      .feature .action { display: block; width: 100%; }
+      .feature { display: block; padding: 22px; }
+      .feature h2 { font-size: 24px; }
+      .feature .action { display: block; width: 100%; margin-top: 16px; }
       .rows { grid-template-columns: minmax(0, 1fr); gap: 12px; }
       .row { grid-template-columns: minmax(0, 1fr) 88px; }
       .announce-gallery.g-count-1 .g-img, .announce-gallery.g-count-1 .g-img img { max-height: 70vh; }
@@ -811,9 +815,11 @@ function renderList() {
   const deadline = findDeadline(latest);
   list.innerHTML = `
     <article class="feature">
+      <div>
       <p class="date">${['ประกาศล่าสุด', formatDate(latest)].filter(Boolean).map(esc).join(' · ')}</p>
       <h2>${esc(latest.title)}</h2>
       ${deadline ? `<p class="deadline">ชำระภายใน <time datetime="${deadline.iso}">${deadline.text}</time></p>` : ''}
+      </div>
       <button class="action" type="button" data-id="${esc(latest.id)}">อ่านประกาศ</button>
     </article>
     ${earlier.length ? `
