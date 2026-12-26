@@ -34,7 +34,8 @@
     * { box-sizing: border-box; margin: 0; padding: 0; }
     [hidden] { display: none !important; }
     html { -webkit-text-size-adjust: 100%; }
-    html:has(dialog[open]) { overflow: hidden; }
+    /* Phones only: on a computer, hiding the scrollbar would shift the page. */
+    @media (max-width: 679px) { html:has(dialog[open]) { overflow: hidden; } }
     body {
       font: 400 16px/1.65 'IBM Plex Sans Thai', system-ui, sans-serif;
       background: var(--bg);
@@ -115,9 +116,7 @@
     .notice { padding: 40px 24px; border-radius: var(--radius); background: var(--card); color: var(--text-soft); text-align: center; }
     .notice .action { display: block; margin: 16px auto 0; }
 
-    /* ─── READING (one node: page section on desktop, bottom sheet on phones) ─── */
-    .detail { max-width: 720px; margin: 0 auto; }
-    .back { min-height: 44px; margin-bottom: 14px; border: 0; background: none; color: var(--accent-text); }
+    /* ─── READING — bottom sheet on phones, centred pop-up on wider screens ─── */
     .reader-title { font-size: 36px; line-height: 1.4; margin-bottom: 6px; }
     .reader-title:focus { outline: none; }
     .reading { margin-top: 20px; line-height: 1.75; overflow-wrap: anywhere; }
@@ -146,6 +145,12 @@
     .sheet-close-bar { position: sticky; top: 20px; z-index: 1; height: 0; text-align: right; }
     .sheet-close { width: 44px; height: 44px; border: 0; border-radius: 10px; background: var(--bg-soft); }
     .sheet .reader-title { font-size: 24px; padding-right: 56px; }
+    @media (min-width: 680px) {
+      .sheet { width: min(720px, calc(100% - 48px)); max-height: min(86dvh, 900px); margin: auto; border-radius: 20px; box-shadow: 0 24px 70px rgb(42 34 24 / 30%); }
+      .sheet-inner { padding: 32px 36px 36px; }
+      .sheet-close-bar { top: 24px; }
+      .sheet .reader-title { font-size: 28px; }
+    }
     @keyframes sheet-in { from { transform: translateY(40px); opacity: 0; } }
 
     .ann-edit-dialog {
@@ -338,23 +343,19 @@ document.addEventListener('DOMContentLoaded', () => window.PattraBadge?.mount('#
 </script>
 
 <main class="wrap">
-  <section id="listing">
+  <section>
     <h1>ประกาศหมู่บ้าน</h1>
     <div id="announceList"><p class="notice" role="status">กำลังโหลดประกาศ…</p></div>
     <a class="manage" id="manageLink" href="/admin/" hidden>จัดการประกาศ (เฉพาะกรรมการ)</a>
-  </section>
-  <section class="detail" id="detail" hidden>
-    <button class="back" id="detailBack" type="button">← ประกาศหมู่บ้าน</button>
   </section>
 </main>
 
 <dialog class="sheet" id="sheet" aria-labelledby="readerTitle">
   <div class="sheet-inner" id="sheetInner">
     <div class="sheet-close-bar"><button class="sheet-close" id="sheetClose" type="button" aria-label="ปิด">✕</button></div>
+    <article id="reader"></article>
   </div>
 </dialog>
-
-<article id="reader" hidden></article>
 
 <dialog class="ann-edit-dialog" id="annEditDialog" aria-labelledby="annEditHeading">
   <form id="annEditForm">
@@ -404,13 +405,10 @@ const app = initializeApp(firebaseConfig);
 const db = getFirestore(app);
 const apiRoot = 'https://asia-southeast1-pattra8-54c3f.cloudfunctions.net/';
 const byId = id => document.getElementById(id);
-const listing = byId('listing');
 const list = byId('announceList');
-const detail = byId('detail');
 const sheet = byId('sheet');
 const reader = byId('reader');
 const viewer = byId('viewer');
-const phone = matchMedia('(max-width: 679px)');
 
 let announcements = [];
 let loaded = false;
@@ -880,45 +878,33 @@ function syncReader() {
     shownId = null;
     if (viewer.open) viewer.close();
     if (sheet.open) sheet.close();
-    detail.hidden = true;
-    listing.hidden = false;
     window.scrollTo(0, listScroll);
     focusOpener(lastId);
     return;
   }
 
   renderReader(item);
-  const host = phone.matches ? byId('sheetInner') : detail;
-  if (shownId === id && reader.parentElement === host) return;
+  if (shownId === id && sheet.open) return;
   shownId = id;
-  reader.hidden = false;
-  host.append(reader);
-  const title = byId('readerTitle');
-  title.setAttribute('aria-level', phone.matches ? '2' : '1');
-  listing.hidden = !phone.matches;
-  detail.hidden = phone.matches;
-  if (phone.matches) {
-    if (!sheet.open) sheet.showModal();
-    sheet.scrollTop = 0;
-  } else {
-    if (sheet.open) sheet.close();
-    window.scrollTo(0, 0);
-  }
-  title.focus({ preventScroll: true });
+  if (!sheet.open) sheet.showModal();
+  sheet.scrollTop = 0;
+  byId('readerTitle').focus({ preventScroll: true });
 }
 
 window.addEventListener('popstate', () => { goingBack = false; syncReader(); });
-phone.addEventListener('change', () => { if (shownId) syncReader(); });
-byId('detailBack').addEventListener('click', closeReader);
 byId('sheetClose').addEventListener('click', closeReader);
-sheet.addEventListener('click', event => { if (event.target === sheet) closeReader(); });
+// Only a press that also began on the backdrop closes it, so selecting text
+// and letting go outside the pop-up does not.
+let pressedBackdrop = false;
+sheet.addEventListener('pointerdown', event => { pressedBackdrop = event.target === sheet; });
+sheet.addEventListener('click', event => { if (event.target === sheet && pressedBackdrop) closeReader(); });
 sheet.addEventListener('cancel', event => {
   if (event.target !== sheet) return;
   event.preventDefault();
   closeReader();
 });
 // Browsers may close a dialog without a cancellable event.
-sheet.addEventListener('close', () => { if (shownId && phone.matches && !sheet.open) closeReader(); });
+sheet.addEventListener('close', () => { if (shownId && !sheet.open) closeReader(); });
 
 reader.addEventListener('click', event => {
   const button = event.target.closest('button');
