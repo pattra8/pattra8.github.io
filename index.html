@@ -527,6 +527,25 @@
       font-family: 'IBM Plex Sans Thai', sans-serif;
     }
 
+    /* ─── CONTACT THE OFFICE — one full-width row under the resident cards ─── */
+    .resident-services > .contact-card {
+      grid-column: 1 / -1;
+      flex-direction: row;
+      align-items: center;
+      gap: 16px;
+      min-height: 0;
+      height: auto;
+      padding: 18px 22px;
+      background: var(--gold-pale);
+      scroll-margin-top: 90px;
+    }
+    .contact-card .service-icon { flex: 0 0 auto; background: var(--card); }
+    .contact-card .contact-text { flex: 1; min-width: 0; }
+    .resident-services .contact-card .service-title { margin-top: 0; }
+    .contact-card .service-desc { color: var(--taupe-mid); }
+    .contact-card .contact-arrow { flex: 0 0 auto; color: var(--gold-text); }
+    .contact-card:focus-visible { outline: 3px solid var(--gold-text); outline-offset: 3px; }
+
     /* ─── ANNOUNCEMENTS — HEADLINE LIST ─── */
     /* Constrain the announce section for better balance on wide screens */
     #announce {
@@ -1672,6 +1691,15 @@
         แจ้งทิ้งของ
         <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
       </span>
+    </a>
+
+    <a href="/report/?topic=contact" class="service-card contact-card" id="contact">
+      <div class="service-icon">💬</div>
+      <div class="contact-text">
+        <div class="service-title">ติดต่อนิติบุคคล</div>
+        <p class="service-desc">สอบถามหรือส่งเอกสาร</p>
+      </div>
+      <svg class="contact-arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
     </a>
 
   </div>
