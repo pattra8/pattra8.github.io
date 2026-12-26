@@ -6,6 +6,7 @@
   <title>ประกาศข่าวสาร · Pattra Villa 8</title>
   <link rel="stylesheet" href="/assets/resident-badge.css" />
   <script src="/assets/resident-badge.js" defer></script>
+  <script src="/assets/resident-auth.js" defer></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=Noto+Sans+Thai+Looped:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -439,6 +440,63 @@
     }
     .ann-detail .announce-body li { margin-bottom: 6px; }
     .ann-detail .announce-body { white-space: normal; }
+
+    .ann-edit-dialog {
+      width: min(640px, calc(100% - 24px));
+      max-height: calc(100dvh - 24px);
+      padding: clamp(16px, 4vw, 28px);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      background: var(--card);
+      color: var(--text);
+    }
+    .ann-edit-dialog::backdrop { background: rgb(42 34 24 / 55%); }
+    .ann-edit-dialog form { display: grid; gap: 12px; }
+    .ann-edit-dialog h2 { margin: 0; font-size: 21px; }
+    .ann-edit-dialog label { display: grid; gap: 5px; font-weight: 600; }
+    .ann-edit-dialog input, .ann-edit-content {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      background: #fff;
+      border-radius: 8px;
+      color: var(--text);
+      font: inherit;
+      font-size: 16px;
+    }
+    .ann-edit-content {
+      min-height: 150px;
+      max-height: 36dvh;
+      overflow: auto;
+      font-weight: 400;
+    }
+    .ann-rich, .ann-detail .announce-body.ann-rich {
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
+    .ann-rich mark { background: #ffe58f; color: inherit; }
+    .ann-edit-tools, .ann-edit-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .ann-edit-actions { justify-content: flex-end; }
+    .ann-edit-button {
+      min-height: 40px;
+      padding: 5px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--bg-soft);
+      color: var(--text);
+      font: inherit;
+      cursor: pointer;
+    }
+    .ann-edit-button[data-format="hiliteColor"] { background: #ffe58f; }
+    .ann-edit-button[type="submit"] { background: var(--accent-text); color: #fff; }
+    .ann-edit-button:disabled { opacity: .55; cursor: wait; }
+    .ann-edit-open { margin-top: 14px; }
+    #annEditStatus { color: var(--type-urgent); font-size: 14px; }
+    #annEditStatus:empty { display: none; }
 
     .announce-empty {
       background: var(--card);
@@ -1019,6 +1077,28 @@ document.addEventListener('DOMContentLoaded', function () {
   <div class="pagination" id="announcePagination" aria-label="Announcement pages"></div>
 </main>
 
+<dialog class="ann-edit-dialog" id="annEditDialog" aria-labelledby="annEditHeading">
+  <form id="annEditForm">
+    <h2 id="annEditHeading">แก้ไขประกาศ</h2>
+    <label>หัวข้อประกาศ <input id="annEditTitle" required maxlength="300" /></label>
+    <div id="annEditBodyLabel">เนื้อหาประกาศ</div>
+    <div class="ann-edit-tools" role="group" aria-label="จัดรูปแบบข้อความ">
+      <button class="ann-edit-button" type="button" data-format="bold" aria-label="ตัวหนา" title="ตัวหนา"><b>B</b></button>
+      <button class="ann-edit-button" type="button" data-format="italic" aria-label="ตัวเอียง" title="ตัวเอียง"><i>I</i></button>
+      <button class="ann-edit-button" type="button" data-format="fontSize" data-step="-1" aria-label="ลดขนาดตัวอักษร" title="ลดขนาดตัวอักษร">A−</button>
+      <button class="ann-edit-button" type="button" data-format="fontSize" data-step="1" aria-label="เพิ่มขนาดตัวอักษร" title="เพิ่มขนาดตัวอักษร">A+</button>
+      <button class="ann-edit-button" type="button" data-format="hiliteColor" aria-label="ไฮไลต์ข้อความ" title="ไฮไลต์ข้อความ">ไฮไลต์</button>
+    </div>
+    <div class="ann-edit-content ann-rich" id="annEditBody" contenteditable="true"
+         role="textbox" aria-multiline="true" aria-labelledby="annEditBodyLabel"></div>
+    <div id="annEditStatus" role="status"></div>
+    <div class="ann-edit-actions">
+      <button class="ann-edit-button" id="annEditCancel" type="button">ยกเลิก</button>
+      <button class="ann-edit-button" type="submit">บันทึก</button>
+    </div>
+  </form>
+</dialog>
+
 <!-- ─── LIGHTBOX (images) ─── -->
 <div class="lightbox-overlay" id="lightboxOverlay" role="dialog" aria-modal="true">
   <button class="lightbox-close" id="lightboxClose" aria-label="ปิด">✕</button>
@@ -1073,6 +1153,175 @@ let currentPage = 1;
 
 const grid = document.getElementById('announceGrid');
 const pager = document.getElementById('announcePagination');
+const apiRoot = 'https://asia-southeast1-pattra8-54c3f.cloudfunctions.net/';
+let canEdit = false;
+let openId = null;
+
+const editDialog = document.getElementById('annEditDialog');
+const editForm = document.getElementById('annEditForm');
+const editTitle = document.getElementById('annEditTitle');
+const editBody = document.getElementById('annEditBody');
+const editStatus = document.getElementById('annEditStatus');
+let editing = null;
+let initialMarkup = '';
+let savedRange = null;
+let saving = false;
+
+async function committeeRequest(endpoint, payload) {
+  const session = window.PattraAuth?.getSession();
+  if (!session) throw new Error('กรุณาเข้าสู่ระบบใหม่');
+  const response = await fetch(apiRoot + endpoint, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ ...payload, houseNo: session.houseNo, pin: session.pin })
+  });
+  if (response.status === 401 && window.PattraAuth.getSession()?.pin === session.pin &&
+      window.PattraAuth.getSession()?.houseNo === session.houseNo) {
+    window.PattraAuth.clearSession();
+  }
+  const data = await response.json().catch(() => ({}));
+  if (!response.ok || !data.ok) {
+    const message = {
+      401: 'กรุณาเข้าสู่ระบบใหม่',
+      403: 'บัญชีนี้ไม่มีสิทธิ์แก้ไขประกาศ',
+      404: 'ไม่พบประกาศนี้',
+      409: 'ประกาศถูกแก้ไขแล้ว กรุณาคัดลอกข้อความของคุณแล้วเปิดประกาศใหม่'
+    }[response.status];
+    throw new Error(message || 'ดำเนินการไม่สำเร็จ กรุณาลองอีกครั้ง');
+  }
+  return data;
+}
+
+async function refreshEditAccess() {
+  const session = window.PattraAuth?.getSession();
+  canEdit = false;
+  renderAnnouncements();
+  if (!session) return;
+  try {
+    const { access } = await committeeRequest('adminAccessMatrix', { action: 'resolve' });
+    const current = window.PattraAuth.getSession();
+    if (current?.houseNo !== session.houseNo || current?.pin !== session.pin) return;
+    canEdit = Boolean(access?.active &&
+      access.permissions?.['admin.portal'] && access.permissions?.['admin.announcements']);
+    if (canEdit) renderAnnouncements();
+  } catch {
+    // Reading announcements is public even when the access check is unavailable.
+  }
+}
+
+// Rebuild markup using only the editor's supported tags and numeric sizes.
+function cleanBodyHtml(html) {
+  const template = document.createElement('template');
+  template.innerHTML = html;
+  const allowed = new Set(['p', 'div', 'br', 'b', 'strong', 'i', 'em', 'mark']);
+  function clean(node) {
+    if (node.nodeType === Node.TEXT_NODE) return esc(node.data);
+    if (node.nodeType !== Node.ELEMENT_NODE || node.namespaceURI !== 'http://www.w3.org/1999/xhtml') return '';
+    const tag = node.localName;
+    if (['script', 'style', 'template'].includes(tag)) return '';
+    let contents = Array.from(node.childNodes, clean).join('');
+    if (node.style.backgroundColor === 'rgb(255, 229, 143)') {
+      contents = `<mark>${contents}</mark>`;
+    }
+    if (tag === 'br') return '<br>';
+    if (allowed.has(tag)) return `<${tag}>${contents}</${tag}>`;
+    const size = node.getAttribute('size');
+    if (tag === 'font' && /^[1-7]$/.test(size)) {
+      return `<font size="${size}">${contents}</font>`;
+    }
+    return contents;
+  }
+  return Array.from(template.content.childNodes, clean).join('');
+}
+
+function openEditor(item) {
+  editing = item;
+  editTitle.value = item.title || '';
+  editBody.innerHTML = item.bodyHtml
+    ? cleanBodyHtml(item.bodyHtml)
+    : esc(item.body).replace(/\r?\n/g, '<br>');
+  initialMarkup = editBody.innerHTML;
+  savedRange = null;
+  editStatus.textContent = '';
+  editDialog.showModal();
+  editTitle.focus();
+}
+
+document.addEventListener('selectionchange', () => {
+  const selection = window.getSelection();
+  if (!editDialog.open || !selection.rangeCount) return;
+  const range = selection.getRangeAt(0);
+  if (editBody.contains(range.commonAncestorContainer)) savedRange = range.cloneRange();
+});
+
+editDialog.querySelectorAll('[data-format]').forEach(button => {
+  button.addEventListener('mousedown', event => event.preventDefault());
+  button.addEventListener('click', () => {
+    const range = savedRange;
+    editBody.focus();
+    if (range && editBody.contains(range.commonAncestorContainer)) {
+      const selection = window.getSelection();
+      selection.removeAllRanges();
+      selection.addRange(range);
+    }
+    const command = button.dataset.format;
+    let value = null;
+    if (command === 'fontSize') {
+      const size = Number(document.queryCommandValue('fontSize')) || 3;
+      value = String(Math.min(7, Math.max(1, size + Number(button.dataset.step))));
+    }
+    if (command === 'hiliteColor') value = '#ffe58f';
+    document.execCommand(command, false, value);
+  });
+});
+
+editBody.addEventListener('paste', event => {
+  event.preventDefault();
+  document.execCommand('insertText', false, event.clipboardData.getData('text/plain'));
+});
+editBody.addEventListener('drop', event => event.preventDefault());
+document.getElementById('annEditCancel').addEventListener('click', () => editDialog.close());
+editDialog.addEventListener('cancel', event => { if (saving) event.preventDefault(); });
+
+editForm.addEventListener('submit', async event => {
+  event.preventDefault();
+  if (!editing || saving) return;
+  const title = editTitle.value.trim();
+  if (!title) {
+    editStatus.textContent = 'กรุณาระบุหัวข้อประกาศ';
+    editTitle.focus();
+    return;
+  }
+  const bodyChanged = editBody.innerHTML !== initialMarkup;
+  const body = bodyChanged ? editBody.innerText.trim() : (editing.body || '');
+  const bodyHtml = bodyChanged ? cleanBodyHtml(editBody.innerHTML) : (editing.bodyHtml || '');
+  if (body.length > 20000 || bodyHtml.length > 120000) {
+    editStatus.textContent = 'เนื้อหาประกาศยาวเกินกำหนด';
+    return;
+  }
+  saving = true;
+  const controls = editForm.querySelectorAll('button, input');
+  controls.forEach(control => { control.disabled = true; });
+  editBody.contentEditable = 'false';
+  editStatus.textContent = 'กำลังบันทึก…';
+  try {
+    await committeeRequest('siteContentAdmin', {
+      action: 'editAnnouncementText',
+      id: editing.id,
+      revision: editing.updatedAt?.toMillis() ?? null,
+      announcement: { title, body, bodyHtml }
+    });
+    editDialog.close();
+    const card = Array.from(grid.children).find(element => element.dataset.id === editing.id);
+    card?.querySelector('.ann-edit-open')?.focus();
+  } catch (error) {
+    editStatus.textContent = error.message;
+  } finally {
+    saving = false;
+    controls.forEach(control => { control.disabled = false; });
+    editBody.contentEditable = 'true';
+  }
+});
 
 // ── Image lightbox ──
 const lightbox = document.getElementById('lightboxOverlay');
@@ -1285,9 +1534,10 @@ function renderAnnouncements() {
     const typeLabel = TYPE_LABELS[type] || TYPE_LABELS[''];
     const attachCount = (item.photos || []).length;
     const panelId = `annPanel${index}`;
+    const isOpen = item.id === openId;
     return `
-      <article class="announce-card ${esc(type)}">
-        <button class="ann-head" type="button" aria-expanded="false" aria-controls="${panelId}">
+      <article class="announce-card ${esc(type)}${isOpen ? ' open' : ''}" data-id="${esc(item.id)}">
+        <button class="ann-head" type="button" aria-expanded="${isOpen}" aria-controls="${panelId}">
           <span class="ann-bullet" aria-hidden="true"></span>
           <span class="ann-head-main">
             <span class="announce-meta">
@@ -1300,9 +1550,10 @@ function renderAnnouncements() {
           </span>
           <span class="ann-chev" aria-hidden="true">▾</span>
         </button>
-        <div class="ann-detail" id="${panelId}" hidden>
-          <div class="announce-body">${formatBody(item.body)}</div>
+        <div class="ann-detail" id="${panelId}" ${isOpen ? '' : 'hidden'}>
+          <div class="announce-body${item.bodyHtml ? ' ann-rich' : ''}">${item.bodyHtml ? cleanBodyHtml(item.bodyHtml) : formatBody(item.body)}</div>
           ${buildPhotoStrip(item.photos)}
+          ${canEdit ? '<button class="ann-edit-button ann-edit-open" type="button">แก้ไขประกาศ</button>' : ''}
         </div>
       </article>
     `;
@@ -1315,6 +1566,7 @@ function renderAnnouncements() {
       const card = head.closest('.announce-card');
       const panel = card.querySelector('.ann-detail');
       const willOpen = panel.hidden;
+      openId = willOpen ? card.dataset.id : null;
       grid.querySelectorAll('.announce-card.open').forEach(other => {
         if (other === card) return;
         other.classList.remove('open');
@@ -1328,6 +1580,14 @@ function renderAnnouncements() {
         const top = card.getBoundingClientRect().top + window.scrollY - 90;
         window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
       }
+    });
+  });
+
+  grid.querySelectorAll('.ann-edit-open').forEach(button => {
+    button.addEventListener('click', () => {
+      const id = button.closest('.announce-card').dataset.id;
+      const item = announcements.find(announcement => announcement.id === id);
+      if (canEdit && item) openEditor(item);
     });
   });
 
@@ -1378,10 +1638,13 @@ pager.addEventListener('click', event => {
   window.scrollTo({ top: 0, behavior: 'smooth' });
 });
 
+if (window.PattraAuth?.getSession()) refreshEditAccess();
+window.PattraAuth?.onChange(refreshEditAccess);
+
 const announceQuery = query(collection(db, 'announcements'), orderBy('createdAt', 'desc'));
 onSnapshot(announceQuery, snapshot => {
   announcements = snapshot.docs
-    .map(doc => ({ id: doc.id, ...doc.data() }))
+    .map(doc => ({ ...doc.data(), id: doc.id }))
     .filter(item => item.source !== 'line_broadcast');
   renderAnnouncements();
 }, error => {
