@@ -697,7 +697,7 @@
         <div class="card" id="formCard">
           <div id="formMsg"></div>
 
-          <div class="field">
+          <div class="field" id="categoryField">
             <label class="lab">ประเภทเรื่อง</label>
             <select class="category-select" id="fCategory" aria-label="เรื่องที่ต้องการแจ้ง"></select>
           </div>
@@ -712,7 +712,7 @@
             <textarea id="fDetail" maxlength="4000" placeholder="บอกรายละเอียด เช่น เกิดที่ไหน ตอนไหน หรืออยากให้ปรับปรุงอะไร"></textarea>
           </div>
 
-          <div class="field">
+          <div class="field" id="whoField">
             <label class="lab">แจ้งในนาม</label>
             <div class="chips" id="whoChips">
               <button type="button" class="chip on" id="whoNamed">
@@ -1824,13 +1824,56 @@
     loadMine();
   }
 
+  /* ── arriving with a topic ───────────────────────────────────────────
+     /report/?topic=contact  home page "ติดต่อนิติบุคคล" box
+     /report/?topic=payment  LINE notice about unpaid fees
+     Both open the form straight away. A balance can only be checked for a
+     known house, so the payment topic does not offer "ไม่ออกนาม". */
+  var TOPICS = {
+    contact: { heading: 'ติดต่อนิติบุคคล', title: '', needsHouse: false,
+      titleHint: 'เช่น ขอเอกสาร', detailHint: 'อยากสอบถามหรือแจ้งเรื่องอะไร' },
+    payment: { heading: 'ติดต่อนิติบุคคล', title: 'ตรวจสอบยอดค้างชำระ', needsHouse: true,
+      titleHint: '', detailHint: 'เช่น โอนแล้วเมื่อวันไหน งวดไหน แนบสลิปด้านล่างได้ (ถ้ามี)' }
+  };
+  var topic = null;
+  try {
+    var topicKey = new URLSearchParams(location.search).get('topic');
+    if (Object.prototype.hasOwnProperty.call(TOPICS, topicKey)) topic = TOPICS[topicKey];
+  } catch (e) { topic = null; }
+  var defaultHints = { title: $('fTitle').placeholder, detail: $('fDetail').placeholder };
+
+  function applyTopic() {
+    if (!topic) return;
+    draft.category = 'other';
+    if (topic.needsHouse) draft.anonymous = false;
+    // Never overwrite what the resident typed before signing in.
+    if (!$('fTitle').value) $('fTitle').value = topic.title;
+    $('fTitle').placeholder = topic.titleHint;
+    $('fDetail').placeholder = topic.detailHint;
+    $('whoField').hidden = topic.needsHouse;
+    $('categoryField').hidden = true;
+    renderChoiceChips();
+    renderWho();
+  }
+  function clearTopic() {
+    if (!topic) return;
+    if ($('fTitle').value === topic.title) $('fTitle').value = '';
+    $('fTitle').placeholder = defaultHints.title;
+    $('fDetail').placeholder = defaultHints.detail;
+    $('whoField').hidden = false;
+    $('categoryField').hidden = false;
+    topic = null;
+    draft.category = 'common_area';
+    renderChoiceChips();
+  }
+
   function showReportForm(reset) {
     openIssueId = ''; editIssueId = ''; editFiles = [];
     $('residentView').classList.remove('detail-mode');
     $('paneForm').hidden = false; $('paneMine').hidden = true;
     $('privacyNote').hidden = false;
     $('heroKicker').textContent = 'RESIDENT SUPPORT';
-    $('heroTitle').textContent = 'แจ้งปัญหา / เสนอแนะ';
+    $('heroTitle').textContent = topic ? topic.heading : 'แจ้งปัญหา / เสนอแนะ';
     $('formBackBtn').hidden = !session;
     if (reset) resetFormView();
     window.scrollTo({ top:0, behavior:'smooth' });
@@ -1843,7 +1886,7 @@
       if (e.key === 'Enter') doLogin();
     });
 
-    $('newReportBtn').addEventListener('click', function () { showReportForm(true); });
+    $('newReportBtn').addEventListener('click', function () { clearTopic(); showReportForm(true); });
     $('formBackBtn').addEventListener('click', function () { showMine(); });
     $('formCard').addEventListener('click', function (e) {
       if (e.target.closest('[data-new-report]')) { resetFormView(); return; }
@@ -2092,6 +2135,7 @@
     renderChoiceChips();
     renderWho();
     renderPreviews();
+    applyTopic();
     showReportForm(false);
   }
 
@@ -2104,6 +2148,7 @@
     renderChoiceChips();
     renderWho();
     var toAdmin = wantsAdminView();
+    if (!toAdmin && topic) { applyTopic(); showReportForm(false); }
     if (!toAdmin) loadMine();
     resolveAdminAccess().then(function () {
       if (!toAdmin) return;
