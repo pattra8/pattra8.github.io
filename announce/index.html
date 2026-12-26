@@ -51,9 +51,10 @@
     [data-resident-header] .pattra-resident-brand { min-height: 44px; justify-content: center; }
     #headerIdentity .pv-badge-login, #headerIdentity .pv-badge > summary { display: inline-flex; align-items: center; min-height: 44px; }
 
-    .wrap { width: min(924px, calc(100% - 40px)); margin: 0 auto; padding: 36px 0 64px; }
+    .wrap { width: min(720px, calc(100% - 40px)); margin: 0 auto; padding: 36px 0 64px; }
     h1, h2 { font-weight: 500; overflow-wrap: anywhere; }
-    h1 { font-size: 40px; line-height: 1.35; margin-bottom: 24px; }
+    /* The page name stays quiet so the latest notice is the largest thing here. */
+    h1 { font-size: 20px; line-height: 1.5; margin-bottom: 14px; }
     .date { font-size: 14px; color: var(--text-soft); }
 
     .action {
@@ -69,59 +70,39 @@
     /* ─── LATEST ANNOUNCEMENT ─── */
     /* Two text sizes and one ink: the title, and everything else. */
     .feature {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 32px;
-      padding: 30px 36px;
+      padding: 32px 36px;
       border-radius: 20px;
       background: linear-gradient(120deg, #ffe0a3, #f9c872);
       color: #4a2c08;
       box-shadow: 0 12px 28px rgb(180 120 30 / 20%);
     }
-    .feature > div { min-width: 0; }
     .feature .date { font-size: 16px; color: inherit; }
-    .feature h2 { margin: 4px 0; font-size: 28px; line-height: 1.45; text-wrap: balance; }
-    .feature .action { flex-shrink: 0; }
+    .feature h2 { margin: 4px 0 6px; font-size: 32px; line-height: 1.45; text-wrap: balance; }
+    .feature .action { margin-top: 20px; }
     .feature .action:hover { background: var(--accent-deep); }
     .deadline time { font-weight: 500; white-space: nowrap; }
 
-    /* ─── EARLIER ANNOUNCEMENTS ─── */
-    .archive { margin-top: 32px; }
-    .archive h2 { font-size: 22px; margin-bottom: 14px; }
-    .rows { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; list-style: none; }
-    .rows li { display: grid; min-width: 0; }
-    .row {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) 112px;
-      align-items: center;
-      gap: 14px;
+    /* ─── EARLIER ANNOUNCEMENTS ─── one white sheet, one column, words only */
+    .archive { margin-top: 36px; }
+    .archive h2 { font-size: 20px; margin-bottom: 14px; }
+    .rows { padding: 6px 0; border-radius: 20px; background: #fff; box-shadow: 0 2px 4px rgb(60 40 20 / 6%), 0 10px 24px rgb(60 40 20 / 8%); list-style: none; }
+    .rows li + li { border-top: 1px solid var(--bg-soft); }
+    .row, .more {
       width: 100%;
-      min-height: 112px;
-      padding: 12px 12px 12px 18px;
+      min-height: 72px;
+      padding: 14px 24px;
       border: 0;
-      border-radius: 18px;
-      background: #fff;
-      box-shadow: 0 2px 4px rgb(60 40 20 / 8%), 0 10px 24px rgb(60 40 20 / 11%);
+      border-radius: 14px;
+      background: none;
       text-align: left;
-      transition: box-shadow .15s;
     }
-    .row:hover { box-shadow: 0 2px 4px rgb(60 40 20 / 10%), 0 14px 32px rgb(60 40 20 / 20%); }
+    .row { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 16px; }
+    .row:hover, .more:hover { background: var(--bg); }
+    .row:focus-visible, .more:focus-visible { outline-offset: -3px; }
+    .row strong { display: block; font-size: 18px; font-weight: 500; line-height: 1.5; overflow-wrap: anywhere; }
     .row .date { display: block; }
-    .row strong { display: block; font-size: 18px; font-weight: 500; line-height: 1.45; overflow-wrap: anywhere; }
-    .thumb {
-      display: grid;
-      place-items: center;
-      width: 100%;
-      aspect-ratio: 1;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      background: var(--accent-pale);
-      color: var(--accent-text);
-      object-fit: cover;
-    }
-    .thumb svg { width: 40px; height: 40px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; }
-    .thumb rect { fill: currentColor; fill-opacity: .16; }
+    .row .arrow { color: var(--accent-text); font-size: 20px; }
+    .more { min-height: 56px; color: var(--accent-text); font-weight: 500; }
 
     .manage {
       display: inline-flex;
@@ -335,12 +316,10 @@
 
     @media (max-width: 679px) {
       .wrap { padding-top: 22px; }
-      h1 { font-size: 32px; margin-bottom: 16px; }
-      .feature { display: block; padding: 22px; }
-      .feature h2 { font-size: 24px; }
+      .feature { padding: 22px; }
+      .feature h2 { font-size: 25px; }
       .feature .action { display: block; width: 100%; margin-top: 16px; }
-      .rows { grid-template-columns: minmax(0, 1fr); gap: 12px; }
-      .row { grid-template-columns: minmax(0, 1fr) 88px; }
+      .row, .more { padding: 12px 18px; }
       .announce-gallery.g-count-1 .g-img, .announce-gallery.g-count-1 .g-img img { max-height: 70vh; }
     }
     @media (prefers-reduced-motion: reduce) {
@@ -797,13 +776,8 @@ function addLinks(root) {
 }
 
 // ── List ──
-// The first photo, or a page icon when a notice has none.
-function thumbHtml(item) {
-  const [photo] = normaliseFiles(item.photos).images;
-  return photo?.url
-    ? `<img class="thumb" src="${esc(photo.url)}" alt="" loading="lazy" decoding="async" />`
-    : '<span class="thumb" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="16.5" rx="3.5"/><path d="M9 9h6M9 12.5h6M9 16h3"/></svg></span>';
-}
+const FIRST_ROWS = 4;
+let showAll = false;
 
 function renderList() {
   if (!announcements.length) {
@@ -815,33 +789,44 @@ function renderList() {
   const deadline = findDeadline(latest);
   list.innerHTML = `
     <article class="feature">
-      <div>
       <p class="date">${['ประกาศล่าสุด', formatDate(latest)].filter(Boolean).map(esc).join(' · ')}</p>
       <h2>${esc(latest.title)}</h2>
       ${deadline ? `<p class="deadline">ชำระภายใน <time datetime="${deadline.iso}">${deadline.text}</time></p>` : ''}
-      </div>
       <button class="action" type="button" data-id="${esc(latest.id)}">อ่านประกาศ</button>
     </article>
     ${earlier.length ? `
     <section class="archive" aria-labelledby="archiveHeading">
       <h2 id="archiveHeading">ประกาศก่อนหน้า</h2>
       <ul class="rows">
-        ${earlier.map(item => `
-        <li><button class="row" type="button" data-id="${esc(item.id)}">
-          <span><span class="date">${esc(formatDate(item))}</span><strong>${esc(item.title)}</strong></span>
-          ${thumbHtml(item)}
+        ${earlier.map((item, i) => `
+        <li${!showAll && i >= FIRST_ROWS ? ' hidden' : ''}><button class="row" type="button" data-id="${esc(item.id)}">
+          <span><strong>${esc(item.title)}</strong><span class="date">${esc(formatDate(item))}</span></span>
+          <span class="arrow" aria-hidden="true">›</span>
         </button></li>`).join('')}
+        ${!showAll && earlier.length > FIRST_ROWS ? `<li><button class="more" type="button">ดูประกาศเก่าอีก ${earlier.length - FIRST_ROWS} เรื่อง</button></li>` : ''}
       </ul>
     </section>` : ''}`;
   if (focusedId) focusOpener(focusedId);
 }
 
+function revealAll() {
+  showAll = true;
+  list.querySelector('.more')?.parentElement.remove();
+  list.querySelectorAll('.rows li').forEach(row => { row.hidden = false; });
+}
+
 function focusOpener(id) {
-  Array.from(list.querySelectorAll('[data-id]'))
-    .find(button => button.dataset.id === id)?.focus({ preventScroll: true });
+  const button = Array.from(list.querySelectorAll('[data-id]')).find(item => item.dataset.id === id);
+  if (button?.closest('li')?.hidden) revealAll();
+  button?.focus({ preventScroll: true });
 }
 
 list.addEventListener('click', event => {
+  if (event.target.closest('.more')) {
+    revealAll();
+    list.querySelectorAll('.row')[FIRST_ROWS].focus({ preventScroll: true });
+    return;
+  }
   const button = event.target.closest('[data-id]');
   if (!button) return;
   listScroll = window.scrollY;
