@@ -95,8 +95,7 @@
   .container { max-width:1040px; margin:0 auto; padding:28px 20px 80px; }
 
   /* ── TABS ── */
-  .expense-page-title, .page-tabs, .month-card { font-family:'Sarabun','IBM Plex Sans Thai',sans-serif; }
-  .expense-page-title { margin:0 0 8px; font-size:22px; font-weight:600; line-height:1.5; }
+  .page-tabs, .month-card { font-family:'Sarabun','IBM Plex Sans Thai',sans-serif; }
   .page-tabs {
     display:flex; gap:2px; background:var(--surface); border:1px solid var(--border);
     border-radius:var(--r-md); padding:4px; width:fit-content; margin-bottom:28px;
@@ -166,12 +165,10 @@
     color:var(--text-hi); line-height:1.25; font-variant-numeric:tabular-nums;
   }
   .mc-unit { margin-left:5px; font-size:14px; font-weight:400; color:var(--text-mid); }
-  .month-card-add { flex-shrink:0; height:42px; padding:0 18px; border-radius:12px; font-size:14px; white-space:nowrap; }
   #pageDashboard > .section-header[hidden] { display:none; }
   #pageDashboard > .section-header .section-title { font-size:14px; font-weight:500; color:var(--text-mid); }
   @media(max-width:620px) {
     .month-card { padding:18px; margin-bottom:12px; }
-    .month-card-add { display:none !important; }
   }
   .hero-chips  { display:flex; gap:6px; margin-top:9px; flex-wrap:wrap; }
   .hero-chip {
@@ -1131,19 +1128,10 @@
      One focus: the month total. Month ‹ ›, pending box, type chips,
      plain day headings over white day cards, icon rows, whole-baht amounts,
      labelled FAB, and a full-height add sheet that can only scroll up/down. */
-  .mh-nav, .mh-pending, .type-chips, .type-ico, .amt-whole, .fab-label, .more-toggle, .status-slot { display:none; }
+  .mh-pending, .type-chips, .type-ico, .amt-whole, .fab-label, .more-toggle, .status-slot { display:none; }
   @media(max-width:580px) {
     .page-tab { min-width:0; white-space:nowrap; }
     .month-card { display:block; }
-    .mh-nav { display:flex; align-items:center; gap:8px; margin-top:6px; }
-    .mh-arrow {
-      display:grid; place-items:center; width:44px; height:44px; flex:none;
-      border:1px solid var(--border); border-radius:10px; background:var(--surface2);
-      font-size:20px; line-height:1; color:var(--text-mid); cursor:pointer; font-family:inherit;
-    }
-    .mh-sub { margin-left:auto; font-size:14px; color:var(--text-lo); }
-    .mc-month { font-size:15px; }
-    .mc-amount { font-size:22px; }
     .mh-pending {
       display:flex; width:100%; align-items:center; justify-content:space-between; gap:10px;
       margin-top:12px; min-height:46px; padding:10px 14px; border:0; border-radius:12px;
@@ -1402,6 +1390,37 @@
     .expense-card .expense-meta > .expense-date::before { content:none; display:none; }
     .type-ico { opacity:.85; }
   }
+
+  /* ── Top area (2026-12-29): the period is the one focus, garden green ── */
+  :root { --leaf:#3f6431; --leaf-dk:#32522a; --leaf-ink:#26301f; --leaf-soft:#505947; }
+  .header-app { margin:0; font-family:'Sarabun','IBM Plex Sans Thai',sans-serif; font-size:16px; font-weight:400; line-height:1.5; color:var(--text-mid); }
+  .top-bar { display:flex; align-items:center; justify-content:space-between; gap:16px; min-height:48px; margin-bottom:18px; font-family:'Sarabun','IBM Plex Sans Thai',sans-serif; }
+  .page-tabs { display:flex; gap:26px; width:auto; margin:0; padding:0; background:none; border:0; border-radius:0; }
+  .page-tab, .page-tab.active { flex:none; min-width:44px; min-height:48px; padding:0; border-radius:0; background:none; border-bottom:2px solid transparent; font-size:16px; font-weight:400; color:var(--text-mid); white-space:nowrap; }
+  .page-tab.active { color:var(--leaf-ink); font-weight:600; border-color:var(--leaf); }
+  .top-add { align-items:center; height:48px; padding:0 20px; border:0; border-radius:14px; background:var(--leaf); color:#fff; font-family:inherit; font-size:16px; font-weight:600; white-space:nowrap; cursor:pointer; }
+  .top-add:hover { background:var(--leaf-dk); }
+  .top-add.is-off { display:none !important; }
+  .page-tab:focus-visible, .top-add:focus-visible, .period-nav button:focus-visible { outline:2px solid var(--leaf); outline-offset:2px; }
+  .month-card { display:block; padding:20px 26px 22px; margin-bottom:18px; border:0; border-radius:24px; background:linear-gradient(145deg,#eef6e8,#cfe3c3); box-shadow:none; }
+  .period-row { display:flex; align-items:center; justify-content:space-between; gap:12px; }
+  .month-card .mh-summary { gap:0; min-width:0; }
+  .month-card .mc-month { font-size:48px; font-weight:600; line-height:1.4; color:var(--leaf-ink); white-space:nowrap; }
+  .mc-year { margin-left:8px; font-size:16px; font-weight:400; color:var(--leaf-soft); }
+  .month-card .mc-amount { font-size:24px; font-weight:500; line-height:1.5; color:var(--leaf-ink); }
+  .month-card .mc-unit { font-size:16px; color:inherit; }
+  .period-nav { display:flex; gap:8px; flex:none; }
+  .period-nav button { display:grid; place-items:center; width:44px; height:44px; padding:0; border:0; border-radius:50%; background:rgba(255,255,255,.72); color:var(--leaf); cursor:pointer; }
+  .period-nav button:hover { background:#fff; }
+  .period-nav svg { width:20px; height:20px; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
+  .fab { background:var(--leaf); box-shadow:0 6px 18px rgba(38,48,31,.25); }
+  @media(max-width:620px) {
+    .top-add { display:none !important; }
+    .top-bar { margin-bottom:12px; }
+    .month-card { padding:16px 18px; margin-bottom:12px; border-radius:20px; }
+    .month-card .mc-month { font-size:32px; }
+  }
+  @media(max-width:580px) { .fab.visible { box-shadow:0 6px 18px rgba(38,48,31,.25); } }
 </style>
 </head>
 <body>
@@ -1418,6 +1437,7 @@
     <div>
       <div class="header-title">Pattra Villa 8</div>
     </div>
+    <h1 class="header-app">Expense</h1>
   </a>
   <div class="header-right">
     <span class="badge-admin" id="badgeAdmin" style="display:none"></span>
@@ -1427,18 +1447,19 @@
 
 <!-- CONTAINER -->
 <div class="container">
-  <h1 class="expense-page-title">ค่าใช้จ่าย</h1>
+  <div class="top-bar">
   <div class="page-tabs">
     <button class="page-tab active" data-page="dashboard" aria-pressed="true" onclick="showPage('dashboard')">รายเดือน</button>
-    <button class="page-tab" data-page="expenses" aria-pressed="false" onclick="showPage('expenses', true)">ทั้งหมด</button>
-    <button class="page-tab" data-page="projects" aria-pressed="false" onclick="showPage('projects')">ตามโปรเจค</button>
+    <button class="page-tab" data-page="expenses" aria-pressed="false" onclick="showPage('expenses', true)">รายปี</button>
+    <button class="page-tab" data-page="projects" aria-pressed="false" onclick="showPage('projects')">โปรเจค</button>
+  </div>
+    <button class="top-add" id="addBtnDashboard" style="display:none" onclick="openAddModal()">＋ เพิ่มรายจ่าย</button>
   </div>
 
   <!-- DASHBOARD -->
   <div id="pageDashboard">
     <section class="month-card">
       <div id="monthHeroCard" aria-live="polite" aria-atomic="true"></div>
-      <button class="btn btn-primary month-card-add" id="addBtnDashboard" style="display:none" onclick="openAddModal()">＋ เพิ่มรายจ่าย</button>
     </section>
 
     <div class="section-header" hidden>
@@ -1464,15 +1485,12 @@
 
   <!-- EXPENSES -->
   <div id="pageExpenses" style="display:none">
-    <div class="section-header">
-      <div class="section-title">รายจ่ายทั้งหมด</div>
-      <div style="display:flex;align-items:center;gap:10px">
-        <button class="btn btn-ghost" id="exportBtn" onclick="exportYearTransactions()">Export</button>
-        <button class="btn btn-primary" id="addBtn" style="display:none" onclick="openAddModal()">Add Expense</button>
-      </div>
-    </div>
     <div id="expensesHeroCard"></div>
     <div id="annualBreakdownCard"></div>
+    <div class="section-header">
+      <div class="section-title">รายการ</div>
+      <button class="btn btn-ghost" id="exportBtn" onclick="exportYearTransactions()">Export</button>
+    </div>
     <div class="project-filter" id="expenseProjectFilter" hidden></div>
     <div class="filters">
       <div class="search-wrap" id="expenseSearchWrap">
@@ -1874,7 +1892,6 @@ function applyAccessRole(role) {
   const badge = document.getElementById('badgeAdmin');
   badge.textContent = isAdmin ? '● ประธานกรรมการ' : '● กรรมการ';
   badge.style.display = 'inline';
-  document.getElementById('addBtn').style.display = isAdmin ? 'inline-flex' : 'none';
   document.getElementById('addBtnDashboard').style.display = isAdmin ? 'inline-flex' : 'none';
   setAdminUI(isAdmin);
 }
@@ -1997,6 +2014,7 @@ function showPage(page, resetProject = false) {
   document.getElementById('pageExpenses').style.display = page === 'expenses' ? '' : 'none';
   document.getElementById('pageProjects').style.display = page === 'projects' ? '' : 'none';
   document.getElementById('fabAdd').hidden = page === 'projects';
+  document.getElementById('addBtnDashboard').classList.toggle('is-off', page === 'projects');
   document.querySelectorAll('.page-tab').forEach(tab => {
     const active = tab.dataset.page === page;
     tab.classList.toggle('active', active);
@@ -2128,7 +2146,7 @@ function renderDashboard() {
   renderMonthTxn();
 }
 function renderAnnualBreakdown() {
-  const year = new Date().getFullYear();
+  const year = annualYear;
   const colors = {
     recurring: '#22c55e',
     general: '#8b5cf6',
@@ -2194,33 +2212,15 @@ function renderAnnualBreakdown() {
       </div>
     </div>`;
 }
-function renderExpensesHero(list) {
-  const year = new Date().getFullYear();
-  const yearly = expenses.filter(expense => new Date(expense.date).getFullYear() === year);
-  const total = sumNetExpenses(yearly);
-  const recurring = yearly.filter(expense => expense.type === 'recurring').reduce((sum, expense) => sum + Number(expense.amount || 0), 0);
-  const investment = yearly.filter(expense => expense.type === 'investment').reduce((sum, expense) => sum + Number(expense.amount || 0), 0);
-  const maintenance = yearly.filter(expense => expense.type === 'maintenance').reduce((sum, expense) => sum + Number(expense.amount || 0), 0);
-  const general = yearly.filter(expense => expense.type === 'general').reduce((sum, expense) => sum + Number(expense.amount || 0), 0);
-  const refund = yearly.filter(expense => expense.type === 'refund').reduce((sum, expense) => sum + Math.abs(Number(expense.amount || 0)), 0);
-  document.getElementById('expensesHeroCard').innerHTML = `
-    <div class="month-hero">
-      <div>
-        <div class="hero-heading-line">
-          <div class="hero-label">รายจ่ายสุทธิ</div>
-          <div class="hero-month">สรุปค่าใช้จ่ายรายปี ${year}</div>
-        </div>
-        <div class="hero-amount">${heroAmountHtml(total)}</div>
-        <div class="hero-chips">
-          ${recurring>0?`<div class="hero-chip"><div class="hero-chip-dot" style="background:#6ee7b7"></div>ประจำ ${fmt(recurring)}</div>`:''}
-          ${investment>0?`<div class="hero-chip"><div class="hero-chip-dot" style="background:#fcd34d"></div>ลงทุน ${fmt(investment)}</div>`:''}
-          ${maintenance>0?`<div class="hero-chip"><div class="hero-chip-dot" style="background:#fca5a5"></div>ซ่อมฯ ${fmt(maintenance)}</div>`:''}
-          ${general>0?`<div class="hero-chip"><div class="hero-chip-dot" style="background:#a78bfa"></div>ทั่วไป ${fmt(general)}</div>`:''}
-          ${refund>0?`<div class="hero-chip" style="color:var(--refund);background:var(--refund-bg)"><div class="hero-chip-dot" style="background:var(--refund)"></div>คืนเงิน +${fmt(refund)}</div>`:''}
-          ${yearly.length===0?`<div class="hero-chip">ยังไม่มีรายการ</div>`:''}
-        </div>
-      </div>
-    </div>`;
+let annualYear = new Date().getFullYear();
+function stepAnnualYear(delta) {
+  annualYear += delta;
+  renderExpenses();
+}
+function renderExpensesHero() {
+  const yearly = expenses.filter(expense => new Date(expense.date).getFullYear() === annualYear);
+  document.getElementById('expensesHeroCard').innerHTML =
+    `<section class="month-card">${periodCardHtml(annualYear, sumNetExpenses(yearly), 'stepAnnualYear', 'ปี')}</section>`;
 }
 
 function getMonthFilter() {
@@ -2233,24 +2233,29 @@ function getMonthFilter() {
   return { yr, mi };
 }
 
+// Green summary card shared by the monthly and yearly tabs.
+function periodCardHtml(heading, total, stepFn, unit) {
+  const net = Math.round(Number(total || 0));
+  return `
+    <div class="period-row">
+      <div class="mh-summary">
+        <h2 class="mc-month">${heading}</h2>
+        <div class="mc-amount">${net < 0 ? '-' : ''}${Math.abs(net).toLocaleString('en-US')}<span class="mc-unit">บาท</span></div>
+      </div>
+      <div class="period-nav">
+        <button type="button" onclick="${stepFn}(-1)" aria-label="${unit}ก่อนหน้า"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <button type="button" onclick="${stepFn}(1)" aria-label="${unit}ถัดไป"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+      </div>
+    </div>`;
+}
 function renderMonthHero() {
   const {yr,mi} = getMonthFilter();
   const me  = expenses.filter(e=>{ const d=new Date(e.date); return d.getFullYear()===yr&&d.getMonth()===mi; });
   const tot = sumNetExpenses(me);
-  const whole = Math.round(Math.abs(Number(tot || 0))).toLocaleString('en-US');
-  const sign = Math.round(Number(tot || 0)) < 0 ? '-' : '';
   const pending = me.filter(e => e.status !== 'paid');
   const pendingOn = activeDashboardStatus === 'pending';
   document.getElementById('monthHeroCard').innerHTML = `
-    <div class="mh-summary">
-      <h2 class="mc-month">ค่าใช้จ่ายเดือน ${MONTH_TH[mi]} ${yr}</h2>
-      <div class="mc-amount">${sign}${whole}<span class="mc-unit">บาท</span></div>
-    </div>
-    <div class="mh-nav">
-      <button type="button" class="mh-arrow" onclick="stepDashMonth(-1)" aria-label="เดือนก่อนหน้า">‹</button>
-      <button type="button" class="mh-arrow" onclick="stepDashMonth(1)" aria-label="เดือนถัดไป">›</button>
-      <div class="mh-sub">${me.length} รายการ</div>
-    </div>
+    ${periodCardHtml(`${MONTH_TH[mi]}<span class="mc-year">${yr}</span>`, tot, 'stepDashMonth', 'เดือน')}
     ${pending.length ? `<button type="button" class="mh-pending${pendingOn ? ' on' : ''}" onclick="togglePendingFilter()" aria-pressed="${pendingOn}">
       <span>⏳ รอดำเนินการ <b>${pending.length}</b> รายการ</span>
       <span class="mh-pending-r">${pendingOn ? 'ดูทั้งหมด ✕' : `${fmtWhole(sumNetExpenses(pending))} ›`}</span>
@@ -3074,7 +3079,8 @@ function renderExpenses() {
   const q=getExpenseSearchQuery('all');
   const list=[...expenses].filter(e=>{
     if(activeExpensesFacility && reportYear !== 'all' && !e.date?.startsWith(reportYear + '-')) return false;
-    if(activeAnnualType&&new Date(e.date).getFullYear()!==new Date().getFullYear())return false;
+    // Search still covers every year; otherwise the list matches the year in the card.
+    if(!activeExpensesFacility&&(!q||activeAnnualType)&&new Date(e.date).getFullYear()!==annualYear)return false;
     if(activeExpensesFacility && reportCategory(e) !== activeExpensesFacility) return false;
     if(activeAnnualType&&e.type!==activeAnnualType)return false;
     if(activeExpensesStatus&&e.status!==activeExpensesStatus)return false;
@@ -3091,7 +3097,7 @@ function renderExpenses() {
   document.getElementById('expensesHeroCard').hidden = !!activeExpensesFacility;
   document.getElementById('annualBreakdownCard').hidden = !!activeExpensesFacility;
   if (!activeExpensesFacility) {
-    renderExpensesHero(list);
+    renderExpensesHero();
     renderAnnualBreakdown();
   }
   // Drag-reorder only makes sense on the full, unfiltered, unsearched admin list.
@@ -3323,14 +3329,14 @@ function expenseStatusText(status, type) {
 }
 function exportYearTransactions() {
   const now = new Date();
-  const year = now.getFullYear();
+  const year = annualYear;
   const today = now.toISOString().slice(0, 10);
   const ytdExpenses = [...expenses]
     .filter(e => e?.date && e.date.slice(0, 4) === String(year) && e.date <= today)
     .sort((a, b) => new Date(a.date) - new Date(b.date));
 
   if (!ytdExpenses.length) {
-    alert('ยังไม่มีรายการ YTD สำหรับปีนี้');
+    alert(`ยังไม่มีรายการของปี ${year}`);
     return;
   }
 
@@ -4432,6 +4438,7 @@ Object.assign(window, {
   reportSelectKey,
   setDashboardStatusFilter,
   stepDashMonth,
+  stepAnnualYear,
   togglePendingFilter,
   setDashboardTypeFilter,
   setMoreFields,
