@@ -3869,15 +3869,14 @@ async function deleteSlipAssets(slips) {
 async function saveExpense() {
   if (!isAdmin) return;
   if (isSavingExpense) return;
-  if (queuedOcrImages.length && !ocrStatusEdited) {
-    alert('กำลังอ่านรูปที่แนบ รอสักครู่แล้วลองบันทึกอีกครั้ง');
-    return;
-  }
+  if (preparingBatches) return;
   const title=document.getElementById('fTitle').value.trim(), amount=document.getElementById('fAmount').value, date=document.getElementById('fDate').value;
   if(!title||!amount||!date){alert('กรุณากรอก: ชื่อรายการ, จำนวนเงิน, วันที่');return;}
   if(Number(amount) <= 0){alert('จำนวนเงินต้องมากกว่า 0 บาท');return;}
   const status = document.getElementById('fStatus').value;
   const expenseId = editingId || makeExpenseId();
+  stopAttachmentOcr();
+  setOcrHint('');
   setExpenseSaveState(true);
   setExpenseSaveProgress(5, editingId ? 'กำลังอัปเดตรายจ่าย...' : 'กำลังบันทึกรายจ่าย...', 'กำลังตรวจสอบข้อมูล...');
   try {
@@ -3938,9 +3937,14 @@ function handleFiles(e){processFiles(Array.from(e.target.files));e.target.value=
 function handleDragOver(e){e.preventDefault();document.getElementById('uploadZone').classList.add('drag');}
 function handleDrop(e){e.preventDefault();document.getElementById('uploadZone').classList.remove('drag');processFiles(Array.from(e.dataTransfer.files));}
 async function processFiles(rawFiles){
-  if (!rawFiles.length) return;
-  if (rawFiles.some(f => (f.type || '').startsWith('image/'))) setOcrHint('กำลังเตรียมรูป…', 'loading');
+  if (!rawFiles.length || isSavingExpense) return;
+  const session = ocrSessionId;
+  preparingBatches++;
+  syncAttachmentSaveButton();
   const files = await Promise.all(rawFiles.map(shrinkImageFile));
+  if (session !== ocrSessionId) return;
+  preparingBatches--;
+  syncAttachmentSaveButton();
   files.forEach(file=>{
     currentSlips.push(normalizeAttachment({
       file,
@@ -3952,13 +3956,14 @@ async function processFiles(rawFiles){
   });
   renderPreview();
   const images = files.filter(file => (file.type || '').startsWith('image/'));
-  if (images.length) {
+  if (images.length && !lastAutofilledSlip) {
     for (const file of images) queuedOcrImages.push({ file });
-    setOcrHint('กำลังอ่านรูปที่แนบ…', 'loading');
+    setOcrHint('กำลังอ่านสลิป… หากข้อมูลครบแล้ว บันทึกได้เลย', 'loading');
     tryAutofillFromQueuedSlips();
   }
 }
 
+let preparingBatches = 0;
 let ocrInFlight = false;
 let queuedOcrImages = [];
 let ocrSessionId = 0;
@@ -3976,9 +3981,15 @@ document.getElementById('fDate').addEventListener('input', () => {
   ocrDateEdited = true;
 });
 
-function resetOcrSession(initialStatus = 'pending'){
-  ocrSessionId += 1;
+function stopAttachmentOcr(){
+  ocrSessionId++;
   queuedOcrImages = [];
+  ocrInFlight = false;
+}
+function resetOcrSession(initialStatus = 'pending'){
+  stopAttachmentOcr();
+  preparingBatches = 0;
+  syncAttachmentSaveButton();
   ocrInitialStatus = initialStatus;
   ocrStatusEdited = false;
   ocrDateEdited = false;
@@ -4028,12 +4039,11 @@ function flashAutofilled(ids){
     setTimeout(() => el.classList.remove('autofilled'), 2400);
   });
 }
-function syncOcrSaveButton(){
+function syncAttachmentSaveButton(){
   const btn = document.getElementById('expenseSaveBtn');
   if (!btn || isSavingExpense) return;
-  const reading = queuedOcrImages.length > 0;
-  btn.disabled = reading;
-  btn.textContent = reading ? 'กำลังอ่านสลิป…' : 'บันทึก';
+  btn.disabled = preparingBatches > 0;
+  btn.textContent = preparingBatches ? 'กำลังเตรียมไฟล์…' : 'บันทึก';
 }
 function fileToBase64(file){
   return new Promise((resolve, reject)=>{
@@ -4049,7 +4059,6 @@ function setOcrHint(msg, state){
   el.className = 'ocr-hint' + (state ? ' ' + state : '');
   el.innerHTML = msg ? (state === 'loading' ? '<span class="ocr-spin"></span>' : '') + escapeHtml(msg) : '';
   el.style.display = msg ? 'flex' : 'none';
-  syncOcrSaveButton();
 }
 async function requestSlipOcr(file, idToken){
   const imageBase64 = await fileToBase64(file);
@@ -4155,13 +4164,13 @@ async function tryAutofillFromQueuedSlips(){
       queuedOcrImages = queuedOcrImages.filter(item => item !== entry);
       if (currentSlips.some(item => item.file === entry.file)) {
         ocrResults.set(entry.file, result);
+        // A bank slip takes precedence over all other payment evidence.
+        if (result?.documentType === 'bank_slip') queuedOcrImages = [];
       }
       if (!isSavingExpense) applyAttachmentOcr();
     }
   } finally {
-    ocrInFlight = false;
-    syncOcrSaveButton();
-    if (queuedOcrImages.length) tryAutofillFromQueuedSlips();
+    if (sessionId === ocrSessionId) ocrInFlight = false;
   }
 }
 function renderPreview(){
@@ -4180,6 +4189,7 @@ function removeSlip(i){
   renderPreview();
   if (removed?.file) {
     queuedOcrImages = queuedOcrImages.filter(entry => entry.file !== removed.file);
+    if (ocrResults.get(removed.file) === lastAutofilledSlip) lastAutofilledSlip = null;
     ocrResults.delete(removed.file);
     applyAttachmentOcr();
   }
