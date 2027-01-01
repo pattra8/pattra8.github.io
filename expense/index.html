@@ -1014,7 +1014,6 @@
     background:var(--accent-bg); border:1px solid color-mix(in srgb, var(--accent) 22%, transparent);
   }
   .slip-hero .form-label { font-size:14px; font-weight:700; color:var(--text-hi); text-transform:none; letter-spacing:0; margin-bottom:2px; }
-  .slip-hero-sub { margin:0 0 10px; font-size:13px; line-height:1.45; color:var(--text-mid); }
   .slip-actions { display:none; grid-template-columns:1fr 1fr; gap:8px; }
   .slip-btn {
     min-height:52px; padding:10px 8px; border-radius:var(--r-sm);
@@ -1221,7 +1220,6 @@
     #expenseModal .modal-close { width:44px; height:44px; font-size:22px; }
     #expenseModal .form-group, #expenseModal .form-row > *, #expenseModal .slip-actions > *,
     #expenseModal .type-toggle > *, #expenseModal input, #expenseModal select { min-width:0; max-width:100%; }
-    #expenseModal .slip-hero-sub { overflow-wrap:anywhere; }
     #expenseModal input[type="date"]::-webkit-date-and-time-value { text-align:left; }
     #expenseModal .amount-row { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); column-gap:10px; }
     #expenseModal .amount-row > .form-group:first-child { grid-column:1 / -1; }
@@ -1263,7 +1261,6 @@
     #expenseModal .modal { padding:20px 22px 0; }
     #expenseModal .modal-head { top:-20px; margin:-20px -22px 18px; padding:16px 20px 14px; }
     #expenseModal .slip-hero { padding:18px; margin-bottom:26px; }
-    #expenseModal .slip-hero-sub { margin:6px 0 14px; line-height:1.55; }
     #expenseModal .form-group { margin-bottom:24px; }
     #expenseModal .amount-row { row-gap:0; column-gap:14px; }
     #expenseModal .form-label, #expenseModal .form-label-row { margin-bottom:9px; font-size:14px; }
@@ -1286,7 +1283,6 @@
 
     #expenseModal .slip-hero { background:none; border:0; padding:0; margin-bottom:34px; }
     #expenseModal .slip-hero .form-label { display:none; }
-    #expenseModal .slip-hero-sub { margin:0 0 12px; font-size:14px; color:var(--text-lo); }
     #expenseModal .slip-hero .upload-zone { background:var(--accent-bg); border:1.5px dashed var(--border2); padding:18px 14px; }
 
     #expenseModal .form-group { margin-bottom:30px; }
@@ -1421,6 +1417,25 @@
     .month-card .mc-month { font-size:32px; }
   }
   @media(max-width:580px) { .fab.visible { box-shadow:0 6px 18px rgba(38,48,31,.25); } }
+
+  #expenseModal .slip-hero { margin-bottom:16px; }
+  #expenseModal .slip-hero .upload-zone { padding:10px 12px; }
+  #expenseModal .upload-icon, #expenseModal .upload-text { display:inline-block; vertical-align:middle; margin:0 3px; }
+  #expenseModal .title-hero { margin-bottom:14px; }
+  #expenseModal .title-hero .form-label, #expenseModal label[for="fAmount"] {
+    color:var(--text-hi); font-size:15px; font-weight:700; margin-bottom:6px;
+  }
+  #expenseModal #fTitle, #expenseModal #fAmount {
+    background:#FFFAF1; border:2px solid #CB9455; color:var(--text-hi); font-weight:700;
+  }
+  #expenseModal #fTitle { font-size:18px; }
+  #expenseModal #fAmount { font-size:21px; }
+  #expenseModal #fTitle:focus, #expenseModal #fAmount:focus {
+    background:white; border-color:var(--accent); box-shadow:0 0 0 3px var(--accent-bg);
+  }
+  @media(max-width:580px) {
+    #expenseModal #fAmount { font-size:30px; }
+  }
 </style>
 </head>
 <body>
@@ -1529,7 +1544,6 @@
     </div>
     <div class="form-group slip-hero">
       <label class="form-label" id="fAttachmentLabel">แนบสลิป / รูปภาพ</label>
-      <p class="slip-hero-sub">แนบสลิปก่อน ระบบจะอ่านยอดเงิน วันที่ และชื่อรายการให้เอง</p>
       <div class="slip-actions">
         <button type="button" class="slip-btn slip-btn-camera" onclick="document.getElementById('cameraInput').click()"><span aria-hidden="true">📷</span> ถ่ายรูปสลิป</button>
         <button type="button" class="slip-btn" onclick="document.getElementById('fileInput').click()"><span aria-hidden="true">🖼️</span> <span class="slip-l-long">เลือกรูป / ไฟล์</span><span class="slip-l-short">📎 แนบสลิป / รูปภาพ</span></button>
@@ -1540,7 +1554,7 @@
            ondragleave="this.classList.remove('drag')">
         <input type="file" id="fileInput" multiple accept="image/*,.pdf,.doc,.docx,.xls,.xlsx,.csv" onchange="handleFiles(event)">
         <div class="upload-icon">📎</div>
-        <div class="upload-text">ลากไฟล์มาวาง หรือคลิกเพื่อเลือก<br><small>รองรับรูป, PDF, Word, Excel, CSV หลายไฟล์พร้อมกัน</small></div>
+        <div class="upload-text">ลากหรือเลือกไฟล์</div>
       </div>
       <input type="file" id="cameraInput" accept="image/*" capture="environment" hidden onchange="handleFiles(event)">
       <div class="ocr-hint" id="ocrHint" style="display:none" role="status" aria-live="polite"></div>
@@ -1554,6 +1568,10 @@
         <div class="save-progress-text" id="saveProgressText">กำลังเตรียมข้อมูล...</div>
       </div>
     </div>
+    <div class="form-group title-hero">
+      <label class="form-label" id="fTitleLabel">ชื่อรายการ *</label>
+      <input class="form-input" id="fTitle" placeholder="เช่น ค่าไฟส่วนกลาง ธ.ค." enterkeyhint="next" autocomplete="off">
+    </div>
     <div class="form-row amount-row">
       <div class="form-group">
         <label class="form-label" for="fAmount">จำนวนเงิน (บาท) *</label>
@@ -1564,10 +1582,6 @@
         <input class="form-input" type="date" id="fDate">
       </div>
       <div class="form-group status-slot" id="statusSlot"></div>
-    </div>
-    <div class="form-group title-hero">
-      <label class="form-label" id="fTitleLabel">ชื่อรายการ *</label>
-      <input class="form-input" id="fTitle" placeholder="เช่น ค่าไฟส่วนกลาง ธ.ค." enterkeyhint="done" autocomplete="off">
     </div>
     <div class="form-group">
       <div class="form-label-row">
@@ -4091,38 +4105,32 @@ function applyAttachmentOcr(){
     document.getElementById('fStatus').value = detectedStatus || ocrInitialStatus;
   }
 
-  const filled = [];
   const filledIds = [];
   if (slip && slip !== lastAutofilledSlip) {
     const amountEl = document.getElementById('fAmount');
     if (slip.amount > 0 && !amountEl.value) {
       amountEl.value = slip.amount;
-      filled.push('ยอดเงิน');
       filledIds.push('fAmount');
     }
     const titleEl = document.getElementById('fTitle');
     if (slip.memo && !titleEl.value.trim()) {
       titleEl.value = slip.memo;
       filledIds.push('fTitle');
-      filled.push(currentType === 'refund' ? 'ชื่อรายการคืนเงิน' : 'ชื่อรายจ่าย');
     }
     const detailEl = document.getElementById('fDetail');
     if (slip.payee && !detailEl.value.trim()) {
       detailEl.value = (currentType === 'refund' ? 'รับเงินคืนจาก: ' : 'จ่ายให้: ') + slip.payee;
-      filled.push('รายละเอียด');
     }
     if (!editingId && !ocrDateEdited && slip.date && /^\d{4}-\d{2}-\d{2}$/.test(slip.date) && isPlausibleSlipDate(slip.date)) {
       const dateEl = document.getElementById('fDate');
       if (dateEl.value !== slip.date) {
         dateEl.value = slip.date;
-        filled.push('วันที่');
         filledIds.push('fDate');
       }
     }
     if (slip.category && COST_CATEGORY_EMOJI[slip.category]) {
       if (document.getElementById('fCostCategory').value !== slip.category) {
         setCostCategory(slip.category);
-        filled.push('หมวด');
       }
     }
     lastAutofilledSlip = slip;
@@ -4134,11 +4142,10 @@ function applyAttachmentOcr(){
   } else if (detectedStatus) {
     const refund = currentType === 'refund';
     const status = paid ? (refund ? 'ได้รับเงินแล้ว' : 'จ่ายแล้ว') : (refund ? 'รอรับเงิน' : 'ยังไม่จ่าย');
-    const evidence = slip ? 'อ่านสลิปธนาคารได้' : 'พบสถานะการชำระเงินในรูป';
+    const evidence = slip ? 'อ่านสลิปแล้ว' : 'อ่านรูปแล้ว';
     const statusHint = ocrStatusEdited ? ' · ใช้สถานะที่คุณเลือก' : '';
-    const filledHint = filled.length ? ' · เติม ' + filled.join(', ') : '';
     const unreadable = results.includes(null) ? ' · บางรูปอ่านไม่สำเร็จ' : '';
-    setOcrHint(evidence + ' · ' + status + statusHint + filledHint + unreadable, 'ok');
+    setOcrHint(evidence + ' · ' + status + statusHint + unreadable, 'ok');
   } else if (results.includes(null)) {
     setOcrHint('แนบรูปแล้ว แต่บางรูปอ่านอัตโนมัติไม่สำเร็จ · ตรวจสอบสถานะและข้อมูลได้เอง', 'warn');
   } else if (results.length) {
