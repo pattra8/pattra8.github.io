@@ -6,7 +6,7 @@
 <title>Pattra Villa 8 — รายจ่ายนิติบุคคล</title>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&family=IBM+Plex+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/resident-badge.css">
 <script src="/assets/resident-badge.js" defer></script>
 <link rel="stylesheet" href="/assets/resident-auth.css">
@@ -46,11 +46,11 @@
 
     --r-sm: 8px; --r-md: 12px; --r-lg: 16px; --r-xl: 20px;
     --font-display: 'Cormorant Garamond', Georgia, serif;
-    --font-num: 'IBM Plex Sans', 'IBM Plex Sans Thai', sans-serif;
+    --font-num: 'Sarabun', 'IBM Plex Sans Thai', sans-serif;
   }
   *,*::before,*::after { margin:0; padding:0; box-sizing:border-box; }
   body {
-    font-family: 'IBM Plex Sans Thai','IBM Plex Sans',sans-serif;
+    font-family: 'Sarabun','IBM Plex Sans Thai','IBM Plex Sans',sans-serif;
     background: var(--bg); color: var(--text-hi);
     min-height: 100vh; -webkit-font-smoothing: antialiased;
   }
@@ -85,7 +85,7 @@
   .btn-admin-toggle {
     background:transparent; border:1px solid var(--accent); color:var(--accent);
     padding:8px 20px; border-radius:8px; font-size:12px; font-weight:500;
-    font-family:'IBM Plex Sans Thai',sans-serif; cursor:pointer; transition:all .2s;
+    font-family:'Sarabun','IBM Plex Sans Thai',sans-serif; cursor:pointer; transition:all .2s;
     letter-spacing:.08em;
   }
   .btn-admin-toggle:hover  { background:var(--accent); color:#fff; }
@@ -109,7 +109,7 @@
 
   /* ── SECTION HEADER ── */
   .section-header { display:flex; align-items:center; justify-content:space-between; margin-bottom:16px; }
-  .section-title  { font-family:'IBM Plex Sans Thai','IBM Plex Sans',sans-serif; font-size:18px; font-weight:600; color:var(--text-hi); line-height:1.35; letter-spacing:0; }
+  .section-title  { font-family:'Sarabun','IBM Plex Sans Thai','IBM Plex Sans',sans-serif; font-size:18px; font-weight:600; color:var(--text-hi); line-height:1.35; letter-spacing:0; }
   .section-sub    { font-size:12px; color:var(--text-lo); margin-top:2px; }
 
   /* ── BUTTONS ── */
@@ -839,7 +839,7 @@
     header { padding:0 16px; }
     .fab { bottom:20px; right:20px; }
   }
-  .project-report { --pj-ink:#2A2218; --pj-mid:#6B5D4A; --pj-rose:#A2395B; --pj-bar:#D9534F; --pj-track:#EFE4D2; max-width:1040px; margin:0 auto; color:var(--pj-ink); font-family:'IBM Plex Sans Thai',sans-serif; font-variant-numeric:tabular-nums; }
+  .project-report { --pj-ink:#2A2218; --pj-mid:#6B5D4A; --pj-rose:#A2395B; --pj-bar:#D9534F; --pj-track:#EFE4D2; max-width:1040px; margin:0 auto; color:var(--pj-ink); font-family:'Sarabun','IBM Plex Sans Thai',sans-serif; font-variant-numeric:tabular-nums; }
   .project-head { display:flex; align-items:center; justify-content:space-between; gap:12px; }
   .project-head h2 { margin:0; font-size:18px; font-weight:600; line-height:1.3; }
   .project-year { appearance:none; -webkit-appearance:none; width:auto; height:38px; padding:0 30px 0 14px; font:inherit; font-size:14px; font-weight:600; color:var(--pj-ink); border:0; border-radius:999px; cursor:pointer;
@@ -1429,6 +1429,8 @@
   .search-icon svg { width:20px; height:20px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; }
 
   .expense-list { gap:16px; }
+  /* Looped Thai, same family as the page header: easier to read than the loopless UI font. */
+  .list-sheet, .search-wrap .filter-search, .filters .status-filter-select { font-family:'Sarabun','IBM Plex Sans Thai',sans-serif; }
   .list-sheet { padding:8px 0; background:var(--surface); border-radius:20px; box-shadow:0 1px 2px rgba(42,34,24,.04), 0 10px 30px rgba(42,34,24,.05); }
   .list-sheet.is-wait { background:var(--wait-bg); box-shadow:none; }
   .list-sheet h3 { padding:12px 24px 2px; font-size:16px; font-weight:500; line-height:1.5; color:var(--wait-ink); }
@@ -1440,16 +1442,16 @@
   .row-ico svg { width:24px; height:24px; fill:none; stroke:currentColor; stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round; }
   .row-ico .f { fill:currentColor; fill-opacity:.16; }
   .row-text { flex:1; min-width:0; }
-  .row-title { display:block; font-size:17px; font-weight:500; line-height:1.5; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
-  .row-meta { display:block; font-size:14px; line-height:1.5; color:var(--text-mid); }
+  .row-title { display:block; font-size:19px; font-weight:600; line-height:1.5; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .row-meta { display:block; font-size:16px; line-height:1.5; color:var(--text-mid); }
   .is-wait .row-meta { color:var(--wait-ink); }
-  .row-amount { flex:none; font-size:18px; font-weight:500; white-space:nowrap; font-variant-numeric:tabular-nums; }
+  .row-amount { flex:none; font-size:20px; font-weight:600; white-space:nowrap; font-variant-numeric:tabular-nums; }
   .row-amount.refund { color:var(--t-refund-ink); }
   .list-row > .drag-handle { position:absolute; left:2px; top:50%; height:44px; margin-top:-22px; opacity:0; }
   .list-row:hover > .drag-handle { opacity:1; }
   @media (hover:none) { .list-row > .drag-handle { opacity:1; } }
 
-  .fab { background:var(--period-accent); box-shadow:0 6px 18px rgba(80,61,24,.22); }
+  .fab { font-family:inherit; background:var(--period-accent); box-shadow:0 6px 18px rgba(80,61,24,.22); }
   @media(min-width:621px) { .fab.visible { display:none; } }
   @media(max-width:620px) {
     header { padding:0 16px; }
@@ -1471,13 +1473,46 @@
     .list-sheet h3 { padding:10px 16px 0; }
     .list-row { gap:12px; min-height:70px; padding:6px 16px; }
     .list-row > .drag-handle { display:none; }
-    .row-title { font-size:16px; }
-    .row-amount { font-size:17px; }
+    .row-title { display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:2; white-space:normal; overflow-wrap:anywhere; font-size:18px; line-height:1.4; }
+    .row-amount { font-size:19px; }
     /* One full-width add button, with the list fading out behind it. */
     .fab.visible { left:16px; right:16px; bottom:calc(20px + env(safe-area-inset-bottom)); width:auto; height:54px; padding:0; gap:6px; border-radius:14px; font-size:17px; font-weight:500; box-shadow:none; }
     .fab:hover { transform:none; box-shadow:none; }
     .fab-label { display:inline; }
     body:has(.fab.visible:not([hidden])):not(.no-scroll)::after { content:''; position:fixed; left:0; right:0; bottom:0; height:calc(104px + env(safe-area-inset-bottom)); z-index:140; pointer-events:none; background:linear-gradient(rgba(249,243,233,0), var(--bg) 42%); }
+  }
+
+  /* ── BILL DETAIL: name and date as the heading, on a tinted band, everything else on white; category is a small line at the end ── */
+  #detailModal .modal { max-width:460px; padding:28px; border-radius:24px; font-family:'Sarabun','IBM Plex Sans Thai',sans-serif; color:var(--text-hi); }
+  #detailModal .modal-close { top:15px; right:16px; width:44px; height:44px; border-radius:50%; background:none; font-size:26px; font-weight:400; line-height:1; }
+  #detailModal .modal-close:hover { background:#EFDFC6; }
+  .bill-head { margin:-28px -28px 0; padding:22px 28px 18px; background:#F6EBDA; }
+  .bill-sum { display:flex; flex-wrap:wrap; align-items:baseline; justify-content:space-between; gap:0 16px; margin-top:18px; font-size:16px; line-height:1.6; }
+  .bill-amount { font-size:32px; font-weight:600; line-height:1.4; white-space:nowrap; font-variant-numeric:tabular-nums; }
+  .bill-amount span { margin-left:6px; font-size:16px; font-weight:400; color:var(--text-mid); }
+  .bill-amount.refund { color:var(--t-refund-ink); }
+  .bill-title { margin:0; padding-right:40px; font-size:20px; font-weight:600; line-height:1.45; text-wrap:balance; overflow-wrap:anywhere; }
+  .bill-when, .bill-note { margin:0; font-size:16px; line-height:1.6; color:var(--text-mid); }
+  .bill-sum .is-paid { color:var(--t-recurring-ink); }
+  .bill-sum .is-wait { color:#7F4A16; font-weight:600; }
+  .bill-note { margin-top:8px; color:var(--text-hi); white-space:pre-wrap; overflow-wrap:anywhere; }
+  .bill-slips { margin-top:16px; }
+  .bill-slips > * { display:flex; flex-wrap:wrap; gap:12px; margin:0; }
+  .bill-slips .slip-thumb, .bill-slips .file-thumb { width:120px !important; height:140px !important; border:0; border-radius:14px; background:var(--bg); object-fit:cover; object-position:top; box-shadow:0 0 0 1px rgba(42,34,24,.08); }
+  .bill-tags { margin:20px 0 0; font-size:14px; line-height:1.5; color:var(--text-mid); }
+  #detailActions { gap:8px; margin-top:20px; padding:0; border:0; }
+  #detailActions:empty { display:none; }
+  #detailActions button { height:48px; border:0; border-radius:14px; font-family:inherit; font-size:16px; font-weight:600; cursor:pointer; }
+  .bill-edit { flex:1; background:#F4E4C9; color:#7F4A16; }
+  .bill-edit:hover { background:#EFDAB6; }
+  .bill-delete { padding:0 20px; background:none; color:#9B3A2E; }
+  .bill-delete:hover { background:#FBEDE9; }
+  #detailModal button:focus-visible { outline:2px solid var(--period-accent); outline-offset:2px; }
+  @media(max-width:580px) {
+    #detailModal { align-items:flex-end; padding:0; }
+    #detailModal .modal-close { right:10px; }
+    .bill-head { margin:-24px -20px 0; padding-inline:20px; }
+    #detailModal .modal { max-width:none; max-height:88dvh; padding:24px 20px calc(20px + env(safe-area-inset-bottom)); border-radius:24px 24px 0 0; }
   }
 
   #expenseModal .slip-hero { margin-bottom:16px; }
@@ -1491,6 +1526,8 @@
     background:#FFFAF1; border:2px solid #CB9455; color:var(--text-hi); font-weight:700;
   }
   #expenseModal #fTitle { font-size:18px; }
+  /* Room for Thai vowels below the line (ดู) inside text boxes */
+  input.form-input, .filter-search { line-height:1.7; }
   #expenseModal #fAmount { font-size:21px; }
   #expenseModal #fTitle:focus, #expenseModal #fAmount:focus {
     background:white; border-color:var(--accent); box-shadow:0 0 0 3px var(--accent-bg);
@@ -4169,31 +4206,25 @@ function removeSlip(i){
 
 function openDetail(id) {
   const e=expenses.find(x=>x.id===id); if(!e)return;
-  const slipsHtml=e.slips&&e.slips.length?`<div class="detail-section"><div class="detail-label">ไฟล์แนบ</div>${attachmentsHtml(e.slips,true)}</div>`:'';
-  const detailHtml = e.detail ? escapeHtml(e.detail) : '';
-  const noteHtml = e.note ? escapeHtml(e.note) : '';
+  const net = Math.abs(Number(e.amount) || 0);
+  const amountText = net.toLocaleString('en-US', { minimumFractionDigits: Number.isInteger(net) ? 0 : 2, maximumFractionDigits: 2 });
+  const project = reportCategory(e);
+  const tags = [typeLabelPlain(e.type), costCategoryValue(e), project === REPORT_UNASSIGNED ? '' : REPORT_LABELS[project]].filter(Boolean);
+  const notes = [e.detail, e.note].filter(Boolean).map(text => `<p class="bill-note">${escapeHtml(text)}</p>`).join('');
   document.getElementById('detailContent').innerHTML=`
-    <div class="detail-head" style="--rail:${typeRailColor(e.type)}">
-      <div class="detail-head-meta">
-        <span class="expense-type-inline">${typeLabelPlain(e.type)}</span>
-        <span class="expense-category-badge">${costCategoryChip(e)}</span>
-      </div>
-      <div class="detail-head-title">${escapeHtml(e.title)}</div>
+    <div class="bill-head">
+      <h2 class="bill-title" id="detailTitle">${escapeHtml(e.title)}</h2>
+      <p class="bill-when">${fmtDate(e.date)}</p>
     </div>
-    <div style="background:var(--bg);border-radius:var(--r-md);padding:14px 16px;margin-bottom:16px">
-      <div style="font-size:11px;font-weight:600;color:var(--text-lo);text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px">จำนวนเงิน</div>
-      <div style="font-size:30px;font-weight:800;color:${isRefundExpense(e) ? 'var(--refund)' : 'var(--text-hi)'};letter-spacing:-0.5px">${fmtExpenseAmount(e)}</div>
+    <div class="bill-sum">
+      <div class="bill-amount${isRefundExpense(e) ? ' refund' : ''}">${isRefundExpense(e) ? '+' : ''}${amountText}<span>บาท</span></div>
+      <span class="${e.status === 'paid' ? 'is-paid' : 'is-wait'}">${e.status === 'paid' ? '✓ ' : ''}${e.status !== 'paid' && e.type !== 'refund' ? 'รอจ่าย' : expenseStatusText(e.status, e.type)}</span>
     </div>
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:4px">
-      <div class="detail-section"><div class="detail-label">วันที่</div><div class="detail-value">${fmtDate(e.date)}</div></div>
-      <div class="detail-section"><div class="detail-label">สถานะ</div><div class="detail-value">${e.status === 'paid' ? '✅ ' : '⏳ '}${expenseStatusText(e.status, e.type)}</div></div>
-    </div>
-    <div class="detail-section"><div class="detail-label">โปรเจค</div><div class="detail-value">${REPORT_LABELS[reportCategory(e)]}</div></div>
-    ${detailHtml?`<div class="detail-section"><div class="detail-label">รายละเอียด</div><div class="detail-value detail-value-multiline">${detailHtml}</div></div>`:''}
-    ${noteHtml?`<div class="detail-section"><div class="detail-label">หมายเหตุ</div><div class="detail-value detail-value-multiline">${noteHtml}</div></div>`:''}
-    ${slipsHtml}`;
+    ${notes}
+    ${e.slips?.length ? `<div class="bill-slips">${attachmentsHtml(e.slips, true)}</div>` : ''}
+    <p class="bill-tags">${tags.map(escapeHtml).join(' · ')}</p>`;
   document.getElementById('detailActions').innerHTML=isAdmin
-    ?`<button class="btn btn-danger btn-sm" onclick="deleteExpense('${e.id}')">ลบ</button><button class="btn btn-ghost" onclick="closeModal('detailModal');openEditModal('${e.id}')">แก้ไข</button>`
+    ?`<button class="bill-edit" onclick="closeModal('detailModal');openEditModal('${e.id}')">แก้ไข</button><button class="bill-delete" onclick="deleteExpense('${e.id}')">ลบ</button>`
     :'';
   document.getElementById('detailModal').classList.add('open');
 }
