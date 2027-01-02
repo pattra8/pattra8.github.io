@@ -1402,18 +1402,23 @@
   .period-nav button { display:grid; place-items:center; width:48px; height:44px; padding:0; border:0; border-radius:22px; background:none; color:var(--period-accent); cursor:pointer; }
   .period-nav button:hover { background:var(--surface2); }
   .period-nav svg { width:20px; height:20px; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
-  /* Recent months as tappable bars: how this month compares, and a way to get there. */
-  .mc-months { display:flex; gap:4px; margin-top:10px; }
-  .mc-months button { position:relative; flex:1 1 0; min-width:0; padding:0; border:0; border-radius:10px; background:none; font-family:inherit; font-size:14px; line-height:1.5; color:var(--text-mid); cursor:pointer; }
-  .mb-plot { display:flex; align-items:flex-end; justify-content:center; height:88px; padding-top:24px; }
-  .mb-bar { position:relative; display:block; width:min(44px, 70%); min-height:3px; border-radius:6px 6px 0 0; background:#E0D0AE; transition:background .15s; }
-  .mb-name { display:block; padding:6px 0 4px; }
-  .mc-months button:hover .mb-bar { background:#CDB583; }
-  .mc-months [aria-current] { color:var(--text-hi); font-weight:600; }
-  .mc-months [aria-current] .mb-bar, .mc-months [aria-current]:hover .mb-bar { background:var(--period-accent); }
-  .mb-tip { position:absolute; bottom:calc(100% + 2px); left:50%; transform:translateX(-50%); font-size:13px; font-weight:500; line-height:20px; color:var(--text-hi); white-space:nowrap; font-variant-numeric:tabular-nums; opacity:0; pointer-events:none; }
-  .mc-months button:hover .mb-tip, .mc-months button:focus-visible .mb-tip { opacity:1; }
-  .mc-months button:focus-visible { outline:2px solid var(--period-accent); outline-offset:0; }
+  .to-now { display:grid; place-items:center; flex:none; width:44px; height:44px; margin-right:auto; padding:0; border:0; border-radius:50%; background:#F4E4C9; color:#7F4A16; cursor:pointer; }
+  .to-now svg { width:22px; height:22px; fill:none; stroke:currentColor; stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round; }
+  .to-now[hidden] { display:none; }
+  .to-now:hover { background:#EFDAB6; }
+  /* Year beside the month name, then January to December. */
+  #monthHeroCard .period-when { flex-direction:row; }
+  #monthHeroCard .mc-year { position:absolute; width:1px; height:1px; margin:0; overflow:hidden; clip-path:inset(50%); }
+  .mc-years { display:flex; flex:none; align-items:center; font-size:18px; font-weight:500; color:var(--text-hi); font-variant-numeric:tabular-nums; }
+  .mc-months { display:grid; grid-template-columns:repeat(12, minmax(0, 1fr)); margin-top:12px; }
+  .mc-years button, .mc-months button { min-width:0; height:44px; padding:0; border:0; border-radius:14px; background:none; font-family:inherit; font-size:16px; color:var(--text-mid); white-space:nowrap; cursor:pointer; }
+  .mc-years button { display:grid; place-items:center; width:44px; color:var(--period-accent); }
+  .mc-years button:disabled { opacity:.25; cursor:default; }
+  .mc-years svg { width:20px; height:20px; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
+  .mc-months .is-future { color:#7A6C58; }
+  .mc-months button:hover { color:var(--text-hi); }
+  .mc-months [aria-current], .mc-months [aria-current]:hover { background:#F4E4C9; color:#7F4A16; font-weight:600; }
+  .mc-years button:focus-visible, .mc-months button:focus-visible, .to-now:focus-visible { outline:2px solid var(--period-accent); outline-offset:0; }
 
   .transaction-toolbar { display:block; margin-bottom:20px; }
   .filters { margin-bottom:20px; }
@@ -1452,13 +1457,16 @@
     .top-add { display:none !important; }
     .top-bar { margin-bottom:18px; }
     .month-card { margin-bottom:20px; }
-    .period-row { display:block; }
-    .period-when { flex-direction:row; justify-content:space-between; }
+    .period-row { display:grid; grid-template-columns:1fr auto; gap:4px 12px; }
+    .period-when { grid-column:1 / -1; flex-direction:row; justify-content:space-between; }
+    .month-card .mc-amount { grid-area:2 / 1; min-height:44px; }
+    .to-now { grid-area:2 / 2; margin:0; }
     .month-card .mc-month { font-size:34px; }
     .mc-year { margin-left:8px; font-size:16px; }
     .month-card .mc-amount { font-size:26px; }
-    .mc-months { margin-top:4px; }
-    .mb-plot { height:76px; }
+    #monthHeroCard .period-when { gap:8px; }
+    .mc-years { margin-right:-12px; }
+    .mc-months { grid-template-columns:repeat(6, minmax(0, 1fr)); gap:4px 0; margin-top:8px; }
     #pageDashboard > .transaction-toolbar, .filters { margin-bottom:14px; }
     .list-sheet h3 { padding:10px 16px 0; }
     .list-row { gap:12px; min-height:70px; padding:6px 16px; }
@@ -1867,12 +1875,13 @@ function populateMonthFilter() {
 const dashMonthSelect = Object.assign(document.createElement('select'), { id: 'dashMonthFilter' });
 dashMonthSelect.setAttribute('aria-label', 'เลือกเดือน');
 dashMonthSelect.addEventListener('change', () => renderDashboard());
-function populateDashMonthFilter() {
-  const values = availableMonthValues();
-  // Keep the month on screen even if it has no data yet.
-  const selected = dashMonthSelect.value || currentMonthValue();
-  if (!values.includes(selected)) { values.push(selected); values.sort().reverse(); }
-  dashMonthSelect.replaceChildren(...values.map(val => new Option(monthOptionLabel(val), val, false, val === selected)));
+// January to December of the year on screen. The year itself sits beside the heading.
+function populateDashMonthFilter(selected = dashMonthSelect.value || currentMonthValue()) {
+  const year = selected.slice(0, 4);
+  dashMonthSelect.replaceChildren(...MONTH_EN.map((name, m) => {
+    const val = `${year}-${String(m+1).padStart(2,'0')}`;
+    return new Option(name, val, false, val === selected);
+  }));
 }
 
 function getResidentSession() {
@@ -2324,39 +2333,45 @@ function periodCardHtml(heading, total, stepFn, unit) {
 function renderMonthHero() {
   const {yr,mi} = getMonthFilter();
   const me = getMonthExpenseItems();
-  const heading = `${MONTH_TH[mi]}<span class="mc-year">${yr}</span>`;
+  const heading = `${MONTH_EN[mi]}<span class="mc-year">${yr}</span>`;
   const card = document.getElementById('monthHeroCard');
-  // Built once, then only the text changes, so the arrows and picker keep keyboard focus.
+  // Built once, then only the text changes, so the picker keeps keyboard focus.
   if (!card.firstElementChild) {
-    card.innerHTML = periodCardHtml(heading, 0, 'stepDashMonth', 'เดือน') + '<div class="mc-months" role="group" aria-label="ยอดจ่ายแต่ละเดือน"></div>';
+    card.innerHTML = periodCardHtml(heading, 0, 'stepDashMonth', 'เดือน') + '<div class="mc-months" role="group" aria-label="เลือกเดือน"></div>';
+    // The month row replaces the arrows here; the yearly card keeps them.
+    card.querySelector('.period-nav').outerHTML = '<div class="mc-years" role="group" aria-label="เลือกปี"></div>';
     card.querySelector('.mc-pick').append(dashMonthSelect);
+    card.querySelector('.period-when').insertAdjacentHTML('afterend', '<button type="button" class="to-now" onclick="goToCurrentMonth()" aria-label="กลับเดือนนี้" title="กลับเดือนนี้"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5.5" width="16" height="14.5" rx="4" fill="currentColor" fill-opacity=".16"/><path d="M4 10.5h16M8.5 3.5v4M15.5 3.5v4"/><circle cx="12" cy="15.2" r="1.7" fill="currentColor" stroke="none"/></svg></button>');
   }
   card.querySelector('.mc-month').innerHTML = heading;
   card.querySelector('.mc-amount').innerHTML = periodAmountHtml(sumNetExpenses(me));
-  renderMonthBars(card.querySelector('.mc-months'), yr, mi);
+  card.querySelector('.to-now').hidden = `${yr}-${String(mi+1).padStart(2,'0')}` === currentMonthValue();
+  renderMonthPicker(card, yr, mi);
 }
-// 12 months (6 on phones) ending this month; older or later picks slide the window to fit.
-const monthBarsNarrow = window.matchMedia('(max-width:620px)');
-monthBarsNarrow.addEventListener('change', () => { if (isDashboardPageVisible()) renderMonthHero(); });
-function renderMonthBars(box, yr, mi) {
-  const count = monthBarsNarrow.matches ? 6 : 12;
-  const now = new Date(), today = now.getFullYear() * 12 + now.getMonth(), picked = yr * 12 + mi;
-  const end = picked > today ? picked : Math.min(today, picked + count - 1);
-  const totals = new Map();
-  expenses.forEach(e => {
-    const d = new Date(e.date), key = d.getFullYear() * 12 + d.getMonth();
-    totals.set(key, (totals.get(key) || 0) + expenseNetAmount(e));
-  });
-  const months = Array.from({ length: count }, (_, i) => end - count + 1 + i)
-    .map(key => ({ y: Math.floor(key / 12), m: key % 12, sum: Math.max(0, Math.round(totals.get(key) || 0)), on: key === picked }));
-  const max = Math.max(1, ...months.map(x => x.sum));
-  const hadFocus = box.contains(document.activeElement);
-  box.innerHTML = months.map(x => {
-    const amount = x.sum.toLocaleString('en-US');
-    return `<button type="button"${x.on ? ' aria-current="true"' : ''} onclick="setDashMonth(${x.y},${x.m})" aria-label="${MONTH_TH[x.m]} ${x.y} ${amount} บาท">
-      <span class="mb-plot"><span class="mb-bar" style="height:${(x.sum / max * 100).toFixed(2)}%"><span class="mb-tip">${amount}</span></span></span><span class="mb-name">${MONTH_SH[x.m]}</span></button>`;
-  }).join('');
-  if (hadFocus) box.querySelector('[aria-current]')?.focus({ preventScroll: true });
+function goToCurrentMonth() {
+  const now = new Date();
+  setDashMonth(now.getFullYear(), now.getMonth());
+  // The button just hid itself, so hand keyboard focus to its neighbour.
+  document.querySelector('#monthHeroCard .mc-months [aria-current]').focus({ preventScroll: true });
+}
+// One year at a time between two arrows, then January to December of that year.
+function renderMonthPicker(card, yr, mi) {
+  const now = new Date(), thisYear = now.getFullYear(), today = thisYear * 12 + now.getMonth();
+  const used = expenses.map(e => new Date(e.date).getFullYear()).filter(Number.isFinite);
+  const first = Math.min(thisYear, ...used), last = Math.max(thisYear, ...used);
+  const focused = card.contains(document.activeElement) ? document.activeElement.dataset.k : null;
+  const arrow = (y, key, label, path) => {
+    // Going to this year never lands on a month that has not happened yet.
+    const m = y === thisYear ? Math.min(mi, now.getMonth()) : mi;
+    return `<button type="button" data-k="${key}" aria-label="${label}"${y < first || y > last ? ' disabled' : ''} onclick="setDashMonth(${y},${m})"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${path}"/></svg></button>`;
+  };
+  const years = arrow(yr - 1, 'yprev', 'ปีก่อนหน้า', 'm15 6-6 6 6 6') + `<span>${yr}</span>` + arrow(yr + 1, 'ynext', 'ปีถัดไป', 'm9 6 6 6-6 6');
+  const months = MONTH_EN.map((name, m) =>
+    `<button type="button" data-k="m${m}"${yr * 12 + m > today ? ' class="is-future"' : ''}${m === mi ? ' aria-current="true"' : ''} onclick="setDashMonth(${yr},${m})" aria-label="${name} ${yr}">${name.slice(0, 3)}</button>`).join('');
+  card.querySelector('.mc-years').innerHTML = years;
+  card.querySelector('.mc-months').innerHTML = months;
+  // An arrow that just reached the last year is disabled, so focus its partner.
+  if (focused) [focused, 'yprev', 'ynext'].map(k => card.querySelector(`[data-k="${k}"]`)).find(b => b && !b.disabled)?.focus({ preventScroll: true });
 }
 function stepDashMonth(delta) {
   const {yr,mi} = getMonthFilter();
@@ -2365,8 +2380,7 @@ function stepDashMonth(delta) {
 function setDashMonth(year, month) {
   const d = new Date(year, month, 1);
   const val = `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}`;
-  if (![...dashMonthSelect.options].some(o => o.value === val)) dashMonthSelect.add(new Option(monthOptionLabel(val), val));
-  dashMonthSelect.value = val;
+  populateDashMonthFilter(val);
   renderDashboard();
 }
 
@@ -4388,6 +4402,7 @@ Object.assign(window, {
   reportSelectKey,
   stepDashMonth,
   setDashMonth,
+  goToCurrentMonth,
   stepAnnualYear,
   setMoreFields,
   setExpensesStatusFilter,
