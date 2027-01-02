@@ -1482,37 +1482,40 @@
     body:has(.fab.visible:not([hidden])):not(.no-scroll)::after { content:''; position:fixed; left:0; right:0; bottom:0; height:calc(104px + env(safe-area-inset-bottom)); z-index:140; pointer-events:none; background:linear-gradient(rgba(249,243,233,0), var(--bg) 42%); }
   }
 
-  /* ── BILL DETAIL: name and date as the heading, on a tinted band, everything else on white; category is a small line at the end ── */
-  #detailModal .modal { max-width:460px; padding:28px; border-radius:24px; font-family:'Sarabun','IBM Plex Sans Thai',sans-serif; color:var(--text-hi); }
-  #detailModal .modal-close { top:15px; right:16px; width:44px; height:44px; border-radius:50%; background:none; font-size:26px; font-weight:400; line-height:1; }
-  #detailModal .modal-close:hover { background:#EFDFC6; }
-  .bill-head { margin:-28px -28px 0; padding:22px 28px 18px; background:#F6EBDA; }
-  .bill-sum { display:flex; flex-wrap:wrap; align-items:baseline; justify-content:space-between; gap:0 16px; margin-top:18px; font-size:16px; line-height:1.6; }
-  .bill-amount { font-size:32px; font-weight:600; line-height:1.4; white-space:nowrap; font-variant-numeric:tabular-nums; }
-  .bill-amount span { margin-left:6px; font-size:16px; font-weight:400; color:var(--text-mid); }
+  /* ── BILL DETAIL: name and price on one card, everything else on a second card below. Only the second card scrolls, so ×, the name and the buttons stay put ── */
+  #detailModal { background:rgba(244,236,223,.88); }
+  #detailModal .modal { display:flex; flex-direction:column; max-width:420px; max-height:calc(100dvh - 32px); padding:52px 0 0; overflow:visible; border:0; border-radius:0; background:none; box-shadow:none; font-family:'Sarabun','IBM Plex Sans Thai',sans-serif; color:var(--text-hi); }
+  #detailModal .modal-close { top:0; right:0; width:44px; height:44px; border-radius:50%; background:none; font-size:28px; font-weight:400; line-height:1; color:var(--text-hi); }
+  #detailModal .modal-close:hover { background:#E6DAC6; }
+  #detailContent { display:flex; flex-direction:column; gap:10px; min-height:0; }
+  .bill-head, .bill-body { border-radius:20px; background:#FFFEFB; box-shadow:0 8px 24px rgba(74,54,24,.09); }
+  .bill-body { min-height:0; padding:20px 26px 24px; overflow-y:auto; overscroll-behavior:contain; scrollbar-width:none; }
+  .bill-head { display:flex; flex:none; flex-wrap:wrap; justify-content:space-between; gap:0 20px; padding:20px 26px; }
+  .bill-title { flex:1 1 56%; min-width:0; margin:0; font-size:20px; font-weight:600; line-height:1.5; text-wrap:balance; overflow-wrap:anywhere; }
+  .bill-amount { margin-left:auto; font-size:28px; font-weight:700; line-height:30px; white-space:nowrap; font-variant-numeric:tabular-nums; }
   .bill-amount.refund { color:var(--t-refund-ink); }
-  .bill-title { margin:0; padding-right:40px; font-size:20px; font-weight:600; line-height:1.45; text-wrap:balance; overflow-wrap:anywhere; }
+  .bill-sub { display:flex; align-items:center; justify-content:space-between; gap:16px; }
   .bill-when, .bill-note { margin:0; font-size:16px; line-height:1.6; color:var(--text-mid); }
-  .bill-sum .is-paid { color:var(--t-recurring-ink); }
-  .bill-sum .is-wait { color:#7F4A16; font-weight:600; }
-  .bill-note { margin-top:8px; color:var(--text-hi); white-space:pre-wrap; overflow-wrap:anywhere; }
-  .bill-slips { margin-top:16px; }
+  .bill-stamp { padding:1px 12px; border:2px solid currentColor; border-radius:8px; font-size:17px; font-weight:700; line-height:1.6; white-space:nowrap; color:#4A7340; transform:rotate(-5deg); }
+  .bill-stamp.is-wait { color:#96541A; }
+  .bill-note { margin-top:10px; color:var(--text-hi); white-space:pre-wrap; overflow-wrap:anywhere; }
+  .bill-slips { margin-top:20px; }
   .bill-slips > * { display:flex; flex-wrap:wrap; gap:12px; margin:0; }
-  .bill-slips .slip-thumb, .bill-slips .file-thumb { width:120px !important; height:140px !important; border:0; border-radius:14px; background:var(--bg); object-fit:cover; object-position:top; box-shadow:0 0 0 1px rgba(42,34,24,.08); }
+  .bill-slips .slip-thumb, .bill-slips .file-thumb { width:120px !important; height:140px !important; border:0; border-radius:14px; background:var(--bg); object-fit:cover; object-position:left top; box-shadow:0 0 0 1px rgba(42,34,24,.1); }
   .bill-tags { margin:20px 0 0; font-size:14px; line-height:1.5; color:var(--text-mid); }
-  #detailActions { gap:8px; margin-top:20px; padding:0; border:0; }
+  #detailActions { position:relative; bottom:auto; z-index:1; flex:none; gap:8px; margin-top:10px; padding:0; border:0; background:none; }
   #detailActions:empty { display:none; }
   #detailActions button { height:48px; border:0; border-radius:14px; font-family:inherit; font-size:16px; font-weight:600; cursor:pointer; }
-  .bill-edit { flex:1; background:#F4E4C9; color:#7F4A16; }
-  .bill-edit:hover { background:#EFDAB6; }
-  .bill-delete { padding:0 20px; background:none; color:#9B3A2E; }
+  .bill-edit { flex:1; background:#FFFEFB; color:var(--text-hi); box-shadow:0 4px 14px rgba(74,54,24,.1); }
+  .bill-edit:hover { background:#F4E4C9; }
+  .bill-delete { padding:0 22px; background:#FFFEFB; color:#9B3A2E; box-shadow:0 4px 14px rgba(74,54,24,.1); }
   .bill-delete:hover { background:#FBEDE9; }
   #detailModal button:focus-visible { outline:2px solid var(--period-accent); outline-offset:2px; }
   @media(max-width:580px) {
-    #detailModal { align-items:flex-end; padding:0; }
-    #detailModal .modal-close { right:10px; }
-    .bill-head { margin:-24px -20px 0; padding-inline:20px; }
-    #detailModal .modal { max-width:none; max-height:88dvh; padding:24px 20px calc(20px + env(safe-area-inset-bottom)); border-radius:24px 24px 0 0; }
+    #detailModal { align-items:flex-end; padding:16px 16px calc(16px + env(safe-area-inset-bottom)); }
+    #detailModal .modal { max-width:none; max-height:100%; }
+    .bill-head { padding:18px 20px; }
+    .bill-body { padding:18px 20px 22px; }
   }
 
   #expenseModal .slip-hero { margin-bottom:16px; }
@@ -4214,15 +4217,15 @@ function openDetail(id) {
   document.getElementById('detailContent').innerHTML=`
     <div class="bill-head">
       <h2 class="bill-title" id="detailTitle">${escapeHtml(e.title)}</h2>
-      <p class="bill-when">${fmtDate(e.date)}</p>
+      <div class="bill-amount${isRefundExpense(e) ? ' refund' : ''}" aria-label="${isRefundExpense(e) ? '+' : ''}${amountText} บาท">${isRefundExpense(e) ? '+' : ''}${amountText}</div>
     </div>
-    <div class="bill-sum">
-      <div class="bill-amount${isRefundExpense(e) ? ' refund' : ''}">${isRefundExpense(e) ? '+' : ''}${amountText}<span>บาท</span></div>
-      <span class="${e.status === 'paid' ? 'is-paid' : 'is-wait'}">${e.status === 'paid' ? '✓ ' : ''}${e.status !== 'paid' && e.type !== 'refund' ? 'รอจ่าย' : expenseStatusText(e.status, e.type)}</span>
+    <div class="bill-body"><div class="bill-sub">
+      <p class="bill-when">${fmtDate(e.date)}</p>
+      <span class="bill-stamp${e.status === 'paid' ? '' : ' is-wait'}">${e.status !== 'paid' && e.type !== 'refund' ? 'รอจ่าย' : expenseStatusText(e.status, e.type)}</span>
     </div>
     ${notes}
     ${e.slips?.length ? `<div class="bill-slips">${attachmentsHtml(e.slips, true)}</div>` : ''}
-    <p class="bill-tags">${tags.map(escapeHtml).join(' · ')}</p>`;
+    <p class="bill-tags">${tags.map(escapeHtml).join(' · ')}</p></div>`;
   document.getElementById('detailActions').innerHTML=isAdmin
     ?`<button class="bill-edit" onclick="closeModal('detailModal');openEditModal('${e.id}')">แก้ไข</button><button class="bill-delete" onclick="deleteExpense('${e.id}')">ลบ</button>`
     :'';
