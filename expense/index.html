@@ -651,7 +651,7 @@
     white-space:nowrap; word-break:keep-all; line-break:strict;
   }
   .type-btn.active-recurring   { background:var(--ok-bg);    border-color:var(--ok);    color:var(--ok);    font-weight:600; }
-  .type-btn.active-investment  { background:var(--amber-bg); border-color:var(--amber); color:var(--amber); font-weight:600; }
+  .type-btn.active-investment  { background:var(--t-investment-bg); border-color:var(--t-investment-ink); color:var(--t-investment-ink); font-weight:600; }
   .type-btn.active-maintenance { background:var(--rose-bg);  border-color:var(--rose);  color:var(--rose);  font-weight:600; }
   .type-btn.active-general     { background:var(--violet-bg); border-color:var(--violet); color:var(--violet); font-weight:600; }
   .type-btn.active-refund      { background:var(--refund-bg); border-color:var(--refund); color:var(--refund); font-weight:600; }
@@ -762,7 +762,7 @@
     align-items:center; justify-content:center;
     transition:transform .18s, box-shadow .18s;
   }
-  .fab:hover { transform:scale(1.08); box-shadow:0 6px 28px rgba(79,110,247,.55); }
+  .fab:hover { transform:scale(1.08); box-shadow:0 6px 28px rgba(80,61,24,.28); }
   .fab.visible { display:flex; }
 
   /* ── CAP SETTINGS inline in cap-card ── */
@@ -957,19 +957,18 @@
 
   /* Drag-and-drop reorder (admin) */
   .reorder-active, .reorder-active * { cursor:grabbing !important; user-select:none !important; }
-  .reorder-active .expense-card { transition:none; }
-  .reorder-active .expense-card:hover { transform:none; }
-  .expense-card.dragging {
+  .reorder-active .list-row { transition:none; }
+  .reorder-active .list-row:hover { transform:none; }
+  .list-row.dragging {
     position:relative; background:var(--accent-bg); border:2px dashed var(--accent);
     box-shadow:none; transform:none; opacity:1;
   }
-  .expense-card.dragging > * { visibility:hidden; }
-  .expense-card.dragging::before { display:none; }
-  .expense-card.dragging::after {
+  .list-row.dragging > * { visibility:hidden; }
+  .list-row.dragging::after {
     content:'วางที่นี่'; position:absolute; inset:0; display:grid; place-items:center;
     color:var(--accent); font-size:13px; font-weight:600;
   }
-  .expense-card.reorder-ghost {
+  .list-row.reorder-ghost {
     position:fixed; margin:0; z-index:10000; pointer-events:none; box-sizing:border-box;
     background:var(--surface); border:1px solid var(--accent); border-radius:14px;
     box-shadow:0 16px 40px rgba(58,42,22,.2); transition:none; opacity:.97;
@@ -1056,7 +1055,7 @@
   @media (hover:none) and (pointer:coarse) {
     .drag-handle { touch-action:pan-y; -webkit-touch-callout:none; -webkit-user-select:none; }
   }
-  .expense-card.reorder-armed {
+  .list-row.reorder-armed {
     transform:scale(1.02); box-shadow:0 10px 28px rgba(60,40,10,.18);
     outline:2px solid var(--accent); outline-offset:-2px; transition:transform .15s, box-shadow .15s;
   }
@@ -1366,36 +1365,112 @@
     .type-ico { opacity:.85; }
   }
 
-  /* ── Top area (2026-12-29): the period is the one focus, garden green ── */
-  :root { --leaf:#3f6431; --leaf-dk:#32522a; --leaf-ink:#26301f; --leaf-soft:#505947; }
+  /* ── Calm month (2027-01-02): no banner box. Month + total on the page itself,
+     a thin split bar, unpaid bills first, then one sheet of rows. ── */
+  :root {
+    --period-accent:#9A5C1F; --period-accent-dk:#7F4A16;
+    --wait-bg:#F7EBDA; --wait-ink:#654617;
+    --t-recurring:#ADC79D;   --t-recurring-bg:#E6F1E0;   --t-recurring-ink:#3B562B;
+    --t-maintenance:#E2AE9A; --t-maintenance-bg:#FEE7E1; --t-maintenance-ink:#703D30;
+    --t-investment:#D7AEC3;  --t-investment-bg:#FBE6EF;  --t-investment-ink:#6B3B53;
+    --t-general:#CDBE9F;     --t-general-bg:#F3ECDD;     --t-general-ink:#5D503D;
+    --t-refund:#96C9C6;      --t-refund-bg:#DAF3F2;      --t-refund-ink:#025959;
+  }
   .header-app { margin:0; font-family:'Sarabun','IBM Plex Sans Thai',sans-serif; font-size:16px; font-weight:400; line-height:1.5; color:var(--text-mid); }
-  .top-bar { display:flex; align-items:center; justify-content:space-between; gap:16px; min-height:48px; margin-bottom:18px; font-family:'Sarabun','IBM Plex Sans Thai',sans-serif; }
+  header { padding:0 max(20px, calc((100% - 1000px) / 2)); border-bottom:0; }
+  .container { padding-top:12px; }
+  .top-bar { display:flex; align-items:center; justify-content:space-between; gap:16px; min-height:48px; margin-bottom:36px; font-family:'Sarabun','IBM Plex Sans Thai',sans-serif; }
   .page-tabs { display:flex; gap:26px; width:auto; margin:0; padding:0; background:none; border:0; border-radius:0; }
   .page-tab, .page-tab.active { flex:none; min-width:44px; min-height:48px; padding:0; border-radius:0; background:none; border-bottom:2px solid transparent; font-size:16px; font-weight:400; color:var(--text-mid); white-space:nowrap; }
-  .page-tab.active { color:var(--leaf-ink); font-weight:600; border-color:var(--leaf); }
-  .top-add { align-items:center; height:48px; padding:0 20px; border:0; border-radius:14px; background:var(--leaf); color:#fff; font-family:inherit; font-size:16px; font-weight:600; white-space:nowrap; cursor:pointer; }
-  .top-add:hover { background:var(--leaf-dk); }
+  .page-tab.active { color:var(--text-hi); font-weight:600; border-color:var(--period-accent); }
+  .top-add { align-items:center; height:48px; padding:0 20px; border:0; border-radius:14px; background:var(--period-accent); color:#fff; font-family:inherit; font-size:16px; font-weight:600; white-space:nowrap; cursor:pointer; }
+  .top-add:hover { background:var(--period-accent-dk); }
   .top-add.is-off { display:none !important; }
-  .page-tab:focus-visible, .top-add:focus-visible, .period-nav button:focus-visible { outline:2px solid var(--leaf); outline-offset:2px; }
-  .month-card { display:block; padding:20px 26px 22px; margin-bottom:18px; border:0; border-radius:24px; background:linear-gradient(145deg,#eef6e8,#cfe3c3); box-shadow:none; }
-  .period-row { display:flex; align-items:center; justify-content:space-between; gap:12px; }
-  .month-card .mh-summary { gap:0; min-width:0; }
-  .month-card .mc-month { font-size:48px; font-weight:600; line-height:1.4; color:var(--leaf-ink); white-space:nowrap; }
-  .mc-year { margin-left:8px; font-size:16px; font-weight:400; color:var(--leaf-soft); }
-  .month-card .mc-amount { font-size:24px; font-weight:500; line-height:1.5; color:var(--leaf-ink); }
-  .month-card .mc-unit { font-size:16px; color:inherit; }
-  .period-nav { display:flex; gap:8px; flex:none; }
-  .period-nav button { display:grid; place-items:center; width:44px; height:44px; padding:0; border:0; border-radius:50%; background:rgba(255,255,255,.72); color:var(--leaf); cursor:pointer; }
-  .period-nav button:hover { background:#fff; }
+  .page-tab:focus-visible, .top-add:focus-visible, .period-nav button:focus-visible, .list-row:focus-visible, .mc-pick:has(select:focus-visible) { outline:2px solid var(--period-accent); outline-offset:2px; }
+
+  .month-card { display:block; padding:0; margin-bottom:28px; border:0; border-radius:0; background:none; box-shadow:none; }
+  .period-row { display:flex; align-items:center; justify-content:space-between; gap:16px; }
+  .period-when { display:flex; flex-direction:row-reverse; align-items:center; gap:18px; min-width:0; }
+  .mc-pick { position:relative; border-radius:12px; }
+  .month-card .mc-month { font-size:44px; font-weight:600; line-height:1.45; color:var(--text-hi); white-space:nowrap; }
+  .mc-year { margin-left:10px; font-size:18px; font-weight:400; color:var(--text-mid); }
+  /* The month name itself is the month picker: an invisible select covers it. */
+  .mc-pick #dashMonthFilter { display:block; position:absolute; inset:0; width:100%; height:100%; opacity:0; border:0; font-size:16px; cursor:pointer; }
+  .month-card .mc-amount { font-size:32px; font-weight:500; line-height:1.45; color:var(--text-hi); white-space:nowrap; font-variant-numeric:tabular-nums; }
+  .month-card .mc-unit { margin-left:6px; font-size:16px; font-weight:400; color:var(--text-mid); }
+  .period-nav { display:flex; flex:none; background:var(--surface); border-radius:22px; box-shadow:0 1px 2px rgba(42,34,24,.05), 0 4px 14px rgba(42,34,24,.05); }
+  .period-nav button { display:grid; place-items:center; width:48px; height:44px; padding:0; border:0; border-radius:22px; background:none; color:var(--period-accent); cursor:pointer; }
+  .period-nav button:hover { background:var(--surface2); }
   .period-nav svg { width:20px; height:20px; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
-  .fab { background:var(--leaf); box-shadow:0 6px 18px rgba(38,48,31,.25); }
+  /* Recent months as tappable bars: how this month compares, and a way to get there. */
+  .mc-months { display:flex; gap:4px; margin-top:10px; }
+  .mc-months button { position:relative; flex:1 1 0; min-width:0; padding:0; border:0; border-radius:10px; background:none; font-family:inherit; font-size:14px; line-height:1.5; color:var(--text-mid); cursor:pointer; }
+  .mb-plot { display:flex; align-items:flex-end; justify-content:center; height:88px; padding-top:24px; }
+  .mb-bar { position:relative; display:block; width:min(44px, 70%); min-height:3px; border-radius:6px 6px 0 0; background:#E0D0AE; transition:background .15s; }
+  .mb-name { display:block; padding:6px 0 4px; }
+  .mc-months button:hover .mb-bar { background:#CDB583; }
+  .mc-months [aria-current] { color:var(--text-hi); font-weight:600; }
+  .mc-months [aria-current] .mb-bar, .mc-months [aria-current]:hover .mb-bar { background:var(--period-accent); }
+  .mb-tip { position:absolute; bottom:calc(100% + 2px); left:50%; transform:translateX(-50%); font-size:13px; font-weight:500; line-height:20px; color:var(--text-hi); white-space:nowrap; font-variant-numeric:tabular-nums; opacity:0; pointer-events:none; }
+  .mc-months button:hover .mb-tip, .mc-months button:focus-visible .mb-tip { opacity:1; }
+  .mc-months button:focus-visible { outline:2px solid var(--period-accent); outline-offset:0; }
+
+  .transaction-toolbar { display:block; margin-bottom:20px; }
+  .filters { margin-bottom:20px; }
+  .search-wrap .filter-search, .transaction-toolbar .filter-search, #pageDashboard > .transaction-toolbar .filter-search, .filters .status-filter-select { height:50px; border:0; border-radius:16px; font-size:16px; font-weight:400; }
+  .search-wrap .filter-search { padding-left:48px; }
+  .filter-search:focus-visible, .filters .status-filter-select:focus-visible { outline:2px solid var(--period-accent); outline-offset:0; box-shadow:none; }
+  .search-icon { left:18px; display:grid; color:var(--text-mid); }
+  .search-icon svg { width:20px; height:20px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; }
+
+  .expense-list { gap:16px; }
+  .list-sheet { padding:8px 0; background:var(--surface); border-radius:20px; box-shadow:0 1px 2px rgba(42,34,24,.04), 0 10px 30px rgba(42,34,24,.05); }
+  .list-sheet.is-wait { background:var(--wait-bg); box-shadow:none; }
+  .list-sheet h3 { padding:12px 24px 2px; font-size:16px; font-weight:500; line-height:1.5; color:var(--wait-ink); }
+  .list-row { position:relative; display:flex; align-items:center; gap:16px; min-height:74px; padding:8px 24px; cursor:pointer; }
+  .list-row:hover { background:rgba(154,92,31,.045); }
+  .list-row:focus-visible { outline-offset:-2px; border-radius:16px; }
+  .row-ico { flex:none; display:grid; place-items:center; width:44px; height:44px; border-radius:50%; background:var(--row-bg); color:var(--row-ink); }
+  .is-wait .row-ico { background:var(--surface); color:var(--wait-ink); }
+  .row-ico svg { width:24px; height:24px; fill:none; stroke:currentColor; stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round; }
+  .row-ico .f { fill:currentColor; fill-opacity:.16; }
+  .row-text { flex:1; min-width:0; }
+  .row-title { display:block; font-size:17px; font-weight:500; line-height:1.5; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .row-meta { display:block; font-size:14px; line-height:1.5; color:var(--text-mid); }
+  .is-wait .row-meta { color:var(--wait-ink); }
+  .row-amount { flex:none; font-size:18px; font-weight:500; white-space:nowrap; font-variant-numeric:tabular-nums; }
+  .row-amount.refund { color:var(--t-refund-ink); }
+  .list-row > .drag-handle { position:absolute; left:2px; top:50%; height:44px; margin-top:-22px; opacity:0; }
+  .list-row:hover > .drag-handle { opacity:1; }
+  @media (hover:none) { .list-row > .drag-handle { opacity:1; } }
+
+  .fab { background:var(--period-accent); box-shadow:0 6px 18px rgba(80,61,24,.22); }
+  @media(min-width:621px) { .fab.visible { display:none; } }
   @media(max-width:620px) {
+    header { padding:0 16px; }
+    .container { padding:4px 16px calc(112px + env(safe-area-inset-bottom)); }
     .top-add { display:none !important; }
-    .top-bar { margin-bottom:12px; }
-    .month-card { padding:16px 18px; margin-bottom:12px; border-radius:20px; }
-    .month-card .mc-month { font-size:32px; }
+    .top-bar { margin-bottom:18px; }
+    .month-card { margin-bottom:20px; }
+    .period-row { display:block; }
+    .period-when { flex-direction:row; justify-content:space-between; }
+    .month-card .mc-month { font-size:34px; }
+    .mc-year { margin-left:8px; font-size:16px; }
+    .month-card .mc-amount { font-size:26px; }
+    .mc-months { margin-top:4px; }
+    .mb-plot { height:76px; }
+    #pageDashboard > .transaction-toolbar, .filters { margin-bottom:14px; }
+    .list-sheet h3 { padding:10px 16px 0; }
+    .list-row { gap:12px; min-height:70px; padding:6px 16px; }
+    .list-row > .drag-handle { display:none; }
+    .row-title { font-size:16px; }
+    .row-amount { font-size:17px; }
+    /* One full-width add button, with the list fading out behind it. */
+    .fab.visible { left:16px; right:16px; bottom:calc(20px + env(safe-area-inset-bottom)); width:auto; height:54px; padding:0; gap:6px; border-radius:14px; font-size:17px; font-weight:500; box-shadow:none; }
+    .fab:hover { transform:none; box-shadow:none; }
+    .fab-label { display:inline; }
+    body:has(.fab.visible:not([hidden])):not(.no-scroll)::after { content:''; position:fixed; left:0; right:0; bottom:0; height:calc(104px + env(safe-area-inset-bottom)); z-index:140; pointer-events:none; background:linear-gradient(rgba(249,243,233,0), var(--bg) 42%); }
   }
-  @media(max-width:580px) { .fab.visible { box-shadow:0 6px 18px rgba(38,48,31,.25); } }
 
   #expenseModal .slip-hero { margin-bottom:16px; }
   #expenseModal .slip-hero .upload-zone { padding:10px 12px; }
@@ -1457,7 +1532,7 @@
   <!-- DASHBOARD -->
   <div id="pageDashboard">
     <section class="month-card">
-      <div id="monthHeroCard" aria-live="polite" aria-atomic="true"></div>
+      <div id="monthHeroCard"></div>
     </section>
 
     <div class="section-header" hidden>
@@ -1465,19 +1540,12 @@
     </div>
     <div class="transaction-toolbar">
       <div class="search-wrap" id="monthSearchWrap">
-        <span class="search-icon">⌕</span>
-        <input type="text" class="filter-search" id="monthSearch" placeholder="ค้นหารายจ่าย / จำนวนเงินทุกเดือน..." autocomplete="off">
+        <span class="search-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l4.5 4.5"/></svg></span>
+        <input type="text" class="filter-search" id="monthSearch" placeholder="ค้นหา" aria-label="ค้นหารายจ่ายทุกเดือน" autocomplete="off">
         <button type="button" class="search-clear" id="monthSearchClearBtn" aria-label="ล้างคำค้น">×</button>
         <div class="search-suggestions" id="monthSearchSuggestions"></div>
       </div>
-      <select class="month-filter-select" id="dashMonthFilter" aria-label="ขอบเขตการค้นหา" title="เลือกทุกเดือน หรือจำกัดการค้นหาเฉพาะเดือน" onchange="renderDashboard()"></select>
-      <select class="month-filter-select status-filter-select" id="dashStatusFilter" aria-label="กรองตามสถานะ" title="กรองตามสถานะการจ่าย" onchange="setDashboardStatusFilter(this.value)">
-        <option value="">ทุกสถานะ</option>
-        <option value="paid">จ่ายแล้ว</option>
-        <option value="pending">รอดำเนินการ</option>
-      </select>
     </div>
-    <div class="type-chips" id="dashTypeChips" role="group" aria-label="กรองตามประเภท"></div>
     <div class="expense-list" id="recentList"></div>
   </div>
 
@@ -1492,8 +1560,8 @@
     <div class="project-filter" id="expenseProjectFilter" hidden></div>
     <div class="filters">
       <div class="search-wrap" id="expenseSearchWrap">
-        <span class="search-icon">⌕</span>
-        <input type="text" class="filter-search" id="filterSearch" placeholder="ค้นหาหัวข้อ / รายละเอียด / จำนวนเงิน..." autocomplete="off">
+        <span class="search-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l4.5 4.5"/></svg></span>
+        <input type="text" class="filter-search" id="filterSearch" placeholder="ค้นหา" aria-label="ค้นหารายจ่าย" autocomplete="off">
         <button type="button" class="search-clear" id="searchClearBtn" aria-label="ล้างคำค้น">×</button>
         <div class="search-suggestions" id="searchSuggestions"></div>
       </div>
@@ -1795,17 +1863,16 @@ function populateMonthFilter() {
     opts.push(`<option value="${val}">${monthOptionLabel(val)}</option>`));
   monthFilter.innerHTML = opts.join('');
 }
+// The picker lives inside the month heading, so it is created once and moved there.
+const dashMonthSelect = Object.assign(document.createElement('select'), { id: 'dashMonthFilter' });
+dashMonthSelect.setAttribute('aria-label', 'เลือกเดือน');
+dashMonthSelect.addEventListener('change', () => renderDashboard());
 function populateDashMonthFilter() {
-  const sel = document.getElementById('dashMonthFilter');
-  if (!sel) return;
-  const prev = sel.value;
   const values = availableMonthValues();
-  // Keep a scoped month even if it has no data yet. Empty value means search all months.
-  if (prev && !values.includes(prev)) { values.push(prev); values.sort().reverse(); }
-  const selected = prev && values.includes(prev) ? prev : '';
-  sel.innerHTML = ['<option value="">ทุกเดือน</option>', ...values
-    .map(val => `<option value="${val}"${val===selected?' selected':''}>${monthOptionLabel(val)}</option>`)
-  ].join('');
+  // Keep the month on screen even if it has no data yet.
+  const selected = dashMonthSelect.value || currentMonthValue();
+  if (!values.includes(selected)) { values.push(selected); values.sort().reverse(); }
+  dashMonthSelect.replaceChildren(...values.map(val => new Option(monthOptionLabel(val), val, false, val === selected)));
 }
 
 function getResidentSession() {
@@ -2009,11 +2076,36 @@ function showPage(page, resetProject = false) {
 }
 
 function fmt(n) { return '฿'+Number(n).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2}); }
-// Lists show whole baht on phones; the detail view keeps satang.
-function fmtWhole(n) { return '฿'+Math.round(Math.abs(Number(n)||0)).toLocaleString('en-US'); }
+function fmtRowAmount(e) {
+  const sign = isRefundExpense(e) ? '+' : '', value = Math.abs(Number(e?.amount || 0));
+  const exact = value.toLocaleString('en-US', Number.isInteger(value) ? {} : { minimumFractionDigits:2, maximumFractionDigits:2 });
+  return moneyPair(sign + exact, sign + Math.round(value).toLocaleString('en-US'));
+}
 function moneyPair(full, whole) { return `<span class="amt-full">${full}</span><span class="amt-whole">${whole}</span>`; }
 const isPhoneView = () => window.matchMedia('(max-width:580px)').matches;
-const TYPE_ICON = { recurring:'🔄', investment:'📈', maintenance:'🔧', general:'📦', refund:'↩️' };
+// Row icon = what was paid for; its colour = expense type (see --t-* in :root).
+const ROW_ICONS = {
+  'ส่วนกลาง': '<path class="f" d="M4 11.6c0-1 .4-1.900 1.200-2.500l4.700-3.900a3.300 3.300 0 0 1 4.200 0l4.700 3.900c.8.6 1.200 1.500 1.200 2.500v5.200a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3z"/><path d="M10 19.800v-4a2 2 0 0 1 4 0v4"/>',
+  'สโมสร': '<path class="f" d="M5 9.500C5 7 8 4.500 12 4.500s7 2.500 7 5z"/><path d="M6.500 9.500V18M12 9.500V18M17.500 9.500V18M4.500 19h15"/>',
+  'ฟิตเนส': '<rect class="f" x="4" y="7.500" width="4" height="9" rx="2"/><rect class="f" x="16" y="7.500" width="4" height="9" rx="2"/><path d="M8 12h8"/>',
+  'สระว่ายน้ำ': '<path class="f" d="M12 3.800c3.400 4 5.800 7 5.800 10.200a5.800 5.800 0 0 1-11.600 0c0-3.200 2.400-6.200 5.800-10.200z"/><path d="M9.300 14.300c.2 1.500 1.100 2.400 2.500 2.600"/>',
+  'แม่บ้าน / ทำความสะอาด': '<path d="M12.500 4v7"/><path class="f" d="M9.500 11h6c1.200 0 1.900.8 2.100 2l.9 5c.2 1-.5 1.800-1.500 1.800H8c-1 0-1.700-.8-1.500-1.800l.9-5c.2-1.200.9-2 2.100-2z"/><path d="M11 16.500v3M14 16.500v3"/>',
+  'รปภ.': '<path class="f" d="M12 3.600c2.200 1.500 4.400 2.200 6.300 2.400.7.1 1.200.6 1.200 1.300v4.200c0 4.300-3 7.400-7.500 9-4.500-1.600-7.500-4.700-7.500-9V7.300c0-.7.5-1.200 1.200-1.300 1.900-.2 4.100-.9 6.300-2.400z"/><path d="M9 12.200l2.200 2.200 4-4.200"/>',
+  'กล้องวงจรปิด': '<rect class="f" x="3.500" y="7" width="12" height="10" rx="3.200"/><path class="f" d="M15.500 11l3.600-2.400c.6-.4 1.400 0 1.400.8v5.200c0 .8-.8 1.200-1.400.8L15.500 13"/>',
+  'สวน / ภูมิทัศน์': '<path class="f" d="M5.500 14.500C5 8.500 9.500 5 18.300 5c.6 0 1 .4 1 1 0 8.600-3.600 13-9.300 12.700-2.600-.1-4.300-1.800-4.500-4.200z"/><path d="M4.500 20c1.500-4 4.300-7 8.300-9"/>',
+  'ไฟฟ้าส่วนกลาง': '<path class="f" d="M12.900 3.800L6.100 12.300c-.5.7-.1 1.600.8 1.600h4.300l-.9 5.700c-.1 1 1 1.400 1.600.7l6.500-8.500c.5-.7.1-1.600-.8-1.600h-4.100l.9-5.700c.2-1-.9-1.400-1.500-.7z"/>',
+  'สำนักงานนิติ': '<path class="f" d="M4 8a2.500 2.500 0 0 1 2.500-2.500h2.700c.7 0 1.300.3 1.700.8l1 1.200h5.600A2.500 2.500 0 0 1 20 10v6.500a2.500 2.500 0 0 1-2.500 2.500h-11A2.500 2.500 0 0 1 4 16.500z"/>',
+  maintenance: '<path class="f" d="M14.400 4.600a5 5 0 0 1 2.300-.5l-2 2.700c-.3.400-.2 1 .1 1.300l1.200 1.100c.4.400 1 .4 1.400 0l2.400-2.200a5 5 0 0 1-6.700 5.900l-5.700 6.300a2.200 2.200 0 0 1-3.200-3.100l6.200-5.700a5 5 0 0 1 4-5.800z"/>',
+  refund: '<path d="M8.500 5.500L4.500 9.500l4 4"/><path d="M5 9.500h9a5 5 0 0 1 0 10h-3"/>',
+  other: '<path class="f" d="M5 9.500l1.300-3.200A2.500 2.500 0 0 1 8.600 4.800h6.800c1 0 1.900.6 2.300 1.500L19 9.500v7.200a2.500 2.500 0 0 1-2.500 2.500h-9A2.500 2.500 0 0 1 5 16.700z"/><path d="M5 9.500h14M10 13h4"/>',
+};
+ROW_ICONS['ประปา'] = ROW_ICONS['สระว่ายน้ำ'];
+function rowIcon(e) {
+  const key = e.type === 'maintenance' || e.type === 'refund' ? e.type : costCategoryValue(e);
+  return `<svg viewBox="0 0 24 24" aria-hidden="true">${ROW_ICONS[key] || ROW_ICONS.other}</svg>`;
+}
+const EXPENSE_TYPES = ['recurring', 'investment', 'maintenance', 'general', 'refund'];
+function typeKey(t) { return EXPENSE_TYPES.includes(t) ? t : 'general'; }
 function isRefundExpense(expense) { return expense?.type === 'refund'; }
 function expenseNetAmount(expense) {
   const amount = Math.abs(Number(expense?.amount || 0));
@@ -2048,11 +2140,7 @@ function typeLabelPlain(t) {
     : 'ทั่วไป';
 }
 function typeRailColor(t) {
-  return t==='recurring' ? 'var(--ok)'
-    : t==='investment' ? 'var(--amber)'
-    : t==='maintenance' ? 'var(--rose)'
-    : t==='refund' ? 'var(--refund)'
-    : 'var(--text-lo)';
+  return `var(--t-${typeKey(t)}-ink)`;
 }
 const COST_CATEGORY_EMOJI = {
   'ส่วนกลาง': '🏘️',
@@ -2131,11 +2219,11 @@ function renderDashboard() {
 function renderAnnualBreakdown() {
   const year = annualYear;
   const colors = {
-    recurring: '#22c55e',
-    general: '#8b5cf6',
-    investment: '#f59e0b',
-    maintenance: '#fb7185',
-    refund: '#14b8a6',
+    recurring: 'var(--t-recurring)',
+    general: 'var(--t-general)',
+    investment: 'var(--t-investment)',
+    maintenance: 'var(--t-maintenance)',
+    refund: 'var(--t-refund)',
   };
   const items = [
     { key: 'recurring', label: 'ประจำ' },
@@ -2207,8 +2295,7 @@ function renderExpensesHero() {
 }
 
 function getMonthFilter() {
-  const sel=document.getElementById('dashMonthFilter');
-  const val=sel ? sel.value : null;
+  const val=dashMonthSelect.value;
   const now=new Date(); let yr=now.getFullYear(), mi=now.getMonth();
   if (/^\d{4}-\d{2}$/.test(val || '')) {
     const p=val.split('-'); yr=parseInt(p[0]); mi=parseInt(p[1])-1;
@@ -2216,111 +2303,97 @@ function getMonthFilter() {
   return { yr, mi };
 }
 
-// Green summary card shared by the monthly and yearly tabs.
-function periodCardHtml(heading, total, stepFn, unit) {
+// Period heading shared by the monthly and yearly tabs.
+function periodAmountHtml(total) {
   const net = Math.round(Number(total || 0));
+  return `${net.toLocaleString('en-US')}<span class="mc-unit">บาท</span>`;
+}
+function periodCardHtml(heading, total, stepFn, unit) {
   return `
     <div class="period-row">
-      <div class="mh-summary">
-        <h2 class="mc-month">${heading}</h2>
-        <div class="mc-amount">${net < 0 ? '-' : ''}${Math.abs(net).toLocaleString('en-US')}<span class="mc-unit">บาท</span></div>
+      <div class="period-when">
+        <div class="mc-pick"><h2 class="mc-month" aria-live="polite">${heading}</h2></div>
+        <div class="period-nav">
+          <button type="button" onclick="${stepFn}(-1)" aria-label="${unit}ก่อนหน้า"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 6l-6 6 6 6"/></svg></button>
+          <button type="button" onclick="${stepFn}(1)" aria-label="${unit}ถัดไป"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 6l6 6-6 6"/></svg></button>
+        </div>
       </div>
-      <div class="period-nav">
-        <button type="button" onclick="${stepFn}(-1)" aria-label="${unit}ก่อนหน้า"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
-        <button type="button" onclick="${stepFn}(1)" aria-label="${unit}ถัดไป"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
-      </div>
+      <div class="mc-amount" aria-live="polite">${periodAmountHtml(total)}</div>
     </div>`;
 }
 function renderMonthHero() {
   const {yr,mi} = getMonthFilter();
-  const me  = expenses.filter(e=>{ const d=new Date(e.date); return d.getFullYear()===yr&&d.getMonth()===mi; });
-  const tot = sumNetExpenses(me);
-  const pending = me.filter(e => e.status !== 'paid');
-  const pendingOn = activeDashboardStatus === 'pending';
-  document.getElementById('monthHeroCard').innerHTML = `
-    ${periodCardHtml(`${MONTH_TH[mi]}<span class="mc-year">${yr}</span>`, tot, 'stepDashMonth', 'เดือน')}
-    ${pending.length ? `<button type="button" class="mh-pending${pendingOn ? ' on' : ''}" onclick="togglePendingFilter()" aria-pressed="${pendingOn}">
-      <span>⏳ รอดำเนินการ <b>${pending.length}</b> รายการ</span>
-      <span class="mh-pending-r">${pendingOn ? 'ดูทั้งหมด ✕' : `${fmtWhole(sumNetExpenses(pending))} ›`}</span>
-    </button>` : ''}`;
+  const me = getMonthExpenseItems();
+  const heading = `${MONTH_TH[mi]}<span class="mc-year">${yr}</span>`;
+  const card = document.getElementById('monthHeroCard');
+  // Built once, then only the text changes, so the arrows and picker keep keyboard focus.
+  if (!card.firstElementChild) {
+    card.innerHTML = periodCardHtml(heading, 0, 'stepDashMonth', 'เดือน') + '<div class="mc-months" role="group" aria-label="ยอดจ่ายแต่ละเดือน"></div>';
+    card.querySelector('.mc-pick').append(dashMonthSelect);
+  }
+  card.querySelector('.mc-month').innerHTML = heading;
+  card.querySelector('.mc-amount').innerHTML = periodAmountHtml(sumNetExpenses(me));
+  renderMonthBars(card.querySelector('.mc-months'), yr, mi);
+}
+// 12 months (6 on phones) ending this month; older or later picks slide the window to fit.
+const monthBarsNarrow = window.matchMedia('(max-width:620px)');
+monthBarsNarrow.addEventListener('change', () => { if (isDashboardPageVisible()) renderMonthHero(); });
+function renderMonthBars(box, yr, mi) {
+  const count = monthBarsNarrow.matches ? 6 : 12;
+  const now = new Date(), today = now.getFullYear() * 12 + now.getMonth(), picked = yr * 12 + mi;
+  const end = picked > today ? picked : Math.min(today, picked + count - 1);
+  const totals = new Map();
+  expenses.forEach(e => {
+    const d = new Date(e.date), key = d.getFullYear() * 12 + d.getMonth();
+    totals.set(key, (totals.get(key) || 0) + expenseNetAmount(e));
+  });
+  const months = Array.from({ length: count }, (_, i) => end - count + 1 + i)
+    .map(key => ({ y: Math.floor(key / 12), m: key % 12, sum: Math.max(0, Math.round(totals.get(key) || 0)), on: key === picked }));
+  const max = Math.max(1, ...months.map(x => x.sum));
+  const hadFocus = box.contains(document.activeElement);
+  box.innerHTML = months.map(x => {
+    const amount = x.sum.toLocaleString('en-US');
+    return `<button type="button"${x.on ? ' aria-current="true"' : ''} onclick="setDashMonth(${x.y},${x.m})" aria-label="${MONTH_TH[x.m]} ${x.y} ${amount} บาท">
+      <span class="mb-plot"><span class="mb-bar" style="height:${(x.sum / max * 100).toFixed(2)}%"><span class="mb-tip">${amount}</span></span></span><span class="mb-name">${MONTH_SH[x.m]}</span></button>`;
+  }).join('');
+  if (hadFocus) box.querySelector('[aria-current]')?.focus({ preventScroll: true });
 }
 function stepDashMonth(delta) {
-  const sel = document.getElementById('dashMonthFilter');
   const {yr,mi} = getMonthFilter();
-  const d = new Date(yr, mi + delta, 1);
+  setDashMonth(yr, mi + delta);
+}
+function setDashMonth(year, month) {
+  const d = new Date(year, month, 1);
   const val = `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}`;
-  if (![...sel.options].some(o => o.value === val)) sel.add(new Option(monthOptionLabel(val), val));
-  sel.value = val;
+  if (![...dashMonthSelect.options].some(o => o.value === val)) dashMonthSelect.add(new Option(monthOptionLabel(val), val));
+  dashMonthSelect.value = val;
   renderDashboard();
-}
-function togglePendingFilter() {
-  const next = activeDashboardStatus === 'pending' ? '' : 'pending';
-  const sel = document.getElementById('dashStatusFilter');
-  if (sel) sel.value = next;
-  setDashboardStatusFilter(next);
-}
-let activeDashboardType = null;
-function setDashboardTypeFilter(value) {
-  activeDashboardType = value || null;
-  renderDashboard();
-}
-function renderTypeChips() {
-  const box = document.getElementById('dashTypeChips');
-  if (!box) return;
-  const chips = [['', 'ทั้งหมด'], ['maintenance', '🔧 ซ่อมบำรุง'], ['recurring', '🔄 ประจำ'],
-    ['investment', '📈 ลงทุน'], ['general', '📦 ทั่วไป']];
-  box.innerHTML = chips.map(([v, label]) => {
-    const on = (activeDashboardType || '') === v;
-    return `<button type="button" class="type-chip${on ? ' on' : ''}" aria-pressed="${on}" onclick="setDashboardTypeFilter('${v}')">${label}</button>`;
-  }).join('');
-}
-
-function dashboardExpenseMatchesActiveFilters(expense) {
-  return (!activeDashboardStatus || expense.status === activeDashboardStatus)
-    && (!activeDashboardType || expense.type === activeDashboardType);
-}
-
-function getDashboardSearchItems() {
-  return expenses.filter(dashboardExpenseMatchesActiveFilters);
 }
 
 function getMonthExpenseItems() {
   const {yr,mi} = getMonthFilter();
   return expenses.filter(e=>{
     const d=new Date(e.date);
-    return d.getFullYear()===yr&&d.getMonth()===mi
-      && dashboardExpenseMatchesActiveFilters(e);
+    return d.getFullYear()===yr&&d.getMonth()===mi;
   });
 }
 
 function renderMonthTxn() {
   const q = getExpenseSearchQuery('month');
   renderMonthHero();
-  renderTypeChips();
-  // Phones have no month dropdown (‹ › instead), so search there always spans every month.
-  const searchAllMonths = !document.getElementById('dashMonthFilter')?.value || isPhoneView();
-  const sourceItems = q
-    ? (searchAllMonths ? getDashboardSearchItems() : getMonthExpenseItems())
-    : getMonthExpenseItems();
-  const me = sourceItems
+  // Searching always spans every month; otherwise the list is the month in the heading.
+  const me = (q ? expenses : getMonthExpenseItems())
     .filter(e => expenseMatchesSearch(e, q))
     .sort((a,b) => q ? expenseSearchScore(b,q) - expenseSearchScore(a,q) || compareExpensesManual(a,b) : compareExpensesManual(a,b));
-  const filterLabels = [
-    activeDashboardStatus ? expenseStatusText(activeDashboardStatus, 'general') : '',
-  ].filter(Boolean);
   syncSearchUi('month');
-  const extra = filterLabels.length ? ' · ' + filterLabels.join(' · ') : '';
-  const title = q
-    ? (searchAllMonths ? 'ผลการค้นหาทุกเดือน' : 'ผลการค้นหา')
-    : 'รายจ่าย';
   const txnTitle = document.getElementById('txnSectionTitle');
-  txnTitle.textContent = (q || filterLabels.length) ? title + extra : '';
-  txnTitle.parentElement.hidden = !(q || filterLabels.length);
-  // Drag-reorder only when admin is viewing a clean month slice (no search or status filter).
-  const reorderable = isAdmin && !q && !activeDashboardStatus && !activeDashboardType && !isPhoneView();
+  txnTitle.textContent = q ? 'ผลการค้นหาทุกเดือน' : '';
+  txnTitle.parentElement.hidden = !q;
+  // Drag-reorder only when admin is viewing a clean month slice.
+  const reorderable = isAdmin && !q && !isPhoneView();
   document.getElementById('recentList').innerHTML = me.length
-    ? expenseListHtml(me,false,reorderable,{triage:!reorderable && !activeDashboardStatus})
-    : `<div class="empty-state"><div class="empty-icon">📭</div><div class="empty-text">${q ? `ไม่พบรายการ${searchAllMonths ? 'จากทุกเดือน' : 'ในเดือนนี้'}` : 'ไม่มีรายการในเดือนนี้'}</div></div>`;
+    ? expenseListHtml(me, reorderable, !!q)
+    : `<div class="empty-state"><div class="empty-icon">📭</div><div class="empty-text">${q ? 'ไม่พบรายการจากทุกเดือน' : 'เดือนนี้ยังไม่มีรายจ่าย'}</div></div>`;
 }
 
 const REPORT_CATEGORIES = {
@@ -2366,16 +2439,11 @@ function reportPeriodItems() {
   return expenses.filter(e => reportYear === 'all' || e.date?.startsWith(reportYear + '-'));
 }
 
-let activeDashboardStatus = null;
 let activeExpensesFacility = null;
 let activeAnnualType = null;
 let activeExpensesStatus = null;
 let activeSearchSuggestion = { all: -1, month: -1 };
 
-function setDashboardStatusFilter(value) {
-  activeDashboardStatus = value || null;
-  renderDashboard();
-}
 function setExpensesStatusFilter(value) {
   activeExpensesStatus = value || null;
   renderExpenses();
@@ -2788,7 +2856,7 @@ function clearAnnualTypeFilter() {
 
 function scrollToFirstTxn(listId) {
   requestAnimationFrame(() => setTimeout(() => {
-    const firstCard = document.querySelector(`#${listId} .expense-card`);
+    const firstCard = document.querySelector(`#${listId} .list-row`);
     const target = firstCard || document.getElementById(listId);
     if (!target) return;
     const top = target.getBoundingClientRect().top + window.scrollY - 96;
@@ -2837,10 +2905,7 @@ function searchEls(scope = 'all') {
 }
 
 function searchSourceItems(scope = 'all') {
-  if (searchScope(scope) !== 'month') return expenses;
-  return document.getElementById('dashMonthFilter')?.value
-    ? getMonthExpenseItems()
-    : getDashboardSearchItems();
+  return expenses;
 }
 
 function bindSearchControls() {
@@ -2876,9 +2941,10 @@ function expenseSearchScore(expense, query) {
   const detail = normalizeSearchText(expense.detail);
   const tokens = searchTokens(q);
   const amount = expenseSearchAmountText(expense);
-  const combined = `${title} ${detail} ${amount}`;
+  const type = normalizeSearchText(typeLabelPlain(expense.type));
+  const combined = `${title} ${detail} ${amount} ${type}`;
   const tokenMatches = tokens.filter(token => combined.includes(token)).length;
-  if (!title.includes(q) && !detail.includes(q) && !amount.includes(q) && tokenMatches < tokens.length) return 0;
+  if (!title.includes(q) && !detail.includes(q) && !amount.includes(q) && !type.includes(q) && tokenMatches < tokens.length) return 0;
 
   let score = 1;
   if (title === q) score += 1200;
@@ -3086,7 +3152,7 @@ function renderExpenses() {
   // Drag-reorder only makes sense on the full, unfiltered, unsearched admin list.
   const reorderable = isAdmin && !q && !activeExpensesFacility && !activeAnnualType && !activeExpensesStatus;
   document.getElementById('expenseList').innerHTML=list.length
-    ?expenseListHtml(list,true,reorderable,{triage:!reorderable && !activeExpensesStatus})
+    ?expenseListHtml(list, reorderable, !!q)
     :'<div class="empty-state"><div class="empty-icon">📭</div><div class="empty-text">ไม่พบรายการ</div></div>';
 }
 
@@ -3132,21 +3198,18 @@ function reorderCardBox(card) {
   return { top: box.top - dy, height: box.height };
 }
 function reorderAfterElement(container, y) {
-  return [...container.querySelectorAll('.expense-card:not(.dragging)')]
+  return [...container.querySelectorAll('.list-row[data-reorderable]:not(.dragging)')]
     .filter(card => card.getClientRects().length)
     .find(card => { const box = reorderCardBox(card); return y < box.top + box.height / 2; });
 }
 function moveReorderCard(container, card, after) {
-  const cards = [...container.querySelectorAll('.expense-card')];
+  const cards = [...container.querySelectorAll('.list-row[data-reorderable]')];
   const index = cards.indexOf(card);
   if (cards[index + 1] === after || (!after && index === cards.length - 1)) return;
   const before = new Map(cards.map(item => [item, item.getBoundingClientRect().top]));
   cards.forEach(item => item.getAnimations().forEach(animation => animation.cancel()));
   if (after) after.parentNode.insertBefore(card, after);
   else cards.filter(item => item !== card).pop()?.after(card);
-  container.querySelectorAll('.day-block').forEach(block => {
-    block.style.display = block.querySelector('.expense-card') ? '' : 'none';
-  });
   if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
     cards.filter(item => item !== card).forEach(item => {
       const dy = before.get(item) - item.getBoundingClientRect().top;
@@ -3159,7 +3222,7 @@ function moveReorderCard(container, card, after) {
 function onReorderPointerDown(e) {
   const handle = e.target.closest('.drag-handle');
   if (!handle || e.button !== 0 || !e.isPrimary || !isAdmin || reorderSaving || reorderDragId !== null || reorderPointer) return;
-  const card = handle.closest('.expense-card');
+  const card = handle.closest('.list-row');
   const box = card.getBoundingClientRect();
   const container = e.currentTarget;
   // Touch: a scroll that starts on the handle must stay a scroll. Reorder only
@@ -3260,7 +3323,7 @@ async function finishReorderPointer(commit) {
 async function persistReorder(container) {
   if (!isAdmin || reorderSaving) return;
   // New visual sequence of just the cards in this container (may be a month subset).
-  const visibleIds = [...container.querySelectorAll('.expense-card')].map(c => c.dataset.id);
+  const visibleIds = [...container.querySelectorAll('.list-row[data-reorderable]')].map(c => c.dataset.id);
   if (!visibleIds.length) return;
   const previous = new Map(expenses.map(exp => [exp.id, exp.order]));
   const currentIds = [...expenses].sort(compareExpensesManual).filter(exp => visibleIds.includes(exp.id)).map(exp => exp.id);
@@ -3466,106 +3529,24 @@ function attachmentsHtml(items, detail = false) {
   return `<div class="expense-slips">${tiles}${overflow}</div>`;
 }
 
-function attachmentCount(e) {
-  return (e?.slips || []).map(normalizeAttachment).filter(Boolean).length;
+// Unpaid bills come first in their own block; everything else is one sheet of rows.
+function expenseListHtml(list, reorderable, showYear) {
+  const waiting = list.filter(e => e.status !== 'paid');
+  const done = list.filter(e => e.status === 'paid');
+  const refunds = waiting.filter(isRefundExpense).length, bills = waiting.length - refunds;
+  const heading = [bills && `มี ${bills} บิลรอจ่าย`, refunds && `รอรับเงินคืน ${refunds} รายการ`].filter(Boolean).join(' · ');
+  return (waiting.length ? `<div class="list-sheet is-wait"><h3>${heading}</h3>${waiting.map(e => expenseRowHtml(e, false, showYear)).join('')}</div>` : '')
+    + (done.length ? `<div class="list-sheet">${done.map(e => expenseRowHtml(e, reorderable, showYear)).join('')}</div>` : '');
 }
-function weekdayShort(d) {
-  const dt = new Date(d);
-  if (Number.isNaN(dt.getTime())) return '';
-  return dt.toLocaleDateString('th-TH-u-ca-gregory', { weekday: 'long' }).replace(/^วัน/, '');
-}
-// ── Mobile view model ────────────────────────────────────────────────────────
-// Phones get a different shape for the same cards: unpaid items are lifted into an
-// action zone at the top, and the rest is grouped into day blocks with the date
-// printed once in a left gutter instead of repeated on every card.
-// Desktop is untouched — every wrapper below is display:contents above 580px, so the
-// cards stay direct children of .expense-list exactly as before.
-function listZoneHtml(label, total, variant='') {
-  return `<div class="list-zone ${variant}"><span class="lz-l">${escapeHtml(label)}</span>` +
-    `<span class="lz-r">${moneyPair(fmt(Math.abs(total)), fmtWhole(total))}</span></div>`;
-}
-function triageCardHtml(e) {
-  const files = attachmentCount(e);
-  const meta = [fmtDateCard(e.date),
-    files ? `หลักฐาน ${files} ใบ` : 'ยังไม่มีไฟล์แนบ'].join(' · ');
-  const btns = isAdmin
-    ? `<div class="tc-btns" onclick="event.stopPropagation()">` +
-      `<button class="tc-btn" onclick="openEditModal('${e.id}')">อัปเดตสถานะ</button>` +
-      `<button class="tc-btn ghost" onclick="openDetail('${e.id}')">ดูสลิป</button></div>`
-    : '';
-  return `<div class="triage-card" onclick="openDetail('${e.id}')">
-    <div class="tc-top"><div class="tc-t">${escapeHtml(e.title)}</div>
-      <div class="tc-a">${moneyPair(fmtExpenseAmount(e), (isRefundExpense(e) ? '+' : '') + fmtWhole(e.amount))}</div></div>
-    <div class="tc-m">${escapeHtml(meta)}</div>${btns}</div>`;
-}
-function expenseListHtml(list, showAdmin, reorderable, opts = {}) {
-  const cards = (e) => expenseCardHtml(e, showAdmin, reorderable);
-  const pending = opts.triage === false ? [] : list.filter((e) => e.status !== 'paid');
-  let head = '';
-  if (pending.length) {
-    head += listZoneHtml(`ต้องจัดการ · ${pending.length} รายการ`, sumNetExpenses(pending), 'due');
-    head += pending.map(triageCardHtml).join('');
-  }
-  const rest = opts.triage === false ? list : list.filter((e) => e.status === 'paid');
-  if (rest.length) {
-    head += listZoneHtml(pending.length ? `จ่ายแล้ว · ${rest.length} รายการ` : `${rest.length} รายการ`,
-      sumNetExpenses(rest));
-  }
-  // Day blocks cover the whole list so the desktop order is preserved; a block whose
-  // items are all unpaid is hidden on mobile, where they already sit in the zone above.
-  let blocks = '', day = null, buf = [];
-  const flush = () => {
-    if (!buf.length) return;
-    const allPending = buf.every((e) => e.status !== 'paid');
-    blocks += `<div class="day-block"${allPending ? ' data-pending-only="1"' : ''}>` +
-      `<div class="day-date">${escapeHtml(fmtDateCard(day))}<span>${escapeHtml(weekdayShort(day))}</span></div>` +
-      `<div class="day-items">${buf.map(cards).join('')}</div></div>`;
-    buf = [];
-  };
-  list.forEach((e) => {
-    const key = e.date || '';
-    if (key !== day) { flush(); day = key; }
-    buf.push(e);
-  });
-  flush();
-  return head + `<div class="day-sheet${pending.length ? ' has-triage' : ''}">${blocks}</div>`;
-}
-
-function expenseCardHtml(e,showAdmin,reorderable=false) {
-  const slipsHtml = attachmentsHtml(e.slips,false);
-  const adminHtml = isAdmin
-    ?`<div class="card-menu-wrap" onclick="event.stopPropagation()"><button class="card-kebab" title="แก้ไข / ลบ" onclick="toggleCardMenu(this)">⋯</button><div class="card-menu"><button onclick="closeCardMenus();openEditModal('${e.id}')">✏️ แก้ไข</button><button class="menu-danger" onclick="closeCardMenus();deleteExpense('${e.id}')">🗑 ลบ</button></div></div>`:'';
-  const sd = `<span class="status-badge ${e.status === 'paid' ? 'paid' : 'pending'}"><span class="status-dot ${e.status === 'paid' ? 'dot-paid' : 'dot-pending'}"></span>${expenseStatusText(e.status, e.type)}</span>`;
-  const handleHtml = reorderable ? `<span class="drag-handle" title="ลากเพื่อจัดเรียง" onclick="event.stopPropagation()">⠿</span>` : '';
-  return `<div class="expense-card${e.status === 'paid' ? '' : ' status-pending'}" data-id="${e.id}" style="--rail:${typeRailColor(e.type)}"${reorderable?' data-reorderable="true"':''} onclick="openDetail('${e.id}')">
-    ${handleHtml}<span class="type-ico t-${e.type || 'general'}" aria-hidden="true">${TYPE_ICON[e.type] || TYPE_ICON.general}</span><div class="expense-info">
-      <div class="expense-title-row">
-        <span class="expense-title">${escapeHtml(e.title)}</span>
-      </div>
-      <div class="expense-meta">
-        <span class="expense-type-inline">${typeLabelPlain(e.type)}</span>
-        <span class="expense-category-badge">${costCategoryChip(e)}</span>
-        <span class="expense-date"><i class="date-ic">📅</i>${fmtDateCard(e.date)}</span><span class="expense-evidence${attachmentCount(e)?'':' is-none'}">${attachmentCount(e)?`📎 ${attachmentCount(e)}`:'ไม่มีไฟล์แนบ'}</span>${e.note?`<span class="expense-note-inline">· ${escapeHtml(e.note)}</span>`:''}
-      </div>
-      ${slipsHtml}
-    </div>
-    <div class="expense-side">
-      <div class="expense-amount${isRefundExpense(e) ? ' refund' : ''}">${moneyPair(fmtExpenseAmount(e), (isRefundExpense(e) ? '+' : '') + fmtWhole(e.amount))}</div>
-      ${sd}
-    </div>
-    ${adminHtml}
+function expenseRowHtml(e, reorderable, showYear) {
+  const t = typeKey(e.type);
+  const date = showYear ? fmtDate(e.date) : fmtDate(e.date).replace(/ \d{4}$/, '');
+  return `<div class="list-row" role="button" tabindex="0" data-id="${e.id}"${reorderable ? ' data-reorderable="true"' : ''} style="--row-bg:var(--t-${t}-bg);--row-ink:var(--t-${t}-ink)" onclick="openDetail('${e.id}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openDetail('${e.id}')}">
+    ${reorderable ? '<span class="drag-handle" title="ลากเพื่อจัดเรียง" onclick="event.stopPropagation()">⠿</span>' : ''}<span class="row-ico">${rowIcon(e)}</span>
+    <span class="row-text"><span class="row-title">${escapeHtml(e.title)}</span><span class="row-meta">${date} · ${typeLabelPlain(e.type)}</span></span>
+    <span class="row-amount${isRefundExpense(e) ? ' refund' : ''}">${fmtRowAmount(e)}</span>
   </div>`;
 }
-function closeCardMenus() {
-  document.querySelectorAll('.card-menu-wrap.open').forEach((w) => w.classList.remove('open'));
-}
-function toggleCardMenu(btn) {
-  const wrap = btn.closest('.card-menu-wrap');
-  const wasOpen = wrap.classList.contains('open');
-  closeCardMenus();
-  if (!wasOpen) wrap.classList.add('open');
-}
-document.addEventListener('click', closeCardMenus);
 
 function setMoreFields(open) {
   document.getElementById('expenseModal').classList.toggle('more-open', !!open);
@@ -4378,8 +4359,6 @@ Object.assign(window, {
   openDetail,
   openEditModal,
   openLightbox,
-  toggleCardMenu,
-  closeCardMenus,
   removeSlip,
   previewSlip,
   renderDashboard,
@@ -4407,11 +4386,9 @@ Object.assign(window, {
   closeReportSelectAfterPick,
   closeReportSelect,
   reportSelectKey,
-  setDashboardStatusFilter,
   stepDashMonth,
+  setDashMonth,
   stepAnnualYear,
-  togglePendingFilter,
-  setDashboardTypeFilter,
   setMoreFields,
   setExpensesStatusFilter,
   clearAnnualTypeFilter,
